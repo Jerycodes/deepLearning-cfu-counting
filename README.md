@@ -21,8 +21,9 @@ pip install -e ".[train,stats]"          # lokal; in Colab: siehe docs/05_colab_
 cp configs/paths.example.yaml configs/paths.local.yaml   # eigene Pfade eintragen (nicht im Git)
 ```
 
-Du brauchst **keine** Rohdaten (31 GB). Für Experimente reicht das vorbereitete ZIP aus dem geteilten Drive-Ordner
-(`agar_lowres_1024.zip`, ~1.1 GB). Index und Splits liegen bereits im Repo (`data/index/`, `data/splits/`).
+Du brauchst **keine** Rohdaten (31 GB). Für Experimente reicht das vorbereitete ZIP `agar_lowres_1024.zip` (0.9 GB,
+Link von Jeremy – wird in der Setup-Zelle des Notebooks eingetragen, siehe `docs/05_colab_workflow.md`).
+Index und Splits liegen bereits im Repo (`data/index/`, `data/splits/`).
 
 Ein Experiment durchführen:
 
@@ -56,7 +57,7 @@ tests/              Smoke-Tests mit synthetischem Mini-AGAR (laufen auf CPU in ~
 python scripts/build_index.py        # Rohdaten -> data/index/agar_index.csv (+ Boxen)
 python scripts/find_duplicates.py    # Mehrfach-Fotos derselben Schale -> dish_group
 python scripts/make_splits.py        # official_v1 (1:1 Paper) + grouped_v1 (Hauptprotokoll) + Reports
-python scripts/prepare_images.py --subsets lowres --max-side 1024   # -> ZIP für Drive
+python scripts/prepare_images.py --subsets lowres --max-side 1024   # -> ZIP zum Teilen (Drive-Link oder GitHub-Release)
 python scripts/check_split.py        # jede/r kann den Split prüfen, auch ohne Rohdaten
 ```
 

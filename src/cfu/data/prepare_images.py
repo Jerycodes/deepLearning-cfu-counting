@@ -12,6 +12,7 @@ Ausgabe (prepared_root/<name>/):
 from __future__ import annotations
 
 import json
+import os
 import time
 import zipfile
 from pathlib import Path
@@ -22,7 +23,9 @@ from PIL import Image, ImageOps
 
 def prepare(index: pd.DataFrame, raw_root: str | Path, out_dir: str | Path, max_side: int = 1024,
             quality: int = 92, subsets: list[str] | None = None, classes=("countable", "empty"),
-            image_ids: list[str] | None = None, verbose: bool = True) -> Path:
+            image_ids: list[str] | None = None, verbose: bool = True, time_budget: float | None = None) -> Path:
+    """Verkleinert alle passenden Bilder. Bereits vorhandene werden übersprungen; mit `time_budget` (Sekunden)
+    bricht die Funktion sauber zwischen zwei Bildern ab und kann später fortgesetzt werden."""
     raw_root, out_dir = Path(raw_root), Path(out_dir)
     img_dir = out_dir / "images"
     img_dir.mkdir(parents=True, exist_ok=True)
@@ -33,15 +36,21 @@ def prepare(index: pd.DataFrame, raw_root: str | Path, out_dir: str | Path, max_
         sel = sel[sel["image_id"].isin(set(map(str, image_ids)))]
     t0 = time.time()
     done = skipped = 0
+    stopped = False
     for i, row in enumerate(sel.itertuples(index=False), 1):
         dst = img_dir / f"{row.image_id}.jpg"
         if dst.exists():
             skipped += 1
             continue
+        if time_budget and time.time() - t0 > time_budget:
+            stopped = True
+            break
         im = Image.open(raw_root / row.file)
         im = ImageOps.exif_transpose(im).convert("RGB")
         im.thumbnail((max_side, max_side), Image.LANCZOS)
-        im.save(dst, "JPEG", quality=quality, optimize=True)
+        tmp = img_dir / f"{row.image_id}.jpg.part"
+        im.save(tmp, "JPEG", quality=quality, optimize=True)
+        os.replace(tmp, dst)  # erst nach vollständigem Schreiben sichtbar -> keine halben Dateien
         done += 1
         if verbose and i % 500 == 0:
             print(f"  {i}/{len(sel)} Bilder ({time.time() - t0:.0f}s)")
@@ -50,9 +59,11 @@ def prepare(index: pd.DataFrame, raw_root: str | Path, out_dir: str | Path, max_
            "n_images": int(len(sel)), "source_root": str(raw_root), "created": time.strftime("%Y-%m-%d %H:%M")}
     with open(out_dir / "prep_config.json", "w") as f:
         json.dump(cfg, f, indent=2)
+    remaining = len(sel) - done - skipped
     if verbose:
         size_mb = sum(p.stat().st_size for p in img_dir.glob("*.jpg")) / 1024 ** 2
-        print(f"Vorbereitet: {len(sel)} Bilder in {out_dir} ({done} neu, {skipped} vorhanden, {size_mb:.0f} MB, {time.time() - t0:.0f}s)")
+        print(f"Vorbereitet: {done} neu, {skipped} vorhanden, {remaining} offen von {len(sel)} | {size_mb:.0f} MB | {time.time() - t0:.0f}s"
+              + (" | Zeitbudget erreicht – erneut aufrufen" if stopped else ""))
     return out_dir
 
 

@@ -67,8 +67,9 @@ Folien Woche 1/2). Das Notebook `notebooks/cfu_counting.ipynb` liest diese Datei
   - `grouped_v1` (Hauptprotokoll): Test = offizielle Val-Liste ohne Schalen, die auch im Train fotografiert wurden;
     Train/Val = offizielle Train-Liste 85/15 nach Schalen-Gruppen, stratifiziert nach Subset × Spezies × Dichteklasse;
     leere Platten (Zahl 0) mit denselben Regeln verteilt; uncountable nicht verwendet.
-- **Entscheid Hauptdaten:** lower-res-Subset (4'686 Bilder, grösste Kolonien, ~1.1 GB bei 1024 px) für alle
-  Faktor-Experimente; dark als zweites Subset für Cross-Domain-Experimente (E10/E11).
+- **Entscheid Hauptdaten:** lower-res-Subset (4'686 Bilder, grösste Kolonien, 0.9 GB bei 1024 px als
+  `agar_lowres_1024.zip`) für alle Faktor-Experimente; dark als zweites Subset für Cross-Domain-Experimente (E10/E11).
+  Daten werden als ZIP per Link geteilt (Drive-Datei oder GitHub-Release), kein geteilter Ordner nötig.
 - **Entscheid Protokoll:** git-basiert (Config pro Experiment mit Hypothese, automatische results.csv + Run-Ordner +
   Journal-Eintrag), Weights & Biases optional.
 

@@ -58,7 +58,7 @@ Siehe `docs/03_split_strategie.md` und `data/index/agar_duplicate_pairs.csv`: 95
 
 ## Was wir verwenden
 
-- **Hauptdaten:** lowres countable + empty = 4'686 Bilder (grösste Kolonien, 2048² → 1024 px, ~1.1 GB).
+- **Hauptdaten:** lowres countable + empty = 4'686 Bilder (grösste Kolonien, 2048² → 1024 px, 0.9 GB als ZIP).
 - **Zweites Subset:** dark (6'621 Bilder) für Cross-Domain- und Kombinations-Experimente (E10, E11).
 - **Nicht verwendet:** uncountable (keine Zahl), vorerst bright/vague (klein, kleinste Kolonien) – mögliche Erweiterung.
 - **Externer Test:** Makrai et al. 2023 (369 Smartphone-Bilder, 24 Spezies, 2–747 Kolonien; vorbereitet in `makrai_prep/`).

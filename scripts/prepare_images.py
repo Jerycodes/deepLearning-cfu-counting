@@ -28,6 +28,7 @@ def main():
     ap.add_argument("--name", default=None, help="Ordnername unter prepared_root (Standard: agar_<subsets>_<max_side>)")
     ap.add_argument("--no-zip", action="store_true")
     ap.add_argument("--limit", type=int, default=None, help="nur die ersten N Bilder (zum Testen)")
+    ap.add_argument("--time-budget", type=float, default=None, help="Sekunden; danach sauber abbrechen (später fortsetzen)")
     args = ap.parse_args()
     name = args.name or f"agar_{'_'.join(args.subsets)}_{args.max_side}"
     index = load_index(repo_root() / "data" / "index" / "agar_index.csv")
@@ -36,9 +37,13 @@ def main():
         sel = index[index["subset"].isin(args.subsets) & index["count_class"].isin(["countable", "empty"])]
         ids = sel["image_id"].head(args.limit).tolist()
     out = prepare(index, get_path("agar_root"), get_path("prepared_root") / name, max_side=args.max_side,
-                  quality=args.quality, subsets=args.subsets, image_ids=ids)
-    if not args.no_zip:
+                  quality=args.quality, subsets=args.subsets, image_ids=ids, time_budget=args.time_budget)
+    n_expected = len(index[index["subset"].isin(args.subsets) & index["count_class"].isin(["countable", "empty"])]) if not ids else len(ids)
+    n_done = len(list((out / "images").glob("*.jpg")))
+    if not args.no_zip and n_done >= n_expected:
         make_zip(out)
+    elif not args.no_zip:
+        print(f"ZIP erst, wenn alle Bilder da sind ({n_done}/{n_expected}).")
 
 
 if __name__ == "__main__":
