@@ -21,9 +21,16 @@ pip install -e ".[train,stats]"          # lokal; in Colab: siehe docs/05_colab_
 cp configs/paths.example.yaml configs/paths.local.yaml   # eigene Pfade eintragen (nicht im Git)
 ```
 
-Du brauchst **keine** Rohdaten (31 GB). Für Experimente reicht das vorbereitete ZIP `agar_lowres_1024.zip` (0.9 GB,
-Link von Jeremy – wird in der Setup-Zelle des Notebooks eingetragen, siehe `docs/05_colab_workflow.md`).
-Index und Splits liegen bereits im Repo (`data/index/`, `data/splits/`).
+Index und Splits liegen bereits im Repo (`data/index/`, `data/splits/`). Die Trainingsbilder (verkleinert auf 1024 px)
+erzeugt jede/r aus der eigenen AGAR-Kopie – deterministisch, also bei allen identisch:
+
+```bash
+python scripts/check_raw_data.py                                    # ist die lokale AGAR-Kopie vollständig?
+python scripts/prepare_images.py --subsets lowres --max-side 1024   # -> prepared_root/agar_lowres_1024 (+ .zip, 0.9 GB)
+```
+
+Wer keine Rohdaten hat, nimmt das fertige ZIP `agar_lowres_1024.zip` per Link (siehe `docs/05_colab_workflow.md`).
+Für Colab legt jede/r das ZIP in das eigene Google Drive (`MyDrive/dl_projekt/data/`) oder trägt einen Link ein.
 
 Ein Experiment durchführen:
 
@@ -35,6 +42,11 @@ python -m cfu.train --config E12_rot180            # trainiert, schreibt Run-Ord
 # -> Interpretation in experiments/JOURNAL.md ergänzen, dann:
 git add configs experiments && git commit -m "E12: Drehung 180° – MAE 2.9 (Baseline 3.1)" && git push
 ```
+
+## Branches
+
+`main` = abgabefähig (nur per Pull Request) · `dev` = Integration · `exp/E03_no_augment` = ein Branch pro Experiment ·
+`feat/...` = Code · `<name>/sandbox` = Spielplatz. Details und Ablauf: `CONTRIBUTING.md`.
 
 ## Aufbau des Repos
 
@@ -51,9 +63,10 @@ docs/               Auftrag & Bewertung, Datensatz, Split-Strategie, Experiment-
 tests/              Smoke-Tests mit synthetischem Mini-AGAR (laufen auf CPU in ~1 min)
 ```
 
-## Datenpipeline (einmalig, mit Rohdaten)
+## Datenpipeline (einmalig mit Rohdaten – Ergebnis liegt im Repo)
 
 ```bash
+python scripts/check_raw_data.py     # lokale AGAR-Kopie vollständig? (Entpacken des 31-GB-tar bricht gern ab)
 python scripts/build_index.py        # Rohdaten -> data/index/agar_index.csv (+ Boxen)
 python scripts/find_duplicates.py    # Mehrfach-Fotos derselben Schale -> dish_group
 python scripts/make_splits.py        # official_v1 (1:1 Paper) + grouped_v1 (Hauptprotokoll) + Reports

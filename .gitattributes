@@ -1,0 +1,7 @@
+# Beide Seiten behalten statt Konflikt: jede Zeile ist ein Lauf bzw. ein Journal-Eintrag
+experiments/results.csv merge=union
+experiments/JOURNAL.md merge=union
+experiments/final_test/final_results.csv merge=union
+
+# Notebook-Diffs lesbar halten (Outputs gehören trotzdem ins Notebook der Abgabe)
+*.ipynb -diff

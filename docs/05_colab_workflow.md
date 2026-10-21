@@ -1,11 +1,12 @@
 # Colab-Workflow (GPU)
 
-## Daten für die Gruppe: ein ZIP, ein Link
+## Daten für Colab: ein ZIP pro Subset
 
-Niemand ausser Jeremy braucht die 31 GB Rohdaten. Für alle Experimente reicht `agar_lowres_1024.zip` (0.9 GB,
-4'686 Bilder auf 1024 px; erzeugt mit `scripts/prepare_images.py`), für E10/E11 zusätzlich `agar_dark_1024.zip`,
-für den externen Test `makrai_prep.zip` (73 MB). Das ZIP wird **einmal** irgendwo abgelegt, der Link kommt in die
-Setup-Zelle des Notebooks (`DATA_SOURCES`). Drei Möglichkeiten:
+Für alle Experimente reicht `agar_lowres_1024.zip` (0.9 GB, 4'686 Bilder auf 1024 px), für E10/E11 zusätzlich
+`agar_dark_1024.zip`, für den externen Test `makrai_prep.zip` (73 MB). Wer die AGAR-Rohdaten lokal hat, erzeugt das ZIP
+selbst (`python scripts/check_raw_data.py`, dann `python scripts/prepare_images.py --subsets lowres --max-side 1024`) –
+das Ergebnis ist bei allen identisch. In die Setup-Zelle des Notebooks (`DATA_SOURCES`) kommt dann entweder ein Link
+oder nichts (Variante C). Drei Möglichkeiten:
 
 | Variante | Vorgehen | Im Notebook |
 |---|---|---|
