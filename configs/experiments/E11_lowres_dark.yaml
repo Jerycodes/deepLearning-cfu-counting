@@ -1,0 +1,16 @@
+name: E11_lowres_dark
+description: Beide Subsets kombiniert (lower-res + dark)
+author: Jeremy
+created: '2026-10-21'
+based_on: E00_baseline
+hypothesis: |
+  Mehr und vielfältigere Daten (zwei Kameras, zwei Beleuchtungen). Erwartung: pro Subset mindestens so
+  gut wie die Einzelmodelle (E00, E10), robuster gegenüber Domänenwechsel – und das beste Modell für
+  den Makrai-Test.
+data:
+  prepared: agar_lowres_dark_1024
+  subsets:
+  - lowres
+  - dark
+train:
+  epochs: 15

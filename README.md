@@ -1,0 +1,86 @@
+# deepLearning-cfu-counting
+
+**Koloniezählung (CFU) auf Agarplatten mit Deep Learning** – Projekt im Modul Deep Learning, FHNW BSc Business AI, HS 2026.
+Ein Faltungsnetz schätzt aus dem Foto einer Petrischale die Anzahl Kolonien (Bildregression). Datensatz: **AGAR**
+(Majchrowska et al. 2021, 18'000 Bilder); externer Generalisierungstest: Makrai et al. 2023.
+
+Abgabe: **18.12.2026, 12:00** (Moodle) – Notebook mit Experimentierjournal, Repo-Link reicht (Repo dann öffentlich stellen).
+
+## Worum es geht
+
+Das Ziel ist nicht die beste Genauigkeit, sondern **systematisches Experimentieren**: Welche Faktoren (Auflösung,
+Augmentation, Vortraining, Loss, Zielvariable, Lernrate, Modellgrösse, Subset) beeinflussen das Zählen wie stark –
+und warum? Jedes Experiment hat eine Hypothese, jede Zahl ist reproduzierbar, jedes Resultat steht im Journal.
+
+## Schnellstart für Gruppenmitglieder
+
+```bash
+git clone https://github.com/<org>/deepLearning-cfu-counting.git
+cd deepLearning-cfu-counting
+pip install -e ".[train,stats]"          # lokal; in Colab: siehe docs/05_colab_workflow.md
+cp configs/paths.example.yaml configs/paths.local.yaml   # eigene Pfade eintragen (nicht im Git)
+```
+
+Du brauchst **keine** Rohdaten (31 GB). Für Experimente reicht das vorbereitete ZIP aus dem geteilten Drive-Ordner
+(`agar_lowres_1024.zip`, ~1.1 GB). Index und Splits liegen bereits im Repo (`data/index/`, `data/splits/`).
+
+Ein Experiment durchführen:
+
+```bash
+python scripts/new_experiment.py --name E12_rot180 --base E00_baseline \
+    --set data.augment_params.rotate_deg=180 --author <Name> \
+    --why "Beliebige Drehung ist label-erhaltend (Platte rund) und sollte Overfitting weiter senken."
+python -m cfu.train --config E12_rot180            # trainiert, schreibt Run-Ordner, results.csv und Journal-Eintrag
+# -> Interpretation in experiments/JOURNAL.md ergänzen, dann:
+git add configs experiments && git commit -m "E12: Drehung 180° – MAE 2.9 (Baseline 3.1)" && git push
+```
+
+## Aufbau des Repos
+
+```
+configs/            base.yaml (Standardwerte) + experiments/E*.yaml (eine Datei pro Experiment, mit Hypothese)
+src/cfu/            Python-Paket: Daten, Modelle, Training, Auswertung, Tracking, Fehleranalyse, Grad-CAM
+scripts/            Datenpipeline (Index, Duplikate, Splits, Bilder) und Experiment-Werkzeuge
+data/index/         AGAR-Index (eine Zeile pro Bild, alle Metadaten, Schalen-Gruppen) – im Git
+data/splits/        Split-Dateien + Reports mit Statistik – im Git, FIX für alle Experimente
+data/raw|prepared/  Rohdaten / verkleinerte Bilder – NICHT im Git (Pfade in configs/paths.local.yaml)
+experiments/        JOURNAL.md, results.csv, runs/<NAME>/ (Config, Lernkurven, Vorhersagen), final_test/
+notebooks/          cfu_counting.ipynb – Abgabe-Notebook (Colab), Struktur = Bewertungsraster
+docs/               Auftrag & Bewertung, Datensatz, Split-Strategie, Experiment-Protokoll, Colab, Prinzipien-Checkliste
+tests/              Smoke-Tests mit synthetischem Mini-AGAR (laufen auf CPU in ~1 min)
+```
+
+## Datenpipeline (einmalig, mit Rohdaten)
+
+```bash
+python scripts/build_index.py        # Rohdaten -> data/index/agar_index.csv (+ Boxen)
+python scripts/find_duplicates.py    # Mehrfach-Fotos derselben Schale -> dish_group
+python scripts/make_splits.py        # official_v1 (1:1 Paper) + grouped_v1 (Hauptprotokoll) + Reports
+python scripts/prepare_images.py --subsets lowres --max-side 1024   # -> ZIP für Drive
+python scripts/check_split.py        # jede/r kann den Split prüfen, auch ohne Rohdaten
+```
+
+Warum zwei Splits, und warum nicht einfach die offiziellen Listen: siehe `docs/03_split_strategie.md` –
+kurz: die offiziellen Listen haben kein Testset und 9 % der Val-Bilder zeigen eine Schale, die auch im Train ist.
+
+## Spielregeln (aus den Modul-Folien)
+
+- Train = lernen, Val = entscheiden, **Test = einmal berichten** (`cfu.evaluate --split test --final`, erst ganz am Schluss).
+- Fotos derselben Schale nie über Splits verteilen; Split ist fixiert (CSV im Repo); Seeds gesetzt.
+- Augmentation nur im Training und nur label-erhaltend (keine Crops beim Zählen!).
+- Normalisierung nur aus Trainingsdaten; bestes Checkpoint nach Val-Metrik; Early Stopping; Lernkurven anschauen.
+- Kein Lauf ohne Journal-Eintrag. Kein Experiment ohne Hypothese.
+
+## Team
+
+| Name | GitHub | Rolle |
+|---|---|---|
+| Jeremy Nathan | @Jerycodes | Daten, Repo, Baseline |
+| _(Mitglied 2)_ | | |
+| _(Mitglied 3)_ | | |
+
+## Lizenz / Daten
+
+- AGAR: CC BY-NC 2.0 (NeuroSYS, https://agar.neurosys.com) – nicht kommerziell, Zitat: Majchrowska et al., *AGAR: a microbial colony dataset for deep learning detection*, arXiv:2108.01234 (2021).
+- Makrai et al. 2023: figshare 10.6084/m9.figshare.22022540.v3.
+- Code: Lizenz noch festzulegen (Vorschlag MIT).

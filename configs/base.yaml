@@ -1,0 +1,47 @@
+# Standardwerte für alle Experimente. Eine Experiment-Config überschreibt nur, was abweicht.
+# Jeder Wert hier ist ein möglicher «Faktor» für eine Parameterstudie (Bewertungsraster Punkt 9).
+
+data:
+  prepared: agar_lowres_1024          # Ordner unter prepared_root (scripts/prepare_images.py)
+  split_file: data/splits/grouped_v1.csv
+  subsets: [lowres]                   # welche AGAR-Subsets ins Training/Val gehen
+  include_empty: true                 # leere Platten (Zahl 0) mitlernen
+  input_size: 384                     # Eingabegrösse (Quadrat) – zentraler Faktor, Kolonien sind klein
+  target: log1p                       # log1p | count   (Koloniezahl ist rechtsschief -> log1p stabilisiert)
+  normalize: imagenet                 # imagenet | train_stats (Mittel/Std nur aus Train)
+  augment: true
+  augment_params:
+    hflip: true
+    vflip: true
+    rot90: true
+    rotate_deg: 0                     # z.B. 180 für beliebige Drehung (Platte ist rund)
+    color_jitter: 0.2                 # Helligkeit/Kontrast ±20 % (andere Beleuchtung)
+  max_train_images: null              # Teilmenge fürs schnelle Testen (null = alle)
+  max_val_images: null
+
+model:
+  arch: resnet18                      # resnet18 | resnet34 | resnet50 | small_cnn
+  pretrained: true
+  freeze_backbone: false              # true = nur Kopf trainieren (Variante A, Folien Woche 4)
+  dropout: 0.2
+  head_hidden: 0                      # >0: zusätzliche verborgene Schicht im Kopf
+
+train:
+  epochs: 20
+  batch_size: 32
+  eval_batch_size: 64
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  optimizer: adamw                    # adamw | adam | sgd
+  scheduler: cosine                   # cosine | plateau | none
+  loss: l1                            # l1 | mse | huber   (auf dem transformierten Ziel)
+  early_stopping_patience: 6
+  select_metric: val_mae              # Checkpoint-Auswahl: val_mae | val_loss
+  seed: 42
+  num_workers: 2
+  amp: true                           # Mixed Precision auf GPU
+
+tracking:
+  wandb: false                        # true + WANDB_API_KEY -> zusätzlich Weights & Biases
+  wandb_project: cfu-counting
+  wandb_entity: null

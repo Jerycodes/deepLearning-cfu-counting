@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cfu"
+version = "0.1.0"
+description = "Deep Learning Projekt HS 2026 (FHNW BAI): Koloniezählung (CFU) auf Agarplatten mit PyTorch"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pandas",
+    "pyyaml",
+    "pillow",
+    "matplotlib",
+]
+
+[project.optional-dependencies]
+# Training (Colab bringt torch/torchvision bereits mit)
+train = ["torch", "torchvision", "tqdm"]
+# Statistik-Tests im Notebook (sonst Permutationstests als Fallback)
+stats = ["scipy"]
+# Optionales Online-Tracking
+wandb = ["wandb"]
+dev = ["pytest", "nbformat"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

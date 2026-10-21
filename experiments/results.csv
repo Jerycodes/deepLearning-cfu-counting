@@ -1,0 +1,1 @@
+run,date,author,git_commit,based_on,split_file,prepared,subsets,n_train,n_val,arch,pretrained,freeze_backbone,input_size,target,loss,augment,normalize,optimizer,lr,weight_decay,batch_size,epochs_max,epochs_run,best_epoch,val_mae,val_rmse,val_smape,val_r2,val_bias,train_loss_best,val_loss_best,minutes,device,hypothesis

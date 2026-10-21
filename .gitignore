@@ -1,0 +1,34 @@
+# --- Daten: nie ins Repo (Rohdaten 31 GB, vorbereitete Bilder mehrere GB) ---
+data/raw/*
+!data/raw/.gitkeep
+data/prepared/*
+!data/prepared/.gitkeep
+*.zip
+*.tar
+
+# --- Lokale Pfade (pro Gruppenmitglied unterschiedlich) ---
+configs/paths.local.yaml
+
+# --- Modell-Checkpoints: zu gross für Git (liegen auf Drive) ---
+experiments/runs/**/checkpoints/
+*.pt
+*.pth
+*.ckpt
+
+# --- Tracking-Tools ---
+wandb/
+runs_tensorboard/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- Betriebssystem / Editor ---
+.DS_Store
+.vscode/
+.idea/

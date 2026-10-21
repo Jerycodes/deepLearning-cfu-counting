@@ -1,0 +1,12 @@
+name: E05_head_only
+description: 'Variante A der Folien: Backbone eingefroren, nur Regressionskopf trainieren'
+author: Jeremy
+created: '2026-10-21'
+based_on: E00_baseline
+hypothesis: |
+  Der Kopf allein (512 -> 1) kann die ImageNet-Features nur linear kombinieren. Erwartung: schneller
+  pro Epoche, aber klar schlechterer MAE als Feintuning (E00), weil ImageNet-Features nicht «zählen».
+model:
+  freeze_backbone: true
+train:
+  lr: 0.001

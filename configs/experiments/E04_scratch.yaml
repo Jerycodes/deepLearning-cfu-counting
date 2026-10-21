@@ -1,0 +1,16 @@
+name: E04_scratch
+description: 'Faktor Vortraining: ResNet18 ohne ImageNet-Gewichte'
+author: Jeremy
+created: '2026-10-21'
+based_on: E00_baseline
+hypothesis: |
+  Vortrainierte Filter (Kanten, Flecken) helfen auch bei Agarplatten. Erwartung: von Grund auf
+  trainiert ist der Val-MAE bei 20 Epochen deutlich schlechter und die Lernkurve unruhiger.
+  Normalisierung mit Train-Statistik statt ImageNet-Werten (Prinzip: Vorverarbeitung nur auf Train
+  fitten).
+model:
+  pretrained: false
+data:
+  normalize: train_stats
+train:
+  lr: 0.001

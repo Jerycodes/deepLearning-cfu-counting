@@ -1,0 +1,19 @@
+name: E08_small_cnn
+description: 'Eigenes Modell: kleines VGG-artiges CNN (2.4 Mio. Parameter) von Grund auf'
+author: Jeremy
+created: '2026-10-21'
+based_on: E00_baseline
+hypothesis: |
+  Bewertungsraster Punkt 7. Ein kleines CNN mit Global Average Pooling kann lokale Kolonie-Muster
+  summieren. Erwartung: schlechter als das vortrainierte ResNet18, aber deutlich besser als der
+  triviale Median-Schätzer; braucht mehr Epochen und Train-Statistik zur Normalisierung.
+model:
+  arch: small_cnn
+  pretrained: false
+  dropout: 0.3
+data:
+  normalize: train_stats
+train:
+  epochs: 30
+  lr: 0.001
+  early_stopping_patience: 8

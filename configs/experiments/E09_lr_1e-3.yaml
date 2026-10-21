@@ -1,0 +1,10 @@
+name: E09_lr_1e-3
+description: 'Faktor Lernrate: 1e-3 (3x höher)'
+author: Jeremy
+created: '2026-10-21'
+based_on: E00_baseline
+hypothesis: |
+  Höhere Lernrate beim Feintunen kann vortrainierte Gewichte «zerstören». Erwartung: unruhigere
+  Val-Kurve, evtl. schlechterer MAE als E00.
+train:
+  lr: 0.001

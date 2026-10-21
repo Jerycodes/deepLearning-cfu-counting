@@ -1,0 +1,17 @@
+# Kopiere diese Datei nach configs/paths.local.yaml und trage deine Pfade ein.
+# paths.local.yaml ist in .gitignore – jedes Gruppenmitglied hat seine eigene Version.
+#
+# Alternativ (z.B. in Colab) per Umgebungsvariablen:
+#   CFU_AGAR_ROOT, CFU_MAKRAI_ROOT, CFU_PREPARED_ROOT, CFU_CHECKPOINT_ROOT
+
+# Roh-AGAR: der Ordner, der "dataset/" und "training_lists/" enthält (31 GB, nur wer die Rohdaten hat)
+agar_root: /Users/<name>/deeplearning/AGAR_dataset
+
+# Makrai et al. 2023, vorbereitet mit prepare_makrai.py (Ordner mit images/ und labels.csv)
+makrai_root: /Users/<name>/Documents/01_studium/module_material/27_deep_learning/project/makrai_prep
+
+# Vorbereitete (verkleinerte) Bilder fürs Training: enthält z.B. agar_lowres_1024/
+prepared_root: /Users/<name>/deeplearning/prepared
+
+# Wohin Checkpoints (best.pt) geschrieben werden – NICHT ins Repo (zu gross)
+checkpoint_root: /Users/<name>/deeplearning/checkpoints

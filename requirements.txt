@@ -1,0 +1,15 @@
+# Minimal für Datenskripte (Index, Duplikate, Splits, Bildvorbereitung)
+numpy
+pandas
+pyyaml
+pillow
+matplotlib
+
+# Training / Notebook (in Colab bereits vorhanden)
+torch
+torchvision
+tqdm
+scipy
+
+# Optional
+# wandb

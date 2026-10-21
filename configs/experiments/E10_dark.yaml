@@ -1,0 +1,14 @@
+name: E10_dark
+description: 'Anderes Subset: Training auf dark (DSLR, 3456x4000 -> 1024 px) statt lower-res'
+author: Jeremy
+created: '2026-10-21'
+based_on: E00_baseline
+hypothesis: |
+  Dark hat 1.4x mehr Bilder, aber kleinere Kolonien (~3 % der Bildbreite) und einen grösseren
+  Dichtebereich (bis 300). Erwartung: höherer absoluter MAE als E00. Zusätzlich Cross-Domain-Test:
+  dieses Modell auf lower-res Val auswerten und E00 auf dark Val (python -m cfu.evaluate --run ...
+  --subsets ...).
+data:
+  prepared: agar_dark_1024
+  subsets:
+  - dark

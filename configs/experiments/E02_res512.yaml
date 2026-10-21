@@ -1,0 +1,12 @@
+name: E02_res512
+description: 'Faktor Eingabeauflösung: 512 px statt 384 px'
+author: Jeremy
+created: '2026-10-21'
+based_on: E00_baseline
+hypothesis: |
+  Mehr Pixel pro Kolonie (~22 px) sollten das Zählen dichter Platten verbessern. Erwartung: besserer
+  MAE als E00, aber ~1.8x längere Epochen und mehr GPU-Speicher (Batch evtl. auf 16 reduzieren).
+data:
+  input_size: 512
+train:
+  batch_size: 16

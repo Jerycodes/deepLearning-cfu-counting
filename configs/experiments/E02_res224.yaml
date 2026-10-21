@@ -1,0 +1,10 @@
+name: E02_res224
+description: 'Faktor Eingabeauflösung: 224 px statt 384 px'
+author: Jeremy
+created: '2026-10-21'
+based_on: E00_baseline
+hypothesis: |
+  Kolonien sind klein; bei 224 px ist eine Median-Kolonie nur ~9 px gross. Erwartung: spürbar
+  schlechterer MAE als E00 – vor allem bei dichten Platten (>50 Kolonien), wo Kolonien verschmelzen.
+data:
+  input_size: 224

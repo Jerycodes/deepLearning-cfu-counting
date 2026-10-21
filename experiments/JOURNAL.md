@@ -1,0 +1,97 @@
+# Experimentierjournal – Koloniezählung auf Agarplatten (AGAR)
+
+Das Journal ist das Gedächtnis des Projekts und Teil der Abgabe («Experimentierjournal direkt im Notebook»,
+Folien Woche 1/2). Das Notebook `notebooks/cfu_counting.ipynb` liest diese Datei ein und zeigt sie an.
+
+## Regeln
+
+1. **Jeder Lauf bekommt einen Eintrag** – auch gescheiterte oder abgebrochene. Ein Lauf ohne Eintrag hat nicht stattgefunden.
+2. **Fakten kommen automatisch:** `python -m cfu.train` schreibt nach dem Training den Eintrag mit allen Parametern,
+   Resultaten und Artefakt-Pfaden (erkennbar am Marker `<!-- run:NAME -->`). Nichts davon abtippen.
+3. **Der Mensch ergänzt die Interpretation:** Hypothese bestätigt oder nicht? Was zeigen die Lernkurven? Wo liegt das
+   Modell daneben (Dichte, Spezies, Hintergrund)? Was folgt daraus? Das ist der eigentliche Wert des Journals.
+4. **Hypothese vor dem Lauf:** `scripts/new_experiment.py --why "..."` legt Config und einen Eintrag «geplant» an.
+   Ohne Hypothese kein Experiment – sonst wissen wir nachher nicht, was wir gelernt haben.
+5. **Nie löschen, nur ergänzen.** Korrekturen als neuen Absatz («Nachtrag 2026-11-02: ...»).
+6. **Namensschema:** `E<Nr>_<faktor>` (z.B. `E03_no_augment`); Varianten mit Suffix (`E02_res512`). Wiederholungen
+   mit anderem Seed: `_s7` usw. Die Nummer entspricht der Reihenfolge im Experimentplan, nicht der Ausführung.
+7. **Entscheide auf der Validierung.** Das Testset (`split = test`) wird erst ganz am Schluss einmal ausgewertet
+   (`python -m cfu.evaluate --run <bester Lauf> --split test --final`) und im Abschnitt «Finaler Test» dokumentiert.
+8. Jeder Eintrag endet mit **Nächster Schritt** – so weiss die Gruppe, wer was als Nächstes probiert.
+
+## Vorlage (von cfu.train automatisch erzeugt, Interpretation ausfüllen)
+
+```
+## E0X_name — Kurztitel
+<!-- run:E0X_name -->
+- **Datum / Autor:** ...  (Git ...)
+- **Hypothese / Warum:** ...
+- **Setup:** basiert auf `...` · Split `...` · Subsets ... · Modell ... · px · Ziel · Loss · Augment · lr · Batch · Epochen · Seed
+- **Resultat (Val, beste Epoche x/y):** MAE ... · RMSE ... · sMAPE ... · R² ... · Bias ... · Minuten
+- **Artefakte:** `experiments/runs/E0X_name/`
+- **Interpretation:** ...
+- **Nächster Schritt:** ...
+```
+
+---
+
+## Phase 0 – Daten und Protokoll (Oktober 2026)
+
+### 2026-10-09 · Datensatz-Recherche (Jeremy)
+- Kandidaten: AGAR (18'000 Bilder, 5 Spezies, Boxen, Registrierung nötig), Makrai et al. 2023 (369 Smartphone-Bilder,
+  24 Spezies, frei), Rodrigues 2022 (nur Gesamtzahl), MCount, Mikulić. Rangfolge: Makrai, Rodrigues, AGAR.
+
+### 2026-10-14 · Erste Pipeline mit Makrai (Jeremy)
+- Makrai vorverarbeitet (EXIF-Orientierung!, 1024 px, Platten-Paare schwarz/weiss erkannt, gruppierter Split 70/15/15).
+- Statistik: Label-Rauschen aus 146 unabhängig annotierten Platten-Paaren: Differenz im Mittel 4.9 Kolonien, Median 1 →
+  Untergrenze für sinnvoll messbare MAE auf Makrai.
+- Dozent: Statistik zu Verteilungen einbauen; Platten-Paare nie über Train/Test verteilen.
+
+### 2026-10-16 bis 21 · Wechsel auf AGAR als Hauptdatensatz (Jeremy)
+- Vollständiger AGAR-Datensatz erhalten (31 GB tar). Entpackung war bei 81 % abgebrochen – 6'861 Dateien inkl.
+  `training_lists/` nachgezogen, alle 36'008 Dateien gegen das Archiv geprüft (Grössen stimmen).
+- **Entscheid:** AGAR ist Haupt- und Testdatensatz; Makrai wird externer Generalisierungstest ganz am Schluss.
+- **Befund Datensatz** (`scripts/build_index.py`): 12'273 countable (0–300 Kolonien), 1'216 empty, 4'511 uncountable
+  (Zahl = -1, keine Boxen → unbrauchbar für Regression). Subsets: dark 9'649, bright 2'088, vague 994 (DSLR ~3500×4000),
+  lower-res 5'269 (2048×2048). 3'232 Mischkulturen. Koloniezahl stark rechtsschief (Median 13–18, 95 % < 55 bzw. 118).
+  Kolonie-Grösse: Median 1.9 % (bright) / 3.1 % (dark) / 4.3 % (lower-res) der Bildbreite.
+- **Befund offizieller Split:** nur Train/Val (75/25, zufällig pro Subset), kein Testset – im Paper diente Val als Test.
+  Spezies- und Zahl-Verteilung Train/Val gut balanciert.
+- **Befund Leakage** (`scripts/find_duplicates.py`): Dieselbe Schale wurde oft mehrfach fotografiert (gedreht, andere
+  Beleuchtung, zweite Kamera dark↔lower-res). Erkannt über die Kolonie-Geometrie (sortierte paarweise Abstände,
+  Schwellen gegen Null-Verteilung validiert, 0 % falsch positiv; drei Paare visuell bestätigt – gleicher Aufdruck auf
+  der Schale). Ergebnis: 962 sichere Paare, 1'415 Bilder, 651 Schalen-Gruppen; **279 der 3'067 offiziellen
+  Val-Bilder (9 %) haben ein Foto derselben Schale im offiziellen Train.**
+- **Entscheid Split** (`scripts/make_splits.py`, Details in `data/splits/*_report.md`):
+  - `official_v1`: 1:1 wie im Paper – nur für das Vergleichs-Experiment E01.
+  - `grouped_v1` (Hauptprotokoll): Test = offizielle Val-Liste ohne Schalen, die auch im Train fotografiert wurden;
+    Train/Val = offizielle Train-Liste 85/15 nach Schalen-Gruppen, stratifiziert nach Subset × Spezies × Dichteklasse;
+    leere Platten (Zahl 0) mit denselben Regeln verteilt; uncountable nicht verwendet.
+- **Entscheid Hauptdaten:** lower-res-Subset (4'686 Bilder, grösste Kolonien, ~1.1 GB bei 1024 px) für alle
+  Faktor-Experimente; dark als zweites Subset für Cross-Domain-Experimente (E10/E11).
+- **Entscheid Protokoll:** git-basiert (Config pro Experiment mit Hypothese, automatische results.csv + Run-Ordner +
+  Journal-Eintrag), Weights & Biases optional.
+
+### Experimentplan (Stand 2026-10-21)
+
+| Nr. | Faktor | Config | Status |
+|---|---|---|---|
+| E00 | Baseline ResNet18, lower-res, 384 px, log1p, L1, Augmentation | `E00_baseline` | geplant |
+| E01 | 1:1 Paper-Protokoll (offizieller Split, Leakage-Effekt) | `E01_paper_split` | geplant |
+| E02 | Eingabeauflösung 224 / 512 px | `E02_res224`, `E02_res512` | geplant |
+| E03 | Augmentation aus | `E03_no_augment` | geplant |
+| E04 | Ohne Vortraining | `E04_scratch` | geplant |
+| E05 | Nur Kopf trainieren (Variante A) | `E05_head_only` | geplant |
+| E06 | Loss MSE statt L1 | `E06_loss_mse` | geplant |
+| E07 | Ziel Koloniezahl statt log1p | `E07_target_count` | geplant |
+| E08 | Eigenes kleines CNN | `E08_small_cnn` | geplant |
+| E09 | Lernrate 1e-3 / 1e-4 | `E09_lr_1e-3`, `E09_lr_1e-4` | geplant |
+| E10 | Subset dark + Cross-Domain | `E10_dark` | geplant |
+| E11 | lower-res + dark kombiniert | `E11_lowres_dark` | geplant |
+| F | Finaler Test (bestes Modell) + Makrai extern | `cfu.evaluate --final` / `--external makrai` | ganz am Schluss |
+
+---
+
+## Phase 1 – Läufe
+
+_(Einträge folgen automatisch durch `python -m cfu.train`)_

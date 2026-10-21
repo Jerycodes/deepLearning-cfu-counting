@@ -1,0 +1,10 @@
+name: E09_lr_1e-4
+description: 'Faktor Lernrate: 1e-4 (3x tiefer)'
+author: Jeremy
+created: '2026-10-21'
+based_on: E00_baseline
+hypothesis: |
+  Tiefere Lernrate = vorsichtigeres Feintuning. Erwartung: langsamere Konvergenz, in 20 Epochen evtl.
+  noch nicht am Optimum, dafür stabil.
+train:
+  lr: 0.0001

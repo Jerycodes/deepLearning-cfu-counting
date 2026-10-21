@@ -1,0 +1,10 @@
+name: E07_target_count
+description: 'Faktor Zielvariable: Koloniezahl direkt statt log1p'
+author: Jeremy
+created: '2026-10-21'
+based_on: E00_baseline
+hypothesis: |
+  Ohne log-Transformation dominieren dichte Platten (bis 225) den Loss. Erwartung: besserer absoluter
+  MAE bei dichten Platten, schlechterer relativer Fehler (sMAPE) bei dünnen Platten (1–10 Kolonien).
+data:
+  target: count

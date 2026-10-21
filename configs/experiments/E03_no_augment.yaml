@@ -1,0 +1,11 @@
+name: E03_no_augment
+description: 'Faktor Augmentation: keine Augmentation'
+author: Jeremy
+created: '2026-10-21'
+based_on: E00_baseline
+hypothesis: |
+  Ohne Flips/Drehungen/Farbjitter sieht das Netz jede Platte in jeder Epoche identisch. Erwartung:
+  Train-Loss sinkt schneller, Val-MAE wird schlechter und steigt früher wieder an (Overfitting, Woche
+  4).
+data:
+  augment: false

@@ -1,0 +1,10 @@
+name: E06_loss_mse
+description: 'Faktor Loss: MSE statt L1 (auf log1p-Ziel)'
+author: Jeremy
+created: '2026-10-21'
+based_on: E00_baseline
+hypothesis: |
+  MSE bestraft grosse Fehler quadratisch. Erwartung: ähnlicher MAE, evtl. besserer RMSE bei dichten
+  Platten, aber empfindlicher auf Ausreisser/Label-Rauschen.
+train:
+  loss: mse

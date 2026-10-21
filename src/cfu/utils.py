@@ -1,0 +1,59 @@
+"""Kleine Helfer: Seeds, Gerät, Git-Commit, Zeit."""
+from __future__ import annotations
+
+import os
+import random
+import subprocess
+import time
+from datetime import datetime
+
+import numpy as np
+
+
+def set_seed(seed: int = 42) -> None:
+    """Seeds für Python, NumPy und (falls vorhanden) PyTorch – Prinzip Reproduzierbarkeit (Woche 4)."""
+    random.seed(seed)
+    np.random.seed(seed)
+    os.environ["PYTHONHASHSEED"] = str(seed)
+    try:
+        import torch
+
+        torch.manual_seed(seed)
+        torch.cuda.manual_seed_all(seed)
+    except ImportError:
+        pass
+
+
+def get_device():
+    """Geräteunabhängiger Code (Folien Woche 4): GPU, Apple MPS oder CPU."""
+    import torch
+
+    if hasattr(torch, "accelerator") and torch.accelerator.is_available():
+        return torch.device(torch.accelerator.current_accelerator().type)
+    if torch.cuda.is_available():
+        return torch.device("cuda")
+    if getattr(torch.backends, "mps", None) and torch.backends.mps.is_available():
+        return torch.device("mps")
+    return torch.device("cpu")
+
+
+def git_commit(short: bool = True) -> str:
+    """Aktueller Git-Commit (für summary.json / results.csv), '' wenn kein Git."""
+    try:
+        out = subprocess.check_output(["git", "rev-parse", "--short" if short else "HEAD"], stderr=subprocess.DEVNULL)
+        dirty = subprocess.call(["git", "diff", "--quiet"], stderr=subprocess.DEVNULL) != 0
+        return out.decode().strip() + ("+dirty" if dirty else "")
+    except Exception:
+        return ""
+
+
+def now_str() -> str:
+    return datetime.now().strftime("%Y-%m-%d %H:%M")
+
+
+class Timer:
+    def __init__(self):
+        self.t0 = time.time()
+
+    def minutes(self) -> float:
+        return (time.time() - self.t0) / 60
