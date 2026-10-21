@@ -99,10 +99,30 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 
 ## E00_baseline — Baseline: ResNet18 (ImageNet) feingetunt, lower-res, 384 px, log1p-Ziel, L1-Loss, Augmentation
 <!-- run:E00_baseline -->
+- **Status:** Pilotlauf zum Ausprobieren der Pipeline (Colab, T4). Interpretation von Claude als Muster für die Einträge – ab E01 schreibt die Gruppe selbst.
 - **Datum / Autor:** 2026-10-21 13:22 / Jeremy  (Git -)
 - **Hypothese / Warum:** Ein vortrainiertes ResNet18 mit Regressionskopf lernt die Koloniezahl aus dem Gesamtbild, wenn die Kolonien gross genug bleiben (lower-res: Median-Kolonie ~4 % der Bildbreite = ~16 px bei 384 px). Erwartung: Val-MAE deutlich unter dem trivialen Modell «immer Median» (~12 Kolonien) und sMAPE unter 30 %. Das log1p-Ziel soll die rechtsschiefe Verteilung (Median 13, max 225) entschärfen; L1 ist robust gegen Ausreisser.
 - **Setup:** basiert auf `-` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
 - **Resultat (Val, beste Epoche 17/20):** MAE **1.48** · RMSE 3.29 · sMAPE 14.2 % · R² 0.971 · Bias -0.55 · 23.3 min auf cuda
 - **Artefakte:** `experiments/runs/E00_baseline/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:**
+  - Hypothese bestätigt: MAE 1.48 Kolonien (trivialer Median-Schätzer ≈ 12), sMAPE 14 % (< 30 %), R² 0.97; 96 % der
+    Platten landen in der richtigen Dichteklasse, 91 % der Vorhersagen liegen innerhalb ±3 Kolonien bzw. ±10 %.
+  - Lernkurven: Val-MAE fällt von 4.6 (Epoche 1) auf 1.5 (ab Epoche 14). Ausreisser in Epoche 3, 7 und 12, solange die
+    Lernrate hoch ist; ab Epoche 14 (Cosine-LR < 1e-4) stabil. Train-Loss sinkt weiter, Val-Loss ist ab Epoche 16 flach
+    → Plateau erreicht, kein Overfitting (Val-Loss liegt unter Train-Loss, weil Train mit Augmentation und Dropout
+    gemessen wird). Mehr Epochen bringen bei dieser Konfiguration wenig.
+  - Wo das Modell danebenliegt: systematische **Unterzählung bei dichten Platten** – Bias −0.65 (11–50), −2.4 (51–100),
+    −18 (>100, nur 3 Bilder). Recall der Klasse 51–100 nur 78 % (9 von 41 als 11–50 eingestuft). Die 8 schlechtesten
+    Val-Bilder sind fast alle Mischkulturen mit 40–107 Kolonien, Vorhersage ~30 % zu tief (z.B. 15009: 47 → 16;
+    15346: 104 → 74) – verschmelzende Kolonien und zwei Spezies pro Platte. B. subtilis (n = 13) am schwächsten (MAE 3.8).
+  - Dünne und leere Platten sehr gut: 1–10 Kolonien MAE 0.45, 70 % exakt, 92 % innerhalb ±1; alle 29 leeren Platten
+    erkannt (Sensitivität 1.0), 2 Platten mit 1–2 Kolonien fälschlich als leer (Spezifität 0.997). Zählbarer Bereich
+    25–250: Sensitivität 0.96, Spezifität 0.97.
+  - Einordnung Paper (Detektion, lower-res, offizielles Val mit Leakage): MAE 1.57–1.83 – unsere Regression liegt
+    absolut gleichauf, beim sMAPE (14 % vs. 3.8–4.7 %) klar dahinter, weil bei 1–10 Kolonien schon ±1 Kolonie 15–30 %
+    Fehler bedeutet. Für die Verdünnungsreihe zählt genau dieser relative Fehler → Fokus der nächsten Experimente.
+- **Nächster Schritt:** E01 (Paper-Split: wie gross ist der Leakage-Effekt?), E02_res512 (hilft mehr Auflösung bei
+  dichten Platten / Mischkulturen?), E07_target_count (verschwindet die Unterzählung ohne log-Ziel?), E00_baseline_s7
+  (Seed-Schwankung messen, bevor kleine Unterschiede interpretiert werden). Fehleranalyse Teil 11: die schlechtesten
+  Bilder (Mischkulturen) anschauen.
