@@ -140,6 +140,12 @@ def run(cfg: dict, smoke: bool = False) -> dict:
     }
     tracker.finish(summary)
     append_journal_entry(cfg, summary)
+    try:
+        from cfu.report import build_report
+
+        print("Report:", build_report(cfg["name"]))
+    except Exception as e:  # Report ist Komfort, kein Muss
+        print(f"(Report nicht erzeugt: {e})")
     print(f"Fertig in {summary['minutes']} min. Run-Ordner: {tracker.run_dir}")
     print("Nächster Schritt: Interpretation im Journal ergänzen (experiments/JOURNAL.md) und committen.")
     return summary

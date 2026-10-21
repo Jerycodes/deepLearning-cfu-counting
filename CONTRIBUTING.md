@@ -47,7 +47,7 @@ Konflikt zu melden. Falls doch einmal ein Konflikt erscheint: beide Zeilen/Eintr
 
 - Nachricht nennt das Experiment und die Kernzahl: `E12: Drehung 180° – Val-MAE 2.9 (Baseline 3.1)`.
 - Immer committen: `configs/experiments/*.yaml`, `experiments/JOURNAL.md`, `experiments/results.csv`,
-  `experiments/runs/<NAME>/` (ohne `checkpoints/`, per .gitignore ausgeschlossen).
+  `experiments/runs/<NAME>/` inkl. `report.html` (ohne `checkpoints/`, per .gitignore ausgeschlossen).
 - Nie committen: Bilder, ZIPs, Checkpoints, `configs/paths.local.yaml`.
 
 ## Namen

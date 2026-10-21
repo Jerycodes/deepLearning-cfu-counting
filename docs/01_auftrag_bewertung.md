@@ -54,3 +54,21 @@ sobald es vorliegt, Struktur des Notebooks damit abgleichen.
 | 9 | Parameterstudien & Experimente | E02 (Auflösung), E09 (Lernrate), E03, E06, E07, E10/E11 (Subsets) |
 | 10 | Fehleranalyse | schlechteste Bilder, Fehler nach Dichte/Spezies/Hintergrund, Leakage-Effekt (E01) |
 | 11 | Bonus Explainability | Grad-CAM |
+
+## Anspruch: Note 6 – was über «alles abgedeckt» hinausgeht
+
+Abdeckung der 11 Punkte ist die Pflicht. Die Höchstnote entscheidet sich an der Tiefe, nicht an der Zahl der Läufe:
+
+1. **Jedes Experiment mit Hypothese vorher und Interpretation nachher** – nicht «MAE 3.1 vs. 3.4», sondern *warum*,
+   belegt mit Lernkurven, Fehlern pro Dichteklasse und Beispielbildern.
+2. **Statistische Sorgfalt:** Seed-Wiederholung der Baseline (Schwankung kennen, bevor man Effekte behauptet),
+   Effektgrössen statt nur p-Werte, Vergleiche immer auf demselben Split.
+3. **Der Leakage-Befund** (Mehrfach-Fotos derselben Schale, E01 als Messung des Effekts) – eigene Erkenntnis über
+   den Datensatz, die über das Paper hinausgeht. Sauber dokumentieren und im Notebook zeigen.
+4. **Fehleranalyse mit Ursachen:** wo das Modell scheitert (dichte Platten, Mischkulturen, Unterzählung) und was
+   daraus folgt (Auflösung, Zielvariable, Loss) – und mindestens ein Experiment, das die vermutete Ursache testet.
+5. **Generalisierung ehrlich messen:** einmaliger Test, Cross-Domain (dark), externer Datensatz (Makrai) –
+   inklusive dem, was nicht funktioniert.
+6. **Bonus Grad-CAM mit Aussage:** schaut das Netz auf Kolonien oder auf Rand/Aufdruck? Mit Beispielen.
+7. **Lesbarkeit:** Notebook führt den Leser durch die Geschichte (Daten → Split → Baseline → Faktoren → Fehler →
+   Generalisierung → Fazit); Journal und Repo sind der Beleg. Grenzen und offene Fragen benennen.
