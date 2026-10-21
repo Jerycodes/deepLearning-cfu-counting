@@ -220,8 +220,11 @@ def write_split_report(index: pd.DataFrame, split: pd.DataFrame, name: str, out_
     md += [_md_table(desc), ""]
 
     md += ["## Statistische Tests (Vergleichbarkeit der Splits)", ""]
-    md += ["Nullhypothese: gleiche Verteilung. Grosse p-Werte (> 0.05) = kein Hinweis auf einen Unterschied.", ""]
-    trows = [{"Test": k, "Statistik": round(v["statistic"], 4), "p-Wert": round(v["p_value"], 4), "Methode": v["method"]}
+    md += ["Nullhypothese: gleiche Verteilung. Grosse p-Werte (> 0.05) = kein Hinweis auf einen Unterschied. "
+           "Bei tausenden Bildern werden auch winzige Unterschiede signifikant – deshalb zählt die Effektgrösse: "
+           "KS-Distanz D < 0.05 bzw. Cramérs V < 0.1 = vernachlässigbar.", ""]
+    trows = [{"Test": k, "Statistik": round(v["statistic"], 4), "Effekt (D bzw. V)": round(v.get("cramers_v", v["statistic"]), 4),
+              "p-Wert": round(v["p_value"], 4), "Methode": v["method"]}
              for k, v in verification.get("tests", {}).items()]
     if trows:
         md += [_md_table(pd.DataFrame(trows), index=False, floatfmt=".4f"), ""]

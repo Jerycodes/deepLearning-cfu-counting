@@ -52,9 +52,9 @@ Koloniezahl countable, pro Subset:
 
 ## Befund: Mehrfach-Fotos derselben Schale (Leakage)
 
-Siehe `docs/03_split_strategie.md` und `data/index/agar_duplicate_pairs.csv`: 962 sichere Paare, 1'415 Bilder,
-651 Schalen-Gruppen – vor allem dark ↔ lowres (dieselbe Schale mit beiden Kameras), dark ↔ dark und lowres ↔ lowres
-(gedreht, andere Beleuchtung). 279 der 3'067 offiziellen Val-Bilder (9 %) haben ein Trainings-Foto derselben Schale.
+Siehe `docs/03_split_strategie.md` und `data/index/agar_duplicate_pairs.csv`: 955 sichere Paare, 1'407 Bilder,
+648 Schalen-Gruppen – vor allem dark ↔ lowres (dieselbe Schale mit beiden Kameras), dark ↔ dark und lowres ↔ lowres
+(gedreht, andere Beleuchtung). 278 der 3'067 offiziellen Val-Bilder (9 %) haben ein Trainings-Foto derselben Schale.
 
 ## Was wir verwenden
 

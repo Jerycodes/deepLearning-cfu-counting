@@ -60,7 +60,7 @@ Folien Woche 1/2). Das Notebook `notebooks/cfu_counting.ipynb` liest diese Datei
 - **Befund Leakage** (`scripts/find_duplicates.py`): Dieselbe Schale wurde oft mehrfach fotografiert (gedreht, andere
   Beleuchtung, zweite Kamera dark↔lower-res). Erkannt über die Kolonie-Geometrie (sortierte paarweise Abstände,
   Schwellen gegen Null-Verteilung validiert, 0 % falsch positiv; drei Paare visuell bestätigt – gleicher Aufdruck auf
-  der Schale). Ergebnis: 962 sichere Paare, 1'415 Bilder, 651 Schalen-Gruppen; **279 der 3'067 offiziellen
+  der Schale). Ergebnis: 955 sichere Paare, 1'407 Bilder, 648 Schalen-Gruppen; **278 der 3'067 offiziellen
   Val-Bilder (9 %) haben ein Foto derselben Schale im offiziellen Train.**
 - **Entscheid Split** (`scripts/make_splits.py`, Details in `data/splits/*_report.md`):
   - `official_v1`: 1:1 wie im Paper – nur für das Vergleichs-Experiment E01.
@@ -95,3 +95,4 @@ Folien Woche 1/2). Das Notebook `notebooks/cfu_counting.ipynb` liest diese Datei
 ## Phase 1 – Läufe
 
 _(Einträge folgen automatisch durch `python -m cfu.train`)_
+

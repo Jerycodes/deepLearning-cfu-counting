@@ -19,8 +19,8 @@ Vorverarbeitung nur auf Train fitten, Split fixieren. Und: Train = lernen, Val =
   Schalen): 0 % unter den Schwellen (`data/index/duplicate_null_check.csv`). Drei Paare visuell geprüft:
   identisches Kolonie-Muster und derselbe Aufdruck auf der Schale (z.B. 4626 Train ↔ 7290 Val, gedreht).
 
-- Ergebnis: 962 sichere Paare, 1'415 Bilder, 651 Schalen-Gruppen (Grössen 2 bis 8).
-  **279 der 3'067 offiziellen Val-Bilder (9 %) haben ein Foto derselben Schale im Train.**
+- Ergebnis: 955 sichere Paare, 1'407 Bilder, 648 Schalen-Gruppen (Grössen 2 bis 8).
+  **278 der 3'067 offiziellen Val-Bilder (9 %) haben ein Foto derselben Schale im Train.**
   Ein Netz kann solche Schalen *wiedererkennen* statt *zählen* → Val-Fehler zu optimistisch.
 
 ## Split 1: `official_v1.csv` – 1:1 wie im Paper
@@ -40,6 +40,11 @@ den übrigen.
    zufälliger Reihenfolge (Seed 42) auf Val verteilt, bis das 15-%-Kontingent des Stratums voll ist).
 3. **Leere Platten** (Zahl 0, nicht in den Listen) werden mit denselben Regeln verteilt (~25 % Test, Rest 85/15).
 4. **uncountable** (Zahl -1) ist `unused`.
+
+Ergebnis `grouped_v1` (Seed 42): Train 8'832 · Val 1'563 · Test 3'094 (unused 4'511 uncountable); im Hauptsubset
+lower-res: Train 3'053 · Val 621 · Test 1'012. 278 Bilder haben den Test wegen Schalen-Duplikaten verlassen.
+Spezies- und Dichteklassen-Anteile stimmen über die Splits auf 1–2 Prozentpunkte überein; die KS-Distanz der
+Koloniezahl Train vs. Test beträgt 0.04 (vernachlässigbar, bei n > 3'000 trotzdem «signifikant» – Effektgrösse zählt).
 
 Prüfung (`scripts/check_split.py`, läuft bei jedem `make_splits`): keine Gruppe in zwei Splits, keine uncountable,
 Test nur aus offiziellem Val (+ leere Platten); Chi²-Test Spezies × Split und KS-Test der Koloniezahl Train vs.

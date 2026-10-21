@@ -1,0 +1,69 @@
+{
+  "official_v1": {
+    "n": {
+      "train": 9202,
+      "val": 3067
+    },
+    "groups_in_multiple_splits": 263
+  },
+  "grouped_v1": {
+    "seed": 42,
+    "val_frac": 0.15,
+    "n": {
+      "train": 8832,
+      "test": 3094,
+      "val": 1563
+    },
+    "groups_in_multiple_splits": 0,
+    "tests": {
+      "species_train_vs_val": {
+        "statistic": 0.0024,
+        "p_value": 1.0
+      },
+      "count_train_vs_val": {
+        "statistic": 0.0106,
+        "p_value": 0.998
+      },
+      "count_train_vs_val_bright": {
+        "statistic": 0.0277,
+        "p_value": 1.0
+      },
+      "count_train_vs_val_dark": {
+        "statistic": 0.0258,
+        "p_value": 0.8044
+      },
+      "count_train_vs_val_lowres": {
+        "statistic": 0.0213,
+        "p_value": 0.9685
+      },
+      "count_train_vs_val_vague": {
+        "statistic": 0.0864,
+        "p_value": 0.521
+      },
+      "species_train_vs_test": {
+        "statistic": 4.8567,
+        "p_value": 0.5623
+      },
+      "count_train_vs_test": {
+        "statistic": 0.0387,
+        "p_value": 0.0021
+      },
+      "count_train_vs_test_bright": {
+        "statistic": 0.0466,
+        "p_value": 0.6418
+      },
+      "count_train_vs_test_dark": {
+        "statistic": 0.0406,
+        "p_value": 0.0476
+      },
+      "count_train_vs_test_lowres": {
+        "statistic": 0.0529,
+        "p_value": 0.0273
+      },
+      "count_train_vs_test_vague": {
+        "statistic": 0.0458,
+        "p_value": 0.8772
+      }
+    }
+  }
+}

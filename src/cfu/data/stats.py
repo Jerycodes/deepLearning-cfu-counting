@@ -21,6 +21,8 @@ def _chi2_stat(table: np.ndarray) -> float:
 
 def chi2_independence(a: pd.Series, b: pd.Series, n_perm: int = 2000, seed: int = 0) -> dict:
     """Chi²-Test auf Unabhängigkeit (z.B. Spezies × Split). Ohne scipy: Permutations-p-Wert."""
+    a = pd.Series(np.asarray(a))  # Index verwerfen, sonst richtet crosstab nach Index aus
+    b = pd.Series(np.asarray(b))
     table = pd.crosstab(a, b).to_numpy(dtype=float)
     stat = _chi2_stat(table)
     dof = (table.shape[0] - 1) * (table.shape[1] - 1)
@@ -37,7 +39,10 @@ def chi2_independence(a: pd.Series, b: pd.Series, n_perm: int = 2000, seed: int 
                 count += 1
         p = (count + 1) / (n_perm + 1)
         method = f"chi2 (Permutation, {n_perm})"
-    return {"statistic": stat, "dof": dof, "p_value": p, "method": method}
+    n = table.sum()
+    k = min(table.shape) - 1
+    cramers_v = float(np.sqrt(stat / (n * k))) if n > 0 and k > 0 else float("nan")
+    return {"statistic": stat, "dof": dof, "p_value": p, "method": method, "cramers_v": cramers_v, "n": int(n)}
 
 
 def _ks_stat(x: np.ndarray, y: np.ndarray) -> float:
