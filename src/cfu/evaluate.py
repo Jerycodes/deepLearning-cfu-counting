@@ -22,7 +22,7 @@ from cfu import repo_root
 from cfu.config import load_yaml
 from cfu.data.dataset import build_eval_loader, external_table, load_tables, to_counts
 from cfu.engine import predict
-from cfu.metrics import density_confusion, format_metrics, metrics_by_group, regression_metrics
+from cfu.metrics import binary_report, density_confusion, format_metrics, metrics_by_group, regression_metrics
 from cfu.models import build_model
 from cfu.utils import get_device, git_commit, now_str
 
@@ -58,6 +58,10 @@ def evaluate_table(cfg: dict, model, table: pd.DataFrame, device, label: str) ->
     m = regression_metrics(df["y_true"], df["y_pred"])
     print(f"{label}: {format_metrics(m)}")
     print(metrics_by_group(df, "density_bin").round(2).to_string(index=False))
+    for cond in ("empty", "countable"):
+        b = binary_report(df["y_true"], df["y_pred"], cond)
+        print(f"  {cond:10s} Sensitivität {b['sensitivity']:.3f} | Spezifität {b['specificity']:.3f} | Precision {b['precision']:.3f}")
+    m.update({f"{c}_{k}": v for c in ("empty", "countable") for k, v in binary_report(df["y_true"], df["y_pred"], c).items() if k in ("sensitivity", "specificity", "precision")})
     return m, df.sort_values("abs_error", ascending=False)
 
 

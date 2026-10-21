@@ -12,6 +12,14 @@ Alle Metriken werden im Zähl-Raum berechnet (Kolonien), auch wenn das Netz log1
     acc@k   Anteil Bilder mit |Fehler| <= max(k, 10 % der Zahl) – «praktisch korrekt gezählt».
     MAE pro Dichteklasse und Konfusionsmatrix der Dichteklassen (0 / 1-10 / 11-50 / 51-100 / >100):
             wo liegt das Modell daneben – bei leeren, dünnen oder dichten Platten?
+    Klassifikations-Sicht (Precision / Recall / F1 pro Dichteklasse, Sensitivität / Spezifität für
+            «Platte leer?» und «Zahl im zählbaren Bereich 25–250?»): die Fragen, die im Labor entschieden werden.
+
+Warum relative Fehler wichtig sind: Bei einer Verdünnungsreihe wird die Koloniezahl mit dem Verdünnungsfaktor
+hochgerechnet – ein Fehler von 2 Kolonien bei 5 (40 %) wiegt dort viel schwerer als 2 bei 200 (1 %).
+Deshalb sMAPE als zweite Hauptmetrik, Fehler immer auch pro Dichteklasse, und das log1p-Ziel im Training
+(macht den Loss relativ). Laborpraxis: ausgewertet werden meist Platten mit 25–250 Kolonien; sehr dünne Platten
+sind statistisch unsicher, sehr dichte gelten als «uncountable» – daher der Bereichs-Report.
 """
 from __future__ import annotations
 
@@ -66,3 +74,80 @@ def density_confusion(y_true: np.ndarray, y_pred: np.ndarray) -> pd.DataFrame:
 def format_metrics(m: dict) -> str:
     return (f"MAE {m['mae']:.2f} | RMSE {m['rmse']:.2f} | sMAPE {m['smape']:.1f}% | R² {m['r2']:.3f} | "
             f"Bias {m['bias']:+.2f} | n={m['n']}")
+
+
+# ----------------------------------------------------------------------------------------------
+# Klassifikations-Sicht auf die Regression: Dichteklassen, leere Platten, zählbarer Bereich
+# ----------------------------------------------------------------------------------------------
+
+def classification_report(y_true, y_pred, labels=None) -> pd.DataFrame:
+    """Precision / Recall (Sensitivität) / F1 pro Dichteklasse, dazu Makro-Mittel und Accuracy.
+
+    Vorhersage -> gerundete Zahl -> Dichteklasse. Zeigt, ob das Modell Platten in die richtige
+    «Grössenordnung» einordnet (z.B. dünn vs. mittel vs. dicht).
+    """
+    labels = labels or DENSITY_LABELS
+    t = np.array([density_bin(v) for v in np.asarray(y_true, dtype=float)])
+    p = np.array([density_bin(round(float(v))) for v in np.asarray(y_pred, dtype=float)])
+    rows = []
+    for lab in labels:
+        tp = int(((t == lab) & (p == lab)).sum())
+        fp = int(((t != lab) & (p == lab)).sum())
+        fn = int(((t == lab) & (p != lab)).sum())
+        support = int((t == lab).sum())
+        prec = tp / (tp + fp) if tp + fp else float("nan")
+        rec = tp / (tp + fn) if tp + fn else float("nan")
+        f1 = 2 * prec * rec / (prec + rec) if (prec + rec) and not np.isnan(prec) and not np.isnan(rec) else float("nan")
+        rows.append({"Dichteklasse": lab, "precision": prec, "recall": rec, "f1": f1, "support": support})
+    df = pd.DataFrame(rows)
+    macro = {"Dichteklasse": "Makro-Mittel", "precision": df["precision"].mean(), "recall": df["recall"].mean(),
+             "f1": df["f1"].mean(), "support": int(df["support"].sum())}
+    acc = {"Dichteklasse": "Accuracy", "precision": float((t == p).mean()), "recall": float("nan"), "f1": float("nan"),
+           "support": int(len(t))}
+    return pd.concat([df, pd.DataFrame([macro, acc])], ignore_index=True)
+
+
+def binary_report(y_true, y_pred, condition: str = "empty", lo: float = 25, hi: float = 250) -> dict:
+    """Sensitivität / Spezifität / Precision / NPV für eine praxisrelevante Ja/Nein-Frage.
+
+    condition = 'empty'      : Ist die Platte leer (0 Kolonien)?  Positiv = leer.
+                               Hohe Sensitivität = kaum leere Platten übersehen; hohe Spezifität = kaum Platten
+                               mit Kolonien fälschlich als leer gemeldet (im Labor der teurere Fehler).
+    condition = 'countable'  : Liegt die Zahl im zählbaren Bereich lo..hi (Standard 25–250 CFU, wie in der
+                               Verdünnungsreihe für die Hochrechnung verwendet)?  Positiv = im Bereich.
+    """
+    y_true = np.asarray(y_true, dtype=float)
+    y_pred = np.round(np.asarray(y_pred, dtype=float))
+    if condition == "empty":
+        t, p = y_true == 0, y_pred <= 0.5
+    elif condition == "countable":
+        t, p = (y_true >= lo) & (y_true <= hi), (y_pred >= lo) & (y_pred <= hi)
+    else:
+        raise ValueError(condition)
+    tp, tn = int((t & p).sum()), int((~t & ~p).sum())
+    fp, fn = int((~t & p).sum()), int((t & ~p).sum())
+    div = lambda a, b: a / b if b else float("nan")
+    return {"condition": condition, "tp": tp, "fp": fp, "fn": fn, "tn": tn,
+            "sensitivity": div(tp, tp + fn), "specificity": div(tn, tn + fp),
+            "precision": div(tp, tp + fp), "npv": div(tn, tn + fn), "n": int(len(t))}
+
+
+def plot_confusion(cm: pd.DataFrame, ax=None, title: str = "Konfusionsmatrix der Dichteklassen", normalize: bool = True):
+    """Heatmap: Farbe = Anteil pro wahrer Klasse (Zeile), Zahl = absolute Anzahl."""
+    import matplotlib.pyplot as plt
+
+    if ax is None:
+        _, ax = plt.subplots(figsize=(5.2, 4.4))
+    vals = cm.to_numpy(dtype=float)
+    shade = vals / np.maximum(vals.sum(1, keepdims=True), 1) if normalize else vals
+    ax.imshow(shade, cmap="Blues", vmin=0, vmax=1 if normalize else None)
+    ax.set_xticks(range(cm.shape[1]), cm.columns)
+    ax.set_yticks(range(cm.shape[0]), cm.index)
+    ax.set_xlabel("vorhergesagt")
+    ax.set_ylabel("wahr")
+    ax.set_title(title)
+    for i in range(cm.shape[0]):
+        for j in range(cm.shape[1]):
+            ax.text(j, i, f"{int(vals[i, j])}", ha="center", va="center",
+                    color="white" if shade[i, j] > 0.5 else "black", fontsize=9)
+    return ax

@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 from cfu import repo_root
-from cfu.metrics import metrics_by_group, regression_metrics
+from cfu.metrics import binary_report, classification_report, density_confusion, metrics_by_group, plot_confusion, regression_metrics
 from cfu.tracking import load_results
 
 RUNS = repo_root() / "experiments" / "runs"
@@ -110,3 +110,34 @@ def leakage_effect(run: str, split_path: str | Path) -> pd.DataFrame:
     train_groups = set(split[split["split"] == "train"]["dish_group"])
     df["dish_in_train"] = df["dish_group"].isin(train_groups)
     return metrics_by_group(df, "dish_in_train").round(2)
+
+
+def classification_view(run: str, name: str = "val_predictions.csv") -> dict:
+    """Klassifikations-Sicht auf einen Lauf: Report pro Dichteklasse, Konfusionsmatrix, leer?/zählbar?-Reports."""
+    df = load_predictions(run, name)
+    return {
+        "report": classification_report(df["y_true"], df["y_pred"]).round(3),
+        "confusion": density_confusion(df["y_true"], df["y_pred"]),
+        "empty": binary_report(df["y_true"], df["y_pred"], "empty"),
+        "countable_25_250": binary_report(df["y_true"], df["y_pred"], "countable"),
+        "relative_by_density": metrics_by_group(df, "density_bin").round(2),
+    }
+
+
+def plot_classification_view(run: str, name: str = "val_predictions.csv"):
+    """Konfusions-Heatmap + Balken Precision/Recall pro Dichteklasse."""
+    import matplotlib.pyplot as plt
+
+    v = classification_view(run, name)
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.2))
+    plot_confusion(v["confusion"], ax=axes[0], title=f"{run}: Dichteklassen (Zeile = wahr)")
+    rep = v["report"][v["report"]["Dichteklasse"].isin(["0", "1-10", "11-50", "51-100", ">100"])]
+    x = np.arange(len(rep))
+    axes[1].bar(x - 0.2, rep["precision"], 0.4, label="Precision")
+    axes[1].bar(x + 0.2, rep["recall"], 0.4, label="Recall (Sensitivität)")
+    axes[1].set_xticks(x, rep["Dichteklasse"])
+    axes[1].set_ylim(0, 1.05)
+    axes[1].set_title("pro Dichteklasse")
+    axes[1].legend(fontsize=8)
+    fig.tight_layout()
+    return fig
