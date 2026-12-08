@@ -1,0 +1,22 @@
+{
+  "run": "E10_dark",
+  "finished": "2026-12-08 23:18",
+  "git_commit": "",
+  "device": "cuda",
+  "n_train": 4408,
+  "n_val": 700,
+  "epochs_run": 20,
+  "best_epoch": 20,
+  "train_loss_best": 0.14373,
+  "val_loss_best": 0.08001,
+  "val_mae": 2.5784,
+  "val_rmse": 7.7434,
+  "val_smape": 11.85,
+  "val_r2": 0.9687,
+  "val_bias": -1.0976,
+  "val_acc_within_3_or_10pct": 89.29,
+  "minutes": 2.0,
+  "checkpoint": "/users/jjukic/deepLearning-cfu-counting/experiments/runs/E10_dark/checkpoints/best.pt",
+  "smoke": false,
+  "normalize_values": null
+}

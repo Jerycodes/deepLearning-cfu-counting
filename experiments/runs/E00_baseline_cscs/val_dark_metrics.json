@@ -1,0 +1,27 @@
+{
+  "run": "E00_baseline_cscs",
+  "split": "val",
+  "subsets": [
+    "dark"
+  ],
+  "external": null,
+  "date": "2026-12-08 23:24",
+  "git_commit": "",
+  "metrics": {
+    "mae": 27.855406061421547,
+    "rmse": 51.451017001079464,
+    "smape": 153.53160948182253,
+    "mape": 81.76562654665321,
+    "r2": -0.38262209401762926,
+    "bias": -27.795441279954144,
+    "median_ae": 10.726281717419624,
+    "acc_within_3_or_10pct": 33.0,
+    "n": 700,
+    "empty_sensitivity": 0.9857142857142858,
+    "empty_specificity": 0.5777777777777777,
+    "empty_precision": 0.20597014925373133,
+    "countable_sensitivity": 0.024096385542168676,
+    "countable_specificity": 1.0,
+    "countable_precision": 1.0
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "run": "E10_dark",
+  "split": "val",
+  "subsets": [
+    "dark"
+  ],
+  "external": null,
+  "date": "2026-12-08 23:24",
+  "git_commit": "",
+  "metrics": {
+    "mae": 2.5784361786688015,
+    "rmse": 7.743363115167375,
+    "smape": 11.849850401972791,
+    "mape": 9.051468893014686,
+    "r2": 0.9686833847875568,
+    "bias": -1.0976023282988796,
+    "median_ae": 0.6387863159179688,
+    "acc_within_3_or_10pct": 89.28571428571429,
+    "n": 700,
+    "empty_sensitivity": 0.9714285714285714,
+    "empty_specificity": 0.9952380952380953,
+    "empty_precision": 0.9577464788732394,
+    "countable_sensitivity": 0.9678714859437751,
+    "countable_specificity": 0.9800443458980045,
+    "countable_precision": 0.964
+  }
+}
