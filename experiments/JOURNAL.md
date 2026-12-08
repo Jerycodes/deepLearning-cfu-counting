@@ -126,3 +126,18 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
   dichten Platten / Mischkulturen?), E07_target_count (verschwindet die Unterzählung ohne log-Ziel?), E00_baseline_s7
   (Seed-Schwankung messen, bevor kleine Unterschiede interpretiert werden). Fehleranalyse Teil 11: die schlechtesten
   Bilder (Mischkulturen) anschauen.
+
+
+## E02_res224 — Faktor Eingabeauflösung: 224 px statt 384 px
+<!-- run:E02_res224 -->
+- **Datum / Autor:** 2026-12-07 20:26 / Katharina  (Git -)
+- **Hypothese / Warum:** Kolonien sind klein; bei 224 px ist eine Median-Kolonie nur ~9 px gross. Erwartung: spürbar schlechterer MAE als E00 – vor allem bei dichten Platten (>50 Kolonien), wo Kolonien verschmelzen.
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 224 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
+- **Resultat (Val, beste Epoche 19/20):** MAE **1.65** · RMSE 3.86 · sMAPE 19.2 % · R² 0.960 · Bias -0.55 · 18.8 min auf cuda
+- **Artefakte:** `experiments/runs/E02_res224/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** Die Hypothese wird durch diesen einzelnen Lauf gestützt: Gegenüber E00 (384 px) steigt der Val-MAE von 1.4825 auf 1.6466 (+11.1 %), RMSE von 3.2899 auf 3.8649 und sMAPE von 14.193 auf 19.246 %. R² sinkt von 0.9709 auf 0.9599. Die gemessene Laufzeit sinkt von 23.3 auf 18.8 min (-19.3 %); Colab-Auslastung und Laufzeitumgebung können den Zeitvergleich beeinflussen. Kleinere Eingaben sparen hier Rechenzeit, kosten aber Genauigkeit. Der vermutete Mechanismus (weniger erkennbare Koloniedetails) ist damit noch nicht nachgewiesen. Ein Seed pro Konfiguration erlaubt keine Aussage zur statistischen Signifikanz.
+- **Nächster Schritt:** 384 px vorläufig als Referenz beibehalten; Fehler nach Dichte vergleichen und Seed-Wiederholungen bzw. E02_res512 planen. Testset bleibt unberührt.
+
+- **Import / Herkunft:** Am 2026-12-07 aus dem vollständigen Colab-Backup `E02_res224_20261207_202641_913318.zip` übernommen; vorheriges Teilbackup unverändert aufbewahrt. Codebasis laut COLAB_SOURCE.json: aad47c90fcebddfb4ec561176125d97d23ac92ce (exp/E02_res224). Checkpoint separat ausserhalb des Repositories gesichert.
+
+- **Nachprüfung nach Dichte:** Dieselben 621 Val-Bild-IDs in beiden Läufen. MAE steigt bei 1–10 Kolonien von 0.448 auf 0.582 (n=272), bei 11–50 von 2.061 auf 2.112 (n=276), bei 51–100 von 4.016 auf 4.309 (n=41) und bei >100 von 21.699 auf 34.438 (n=3). Der stärkste absolute Anstieg liegt bei >100, ist wegen nur drei Bildern aber unsicher.
