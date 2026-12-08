@@ -5,6 +5,7 @@ import os
 import random
 import subprocess
 import time
+from pathlib import Path
 from datetime import datetime
 
 import numpy as np
@@ -40,8 +41,11 @@ def get_device():
 def git_commit(short: bool = True) -> str:
     """Aktueller Git-Commit (für summary.json / results.csv), '' wenn kein Git."""
     try:
-        out = subprocess.check_output(["git", "rev-parse", "--short" if short else "HEAD"], stderr=subprocess.DEVNULL)
-        dirty = subprocess.call(["git", "diff", "--quiet"], stderr=subprocess.DEVNULL) != 0
+        # Fix 09.12.2026: vorher fehlte «HEAD» bei --short → git brach ab, git_commit war in allen Läufen leer.
+        root = Path(__file__).resolve().parents[2]
+        cmd = ["git", "rev-parse", "--short", "HEAD"] if short else ["git", "rev-parse", "HEAD"]
+        out = subprocess.check_output(cmd, cwd=root, stderr=subprocess.DEVNULL)
+        dirty = subprocess.call(["git", "diff", "--quiet"], cwd=root, stderr=subprocess.DEVNULL) != 0
         return out.decode().strip() + ("+dirty" if dirty else "")
     except Exception:
         return ""
