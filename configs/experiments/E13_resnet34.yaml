@@ -1,0 +1,11 @@
+name: E13_resnet34
+description: 'Tieferes Backbone: ResNet34'
+author: Josip
+created: '2026-12-08'
+based_on: E00_baseline
+hypothesis: 'Der Fehler konzentriert sich auf dichte Platten (51-100 Kolonien: MAE
+  ~4.5). Ein tieferes Netz (21 statt 11 Mio. Parameter) könnte komplexere Muster wie
+  verschmolzene Kolonien besser auflösen. Erwartung: kleinerer MAE bei >50 Kolonien;
+  bei ~3000 Trainingsbildern aber Overfitting-Risiko.'
+model:
+  arch: resnet34

@@ -286,3 +286,33 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Artefakte:** `experiments/runs/E01_paper_split/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
 - **Nächster Schritt:** _(ausfüllen)_
+
+## E12_jitter04 — Stärkerer Farb-/Kontrast-Jitter (0.4 statt 0.2)
+- **Status:** geplant (2026-12-08, Josip)
+- **Hypothese / Warum:** Fehleranalyse E00 (Bild 13358): kontrastarme B. subtilis auf dunklem Grund werden stark unterzählt. Mehr Helligkeits-/Kontrastvariation im Training soll das Netz robuster gegen schwachen Kontrast machen. Erwartung: kleinerer Fehler bei B. subtilis, Gesamt-MAE gleich oder besser; Risiko: zu starker Jitter verwischt schwache Kolonien.
+- **Abweichung von `E00_baseline`:** data.augment_params.color_jitter=0.4
+- **Resultat / Interpretation:** _(folgt nach dem Lauf – cfu.train ersetzt diesen Eintrag automatisch)_
+
+## E13_resnet34 — Tieferes Backbone: ResNet34
+- **Status:** geplant (2026-12-08, Josip)
+- **Hypothese / Warum:** Der Fehler konzentriert sich auf dichte Platten (51-100 Kolonien: MAE ~4.5). Ein tieferes Netz (21 statt 11 Mio. Parameter) könnte komplexere Muster wie verschmolzene Kolonien besser auflösen. Erwartung: kleinerer MAE bei >50 Kolonien; bei ~3000 Trainingsbildern aber Overfitting-Risiko.
+- **Abweichung von `E00_baseline`:** model.arch=resnet34
+- **Resultat / Interpretation:** _(folgt nach dem Lauf – cfu.train ersetzt diesen Eintrag automatisch)_
+
+## E13_resnet50 — Tieferes Backbone: ResNet50
+- **Status:** geplant (2026-12-08, Josip)
+- **Hypothese / Warum:** Wie E13_resnet34, eine Stufe grösser (25 Mio. Parameter, Bottleneck-Blöcke). Zusammen mit E00/E13_resnet34 zeigt das den Effekt der Modellgrösse als Kurve statt als Einzelpunkt.
+- **Abweichung von `E00_baseline`:** model.arch=resnet50
+- **Resultat / Interpretation:** _(folgt nach dem Lauf – cfu.train ersetzt diesen Eintrag automatisch)_
+
+## E14_density — Eigenes Modell: Dichtekarte statt einer Zahl (ResNet18-Encoder + Decoder)
+- **Status:** geplant (2026-12-08, Josip)
+- **Hypothese / Warum:** Fehleranalyse E00: Das Regressionsmodell zählt verschmolzene Kolonien als einen Klumpen (15009: 47 Kolonien, 15 Klumpen, Vorhersage 16; Bias -2.7 bei >40 % verschmolzenen Kolonien). Eine Dichtekarte aus den Kolonie-Mittelpunkten gibt dem Netz pro Ort eine Rückmeldung, wie viele Kolonien dort liegen. Erwartung: deutlich kleinere Unterzählung bei dichten/verschmolzenen Platten und tieferer Gesamt-MAE als E00. Nicht strikt ein Faktor (Ziel, Kopf und Loss ändern zusammen) – es ist ein anderer Modelltyp und wird als solcher verglichen.
+- **Abweichung von `E00_baseline`:** model.arch=resnet18_density, data.target=density, train.loss=density
+- **Resultat / Interpretation:** _(folgt nach dem Lauf – cfu.train ersetzt diesen Eintrag automatisch)_
+
+## E15_mse_res512 — Kandidat bestes Modell: MSE-Loss + 512 px
+- **Status:** geplant (2026-12-08, Josip)
+- **Hypothese / Warum:** Kombination der zwei Faktoren, die in Welle 1 nicht schlechter als die Baseline waren (E06 MSE 1.42, E02_res512 1.50). Kein Ein-Faktor-Experiment, sondern Kandidat für das finale Modell; Entscheid erst nach den Seed-Wiederholungen von E06/E02_res512.
+- **Abweichung von `E00_baseline`:** train.loss=mse, data.input_size=512
+- **Resultat / Interpretation:** _(folgt nach dem Lauf – cfu.train ersetzt diesen Eintrag automatisch)_

@@ -1,0 +1,13 @@
+name: E15_mse_res512
+description: 'Kandidat bestes Modell: MSE-Loss + 512 px'
+author: Josip
+created: '2026-12-08'
+based_on: E00_baseline
+hypothesis: Kombination der zwei Faktoren, die in Welle 1 nicht schlechter als die
+  Baseline waren (E06 MSE 1.42, E02_res512 1.50). Kein Ein-Faktor-Experiment, sondern
+  Kandidat für das finale Modell; Entscheid erst nach den Seed-Wiederholungen von
+  E06/E02_res512.
+train:
+  loss: mse
+data:
+  input_size: 512
