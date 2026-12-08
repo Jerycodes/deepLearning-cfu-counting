@@ -90,7 +90,7 @@ kurz: die offiziellen Listen haben kein Testset und 9 % der Val-Bilder zeigen ei
 | Name | GitHub | Rolle |
 |---|---|---|
 | Jeremy Nathan | @Jerycodes | Daten, Repo, Baseline |
-| _(Mitglied 2)_ | | |
+| Josip Jukic | @JJukic | Experimente, Auswertung |
 | _(Mitglied 3)_ | | |
 
 ## Lizenz / Daten
