@@ -19,6 +19,11 @@ for run in $(ssh "$HOST" 'cd deepLearning-cfu-counting/experiments/runs && ls -d
 done
 # Bildansichten (scripts/inspect_images.py), falls auf dem Cluster erzeugt
 if ssh "$HOST" 'test -d deepLearning-cfu-counting/experiments/inspect'; then
-  rsync -az "$HOST:deepLearning-cfu-counting/experiments/inspect/" "$REPO/experiments/inspect/"
+  rsync -az --exclude '_TEST*' "$HOST:deepLearning-cfu-counting/experiments/inspect/" "$REPO/experiments/inspect/"
+fi
+# Finaler Test (cfu.evaluate --split test --final): nur neue Dateien holen, lokal nie überschreiben
+if ssh "$HOST" 'test -d deepLearning-cfu-counting/experiments/final_test'; then
+  rsync -az --ignore-existing "$HOST:deepLearning-cfu-counting/experiments/final_test/" "$REPO/experiments/final_test/"
+  echo "[neu]  experiments/final_test/ (falls vorhanden)"
 fi
 python3 "$REPO/scripts/cscs/merge_results.py" "$INBOX"
