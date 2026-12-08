@@ -482,3 +482,25 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Artefakte:** `experiments/runs/E16_density_r50_s123/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
 - **Nächster Schritt:** _(ausfüllen)_
+
+---
+
+## Finaler Test — E16_density_r50 (Seed 42), einmalig am 2026-12-08
+<!-- final:E16_density_r50 -->
+- **Modellwahl vorher festgelegt (nur Val):** Dichtekarten-Modell mit ResNet50-Encoder, Seed 42 (unsere Standard-Seed jeder Config, nicht der beste Seed). Val-MAE 1.02; Seeds 7/123: 0.99 / 1.48 (Seed 123 vom Early Stopping bei Epoche 13 abgebrochen). Baseline E00_baseline_cscs nur als Referenz mitgetestet; keine Entscheidung stützt sich auf den Test.
+- **Ausführung:** `python -m cfu.evaluate --run E16_density_r50 --split test --final` (und `--run E00_baseline_cscs`), Clariden-Job 4139217, Split `grouped_v1` Test, lower-res, n = 1'012 Bilder, die kein Lauf zuvor gesehen hat. Dateien: `experiments/final_test/`.
+- **Resultat (Test):**
+
+| | MAE | RMSE | sMAPE | R² | Bias | ±3 bzw. ±10 % | exakt ±1 |
+|---|---|---|---|---|---|---|---|
+| **E16_density_r50** | **0.99** | 2.71 | 13.7 % | 0.982 | −0.22 | 96.7 % | 74.8 % |
+| E00_baseline_cscs | 1.41 | 2.88 | 13.0 % | 0.980 | −0.59 | 92.2 % | 60.7 % |
+
+- **Differenz (gepaarter Bootstrap, 5'000 Ziehungen):** −0.42 Kolonien [95 %-KI −0.52, −0.32]. Pro Bild: 30 % besser (um > 0.5), 59 % gleich, 11 % schlechter.
+- **Nach Dichteklasse (Test, MAE E16 vs. Baseline):** 0: 0.08 vs. 0.03 (n=66) · 1–10: 0.39 vs. 0.41 (n=448) · 11–50: 1.26 vs. 2.02 (n=428) · 51–100: **2.71 vs. 4.55** (n=65) · >100: 20.9 vs. 14.8 (n=5).
+- **Interpretation:**
+  - **Keine Überanpassung an Val:** Test-MAE 0.99 liegt auf Val-Niveau (1.02); die Baseline ebenso (Test 1.41 vs. Val 1.51). Das Protokoll (gruppierter Split, Test erst jetzt) hat gehalten.
+  - **Der Gewinn entsteht dort, wo die Hypothese ihn erwartet:** bei 11–100 Kolonien, wo Kolonien verschmelzen (−0.76 bzw. −1.84). Bei 0–10 Kolonien sind beide Modelle praktisch gleich gut; der Bias halbiert sich (−0.59 → −0.22).
+  - **Grenzen, ehrlich:** (1) >100 Kolonien: nur 5 Testbilder, dort unterzählt E16 stärker als die Baseline (Bias −20.9) – keine belastbare Aussage, aber ein Warnsignal für sehr dichte Platten. (2) sMAPE ist bei E16 leicht höher (13.7 vs. 13.0 %), getrieben von leeren Platten (2 leere Platten mit kleiner Vorhersage > 0). (3) Seed-Streuung: eine von drei E16-Wiederholungen brach früh ab (Val 1.48) – das Trainingsprotokoll (Early Stopping, Geduld 6) ist für dieses Modell nicht robust. (4) Bei einigen Mischkulturen (z.B. Val 15009/15844) bleibt die Vorhersage bei der Zahl sichtbarer Flecken statt der AGAR-Zahl; ob dort echte Teilkolonien oder Mehrfach-Annotationen vorliegen, lässt sich am Bild nicht entscheiden. (5) Nur lower-res-Subset; Cross-Domain (dark) und externer Datensatz (Makrai) nicht getestet.
+  - Schwächste Spezies im Test: B. subtilis (MAE 5.4, n=21, dichte und kontrastarme Platten), danach Mischkulturen (1.3, n=375).
+- **Danach:** Testset wird nicht mehr verwendet. Keine Modelländerung auf Basis dieser Zahlen.
