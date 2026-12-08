@@ -33,3 +33,9 @@ dist/
 .vscode/
 .idea/
 .venv/
+
+# Sperrdatei für parallele Läufe (cfu.utils.file_lock)
+experiments/.write.lock
+# CSCS: Slurm-Logs
+logs/
+experiments/.cscs_inbox/

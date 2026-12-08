@@ -1,0 +1,24 @@
+#!/bin/bash
+# Auf dem MAC ausführen: fertige Läufe von Clariden holen und ins lokale Repo übernehmen.
+# Überschreibt nichts: Run-Ordner nur, wenn lokal noch nicht vorhanden; results.csv und JOURNAL.md
+# werden per scripts/cscs/merge_results.py zusammengeführt (nur neue Runs werden angehängt).
+set -euo pipefail
+HOST=${CSCS_HOST:-clariden}
+REPO=$(cd "$(dirname "$0")/../.." && pwd)
+INBOX=$REPO/experiments/.cscs_inbox
+mkdir -p "$INBOX"
+# je eine Quelle pro Aufruf (macOS-openrsync kann nicht mehrere entfernte Quellen)
+for f in results.csv JOURNAL.md; do
+  rsync -az "$HOST:deepLearning-cfu-counting/experiments/$f" "$INBOX/"
+done
+# nur abgeschlossene Läufe (mit summary.json), ohne Checkpoints (die bleiben auf $SCRATCH/cfu/checkpoints)
+for run in $(ssh "$HOST" 'cd deepLearning-cfu-counting/experiments/runs && ls -d */summary.json 2>/dev/null | xargs -n1 dirname'); do
+  if [[ -e "$REPO/experiments/runs/$run" ]]; then echo "[skip] $run existiert lokal"; continue; fi
+  rsync -az --exclude 'checkpoints/' "$HOST:deepLearning-cfu-counting/experiments/runs/$run" "$REPO/experiments/runs/"
+  echo "[neu]  $run"
+done
+# Bildansichten (scripts/inspect_images.py), falls auf dem Cluster erzeugt
+if ssh "$HOST" 'test -d deepLearning-cfu-counting/experiments/inspect'; then
+  rsync -az "$HOST:deepLearning-cfu-counting/experiments/inspect/" "$REPO/experiments/inspect/"
+fi
+python3 "$REPO/scripts/cscs/merge_results.py" "$INBOX"
