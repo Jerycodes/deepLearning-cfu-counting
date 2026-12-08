@@ -547,3 +547,50 @@ _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_
   - **Gemischtes Training (E11) löst das Problem weitgehend:** ein Modell für beide Kameras, mit kleinem Preis gegenüber den Spezialisten (+0.11 bzw. +0.42).
   - **Folgerung für den Einsatz:** Das finale Modell E16 (nur lower-res) ist **nur für diese Kamera** gültig. Für eine neue Aufnahmesituation müssten Daten dieser Domäne ins Training (wie E11) – das gilt auch für den externen Makrai-Datensatz (Smartphone-Fotos), der nicht getestet wurde.
 
+
+---
+
+## Nachtrag 09.12.2026 — Code-Stand pro Lauf (git_commit fehlte)
+<!-- nachtrag:git_commit -->
+_(Claude, 09.12.2026 – vom Team zu prüfen)_
+- **Befund:** Die Spalte `git_commit` in `results.csv` und `summary.json` ist bei allen Läufen leer. Ursache war ein Bug in `cfu.utils.git_commit()` (`git rev-parse --short` ohne `HEAD` → Fehler → leerer String), nicht fehlendes `.git` auf CSCS. Behoben in `abc71ba` mit Regressionstest; neue Läufe schreiben den Commit wieder.
+- **Rekonstruktion (Näherung):** Die bestehenden Zeilen bleiben unverändert (Regel 3). Die Tabelle nennt pro Lauf den letzten Commit, der `src/` oder `configs/` vor dem Laufende verändert hat, und den Commit, mit dem die Artefakte ins Repo kamen. Einschränkungen: Code wurde per `rsync` nach CSCS kopiert, nicht committete Änderungen sind also nicht ausgeschlossen; das «Ende» der CSCS-Läufe ist der Zeitpunkt des Zusammenführens (`merge_results.py`), nicht des Trainings; Commit-Zeiten können durch Rebase verschoben sein. Die Configs der Läufe liegen zusätzlich als `experiments/runs/<RUN>/config.yaml` vor – sie sind die verlässliche Quelle für die Einstellungen.
+
+| Lauf | Ende | letzter Code-Commit (`src/`, `configs/`) vor Laufende | Artefakte committet in |
+|---|---|---|---|
+| E00_baseline | 2026-10-21 13:22 | `e1612cf` | `3435468` |
+| baseline_smoke_smoke | 2026-10-21 21:16 | `b055931` | `c61836b` |
+| E00_baseline_smoke | 2026-12-08 20:12 | `b055931` | `4af8c07` |
+| E03_no_augment | 2026-12-08 20:19 | `b055931` | `f3a00d2` |
+| E00_baseline_s7 | 2026-12-08 20:20 | `b055931` | `f3a00d2` |
+| E00_baseline_s123 | 2026-12-08 20:20 | `b055931` | `f3a00d2` |
+| E00_baseline_cscs | 2026-12-08 20:20 | `b055931` | `f3a00d2` |
+| E02_res224_cscs | 2026-12-08 20:20 | `b055931` | `f3a00d2` |
+| E06_loss_mse | 2026-12-08 20:21 | `b055931` | `f3a00d2` |
+| E08_small_cnn | 2026-12-08 20:21 | `b055931` | `f3a00d2` |
+| E09_lr_1e-3 | 2026-12-08 20:21 | `b055931` | `f3a00d2` |
+| E02_res512 | 2026-12-08 20:22 | `b055931` | `f3a00d2` |
+| E07_target_count | 2026-12-08 20:22 | `b055931` | `f3a00d2` |
+| E05_head_only | 2026-12-08 20:23 | `b055931` | `f3a00d2` |
+| E04_scratch | 2026-12-08 20:24 | `b055931` | `f3a00d2` |
+| E09_lr_1e-4 | 2026-12-08 20:24 | `b055931` | `f3a00d2` |
+| E01_paper_split | 2026-12-08 20:25 | `b055931` | `f3a00d2` |
+| E02_res512_s123 | 2026-12-08 21:43 | `4414582` | `ac0e1e4` |
+| E06_loss_mse_s7 | 2026-12-08 21:43 | `4414582` | `ac0e1e4` |
+| E06_loss_mse_s123 | 2026-12-08 21:43 | `4414582` | `ac0e1e4` |
+| E02_res512_s7 | 2026-12-08 21:44 | `4414582` | `ac0e1e4` |
+| E14_density | 2026-12-08 21:45 | `4414582` | `ac0e1e4` |
+| E12_jitter04 | 2026-12-08 21:45 | `4414582` | `ac0e1e4` |
+| E13_resnet34 | 2026-12-08 21:45 | `4414582` | `ac0e1e4` |
+| E13_resnet50 | 2026-12-08 21:46 | `4414582` | `ac0e1e4` |
+| E14_density_s7 | 2026-12-08 21:46 | `4414582` | `ac0e1e4` |
+| E14_density_s123 | 2026-12-08 21:46 | `4414582` | `ac0e1e4` |
+| E15_mse_res512 | 2026-12-08 21:48 | `4414582` | `ac0e1e4` |
+| E16_density_r50_s7 | 2026-12-08 21:59 | `433f634` | `ac0e1e4` |
+| E16_density_r50 | 2026-12-08 21:59 | `433f634` | `ac0e1e4` |
+| E13_resnet50_s123 | 2026-12-08 21:59 | `433f634` | `ac0e1e4` |
+| E13_resnet50_s7 | 2026-12-08 21:59 | `433f634` | `ac0e1e4` |
+| E16_density_r50_s123 | 2026-12-08 22:00 | `433f634` | `ac0e1e4` |
+| E10_dark | 2026-12-08 23:18 | `cdcaa92` | `3bafb0d` |
+| E11_lowres_dark | 2026-12-08 23:18 | `cdcaa92` | `3bafb0d` |
+
