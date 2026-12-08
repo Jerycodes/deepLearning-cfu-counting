@@ -68,7 +68,7 @@ def run(cfg: dict, smoke: bool = False) -> dict:
     loaders = build_loaders(cfg)
     model = build_model(cfg).to(device)
     print(model_summary(model))
-    loss_fn = build_loss(tr.get("loss", "l1"))
+    loss_fn = build_loss(tr.get("loss", "l1"), float(tr.get("count_weight", 1.0)))
     optimizer = build_optimizer(model, tr)
     scheduler = build_scheduler(optimizer, tr)
     use_amp = bool(tr.get("amp", True)) and device.type == "cuda"

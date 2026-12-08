@@ -37,7 +37,7 @@ class GradCAM:
         cam = F.interpolate(cam, size=x.shape[-2:], mode="bilinear", align_corners=False)[0, 0]
         cam = cam - cam.min()
         cam = cam / (cam.max() + 1e-8)
-        return cam.cpu().numpy(), float(out.item())
+        return cam.cpu().numpy(), float(out.sum().item())  # Dichtekarte: Summe; Regression: der eine Wert
 
 
 def overlay(img_tensor: torch.Tensor, cam: np.ndarray, mean, std):

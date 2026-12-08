@@ -5,6 +5,7 @@ Für jedes ausgewählte Val-Bild entsteht ein PNG mit drei Feldern:
      -> das ist die «Wahrheit», gegen die das Modell gemessen wird (y_true = Anzahl grüner Kästchen).
   2. Das Foto so, wie das Netz es sieht (Letterbox + Resize auf input_size) mit der vorhergesagten Zahl.
   3. Grad-CAM: welche Bildbereiche die vorhergesagte Zahl nach oben treiben (rot = starker Einfluss).
+     Beim Dichtekarten-Modell (data.target: density) stattdessen die vorhergesagte Karte selbst.
      Ein gut zählendes Netz «leuchtet» auf den Kolonien, nicht auf Schalenrand, Aufdruck oder Hintergrund.
 Dazu eine index.html-Galerie zum Durchklicken.
 
@@ -100,6 +101,7 @@ def main() -> int:
     index = pd.read_csv(ROOT / "data" / "index" / "agar_index.csv", dtype={"image_id": str}).set_index("image_id")
     boxes = load_boxes(rows["image_id"])
     tools = None if args.no_cam else gradcam_tools(args.run, args.cam_layer)
+    density = cfg["data"].get("target") == "density"
     if tools:
         import torch
         from cfu.data.dataset import build_transforms, to_counts
@@ -139,7 +141,17 @@ def main() -> int:
         ax[1].set_title(f"Modell sieht {cfg['data']['input_size']} px\n"
                         f"Vorhersage {r['y_pred']:.1f} · Fehler {err:+.1f}", fontsize=10,
                         color="#b00020" if abs(err) > max(3, 0.1 * r["y_true"]) else "#1b7f3b")
-        if tools:
+        if tools and density:
+            # Dichtekarten-Modell: die Karte selbst zeigt, WO das Netz wie viele Kolonien sieht
+            x = tf(img).unsqueeze(0).to(device)
+            with torch.no_grad():
+                dmap = model(x).float()
+            y_map = float(to_counts(dmap.cpu().numpy(), "density")[0])
+            heat = torch.nn.functional.interpolate(dmap, size=x.shape[-2:], mode="bilinear")[0, 0].clamp(min=0)
+            heat = (heat / (heat.max() + 1e-8)).cpu().numpy()
+            ax[2].imshow(overlay(x[0], heat, mean, std))
+            ax[2].set_title(f"Vorhergesagte Dichtekarte\nrot = hier sieht das Netz Kolonien · Summe {y_map:.1f}", fontsize=10)
+        elif tools:
             x = tf(img).unsqueeze(0).to(device)
             heat, out = cam(x)
             y_cam = float(to_counts(np.array([out]), cfg["data"].get("target", "log1p"))[0])
