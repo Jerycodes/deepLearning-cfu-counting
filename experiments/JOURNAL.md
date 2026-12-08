@@ -134,8 +134,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Setup:** basiert auf `-` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
 - **Resultat (Val, beste Epoche 1/2):** MAE **13.69** · RMSE 23.78 · sMAPE 154.4 % · R² -0.490 · Bias -13.69 · 1.4 min auf mps
 - **Artefakte:** `experiments/runs/baseline_smoke_smoke/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Pipeline-Test (2 Epochen à 2 Batches auf MPS), keine inhaltliche Aussage. Zeigt nur, dass Daten, Modell und Protokoll durchlaufen.
+- **Nächster Schritt:** Keiner – nicht in Vergleiche einbeziehen.
 
 ## E00_baseline_smoke — Baseline: ResNet18 (ImageNet) feingetunt, lower-res, 384 px, log1p-Ziel, L1-Loss, Augmentation
 <!-- run:E00_baseline_smoke -->
@@ -144,8 +144,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Setup:** basiert auf `-` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
 - **Resultat (Val, beste Epoche 2/2):** MAE **13.67** · RMSE 23.74 · sMAPE 154.3 % · R² -0.484 · Bias -13.67 · 0.2 min auf cuda
 - **Artefakte:** `experiments/runs/E00_baseline_smoke/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Pipeline-Test von scripts/cscs/setup.sh auf Clariden (2 Epochen à 2 Batches). Bestätigt: Container, venv, GPU (GH200), Datenpfade und Protokoll funktionieren. Keine inhaltliche Aussage.
+- **Nächster Schritt:** Keiner – nicht in Vergleiche einbeziehen; Run-Ordner wird nicht committet.
 
 ## E03_no_augment — Faktor Augmentation: keine Augmentation
 <!-- run:E03_no_augment -->
@@ -154,8 +154,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment False · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
 - **Resultat (Val, beste Epoche 3/9):** MAE **2.19** · RMSE 4.57 · sMAPE 26.5 % · R² 0.944 · Bias +0.15 · 0.5 min auf cuda
 - **Artefakte:** `experiments/runs/E03_no_augment/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. **Hypothese bestätigt:** MAE 2.19, Δ +0.69 [+0.49, +0.90] – der grösste Effekt eines einzelnen Trainingsfaktors. Lernkurve: beste Epoche 3, danach steigt der Val-Fehler, Early Stopping nach Epoche 9 → klassisches Overfitting bei ~3'000 Bildern ohne Augmentation. Schlechter in allen Dichteklassen (1–10: 0.90 vs. 0.48), am stärksten bei >100. Leere Platten werden schlechter erkannt (Bias +0.15).
+- **Nächster Schritt:** Augmentation beibehalten; stärkere Farbvariation testen (→ E12_jitter04).
 
 ## E00_baseline_s7 — Baseline: ResNet18 (ImageNet) feingetunt, lower-res, 384 px, log1p-Ziel, L1-Loss, Augmentation
 <!-- run:E00_baseline_s7 -->
@@ -164,8 +164,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Setup:** basiert auf `-` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 7
 - **Resultat (Val, beste Epoche 18/20):** MAE **1.50** · RMSE 3.63 · sMAPE 20.2 % · R² 0.965 · Bias -0.56 · 1.5 min auf cuda
 - **Artefakte:** `experiments/runs/E00_baseline_s7/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Seed-Wiederholung der Referenz: MAE 1.499 vs. 1.505, Δ −0.01 [−0.11, +0.09]. Der MAE schwankt durch Zufall (Initialisierung, Batch-Reihenfolge) kaum, sMAPE dagegen stark (13.9–20.2 %), weil er von den wenigen Bildern mit 1–3 Kolonien dominiert wird. Folgerung: MAE ist unsere stabile Hauptmetrik; Unterschiede unter ~0.1 Kolonien sind nicht interpretierbar.
+- **Nächster Schritt:** Effekte der Faktor-Experimente nur deuten, wenn das KI die 0 ausschliesst.
 
 ## E00_baseline_s123 — Baseline: ResNet18 (ImageNet) feingetunt, lower-res, 384 px, log1p-Ziel, L1-Loss, Augmentation
 <!-- run:E00_baseline_s123 -->
@@ -174,8 +174,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Setup:** basiert auf `-` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 123
 - **Resultat (Val, beste Epoche 17/20):** MAE **1.51** · RMSE 3.27 · sMAPE 16.8 % · R² 0.971 · Bias -0.38 · 1.5 min auf cuda
 - **Artefakte:** `experiments/runs/E00_baseline_s123/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Zweite Seed-Wiederholung: MAE 1.508, Δ +0.00 [−0.12, +0.11]. Zusammen mit s7: Seed-Streuung des MAE ≈ ±0.005 (drei Läufe), die Bootstrap-KIs pro Bild (~±0.1) sind die ehrlichere Unsicherheitsangabe.
+- **Nächster Schritt:** Siehe E00_baseline_s7.
 
 ## E00_baseline_cscs — Baseline: ResNet18 (ImageNet) feingetunt, lower-res, 384 px, log1p-Ziel, L1-Loss, Augmentation
 <!-- run:E00_baseline_cscs -->
@@ -184,8 +184,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Setup:** basiert auf `-` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
 - **Resultat (Val, beste Epoche 20/20):** MAE **1.51** · RMSE 3.55 · sMAPE 13.9 % · R² 0.966 · Bias -0.71 · 1.5 min auf cuda
 - **Artefakte:** `experiments/runs/E00_baseline_cscs/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Neue **Referenz** für alle Cluster-Läufe: gleiche Config wie E00, aber auf GH200 statt T4. MAE 1.505 vs. 1.48 auf T4 – gleiche Grössenordnung, aber andere Hardware und Datenlade-Reihenfolge ändern das Ergebnis leicht; deshalb vergleichen wir nur Läufe derselben Hardware. Lernkurve: Val-MAE fällt von 3.9 (Epoche 1) bis Epoche 20 kontinuierlich, kein Overfitting (Val-Loss 0.092 < Train-Loss 0.131 wegen Augmentation/Dropout im Training). Fehler wie in E00 vor allem bei dichten Platten (51–100: MAE 4.5, Bias −2.8).
+- **Nächster Schritt:** Seeds 7/123 laufen lassen, um die Zufallsschwankung zu kennen (→ E00_baseline_s7/_s123).
 
 ## E02_res224_cscs — Faktor Eingabeauflösung: 224 px statt 384 px
 <!-- run:E02_res224_cscs -->
@@ -194,8 +194,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 224 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
 - **Resultat (Val, beste Epoche 19/20):** MAE **1.70** · RMSE 4.18 · sMAPE 16.3 % · R² 0.953 · Bias -0.36 · 0.9 min auf cuda
 - **Artefakte:** `experiments/runs/E02_res224_cscs/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. **Hypothese bestätigt:** MAE 1.70, Δ +0.19 [+0.06, +0.34]; bestätigt Katharinas T4-Lauf E02_res224 (1.65) auf anderer Hardware. Der Verlust ist bei dichten Platten am grössten (>100: 37 vs. 22), bei 1–10 Kolonien klein (0.57 vs. 0.48): Bei 224 px ist eine Median-Kolonie ~9 px – benachbarte Kolonien verschmelzen im Eingabebild.
+- **Nächster Schritt:** Höhere Auflösung testen (→ E02_res512).
 
 ## E06_loss_mse — Faktor Loss: MSE statt L1 (auf log1p-Ziel)
 <!-- run:E06_loss_mse -->
@@ -204,8 +204,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss mse · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
 - **Resultat (Val, beste Epoche 20/20):** MAE **1.42** · RMSE 2.97 · sMAPE 15.5 % · R² 0.976 · Bias -0.47 · 1.4 min auf cuda
 - **Artefakte:** `experiments/runs/E06_loss_mse/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. MAE 1.42, Δ −0.08 [−0.21, +0.03] – leicht besser, aber das KI schliesst 0 ein. Seeds 7/123 (1.46/1.48) zeigen: der Vorteil war grösstenteils Zufall. Hinweis: Loss-Werte sind wegen MSE nicht mit L1-Läufen vergleichbar (0.02 vs. 0.09). Folgerung: Auf dem log1p-Ziel ist die Wahl L1 vs. MSE praktisch egal – das log-Ziel bestimmt mehr als der Loss.
+- **Nächster Schritt:** L1 beibehalten (robuster gegen Ausreisser, gleich gut).
 
 ## E08_small_cnn — Eigenes Modell: kleines VGG-artiges CNN (2.4 Mio. Parameter) von Grund auf
 <!-- run:E08_small_cnn -->
@@ -214,8 +214,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · small_cnn (pretrained=False, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.001 · Batch 32 · max. 30 Epochen · Seed 42
 - **Resultat (Val, beste Epoche 7/15):** MAE **3.34** · RMSE 6.86 · sMAPE 30.2 % · R² 0.874 · Bias -2.25 · 1.5 min auf cuda
 - **Artefakte:** `experiments/runs/E08_small_cnn/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. **Eigenes CNN deutlich schlechter:** MAE 3.34, Δ +1.83 [+1.51, +2.18]. Beste Epoche 7, Early Stopping nach 15. Lernkurve: Train- und Val-Loss bleiben hoch (0.23/0.25) → Unteranpassung, nicht Overfitting: 2.4 Mio. Parameter ohne Vortraining lernen aus ~3'000 Bildern keine ausreichend guten Merkmale. Bei 51–100 Kolonien MAE 12.9, B. subtilis 15.5. Bestätigt den Nutzen von Transfer Learning (vgl. E04).
+- **Nächster Schritt:** Eigenes Modell anders angehen: Dichtekarte statt kleineres Netz (→ E14_density).
 
 ## E09_lr_1e-3 — Faktor Lernrate: 1e-3 (3x höher)
 <!-- run:E09_lr_1e-3 -->
@@ -224,8 +224,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.001 · Batch 32 · max. 20 Epochen · Seed 42
 - **Resultat (Val, beste Epoche 20/20):** MAE **1.63** · RMSE 3.91 · sMAPE 16.3 % · R² 0.959 · Bias -0.97 · 1.4 min auf cuda
 - **Artefakte:** `experiments/runs/E09_lr_1e-3/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. MAE 1.63, Δ +0.12 [+0.04, +0.21]. Zu hohe Lernrate: erste Epoche Val-MAE 7.7 (Baseline 3.9), die vortrainierten Gewichte werden anfangs «zerschossen»; Bias −0.97. 3e-4 bleibt besser.
+- **Nächster Schritt:** Lernrate 3e-4 beibehalten.
 
 ## E02_res512 — Faktor Eingabeauflösung: 512 px statt 384 px
 <!-- run:E02_res512 -->
@@ -234,8 +234,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 512 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
 - **Resultat (Val, beste Epoche 18/20):** MAE **1.50** · RMSE 3.47 · sMAPE 19.8 % · R² 0.968 · Bias -0.39 · 2.0 min auf cuda
 - **Artefakte:** `experiments/runs/E02_res512/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. MAE 1.50, Δ −0.01 [−0.10, +0.09] – kein Gewinn gegenüber 384 px. Batch 32 wie E00 (reiner Ein-Faktor-Vergleich). Seeds: 1.36 (s7), 1.98 (s123, Early Stopping in Epoche 11) → bei 512 px instabil. Folgerung: 384 px reichen; mehr Auflösung löst das Kernproblem (verschmolzene Kolonien) nicht.
+- **Nächster Schritt:** 384 px beibehalten; Fehleranalyse statt mehr Pixel (→ scripts/inspect_images.py).
 
 ## E07_target_count — Faktor Zielvariable: Koloniezahl direkt statt log1p
 <!-- run:E07_target_count -->
@@ -244,8 +244,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel count · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
 - **Resultat (Val, beste Epoche 3/9):** MAE **1.97** · RMSE 4.31 · sMAPE 27.1 % · R² 0.950 · Bias -0.24 · 0.7 min auf cuda
 - **Artefakte:** `experiments/runs/E07_target_count/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. **Hypothese (Unterzählung verschwindet ohne log) nicht bestätigt:** MAE 1.97, Δ +0.46 [+0.31, +0.63]. Beste Epoche 3, Early Stopping nach 9: auf der rohen Zahl dominieren dichte Platten den Loss, das Training ist instabil. Leere Platten werden schlechter (MAE 1.29). Der Bias wird zwar kleiner (−0.24), aber auf Kosten der Genauigkeit überall. log1p-Ziel bestätigt.
+- **Nächster Schritt:** log1p beibehalten.
 
 ## E05_head_only — Variante A der Folien: Backbone eingefroren, nur Regressionskopf trainieren
 <!-- run:E05_head_only -->
@@ -254,8 +254,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=True) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.001 · Batch 32 · max. 20 Epochen · Seed 42
 - **Resultat (Val, beste Epoche 20/20):** MAE **4.18** · RMSE 8.58 · sMAPE 37.7 % · R² 0.802 · Bias -1.80 · 1.4 min auf cuda
 - **Artefakte:** `experiments/runs/E05_head_only/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. **Variante A (nur Kopf) deutlich schlechter:** MAE 4.18, Δ +2.67 [+2.25, +3.16] – das schlechteste Ergebnis. Train- und Val-Loss bleiben hoch (0.34/0.28): ImageNet-Merkmale allein unterscheiden Kolonien nicht gut genug, weil Agarplatten weit weg von ImageNet-Bildern sind. Feintuning des ganzen Netzes (Variante B) ist nötig.
+- **Nächster Schritt:** Volles Feintuning beibehalten.
 
 ## E04_scratch — Faktor Vortraining: ResNet18 ohne ImageNet-Gewichte
 <!-- run:E04_scratch -->
@@ -264,8 +264,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=False, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.001 · Batch 32 · max. 20 Epochen · Seed 42
 - **Resultat (Val, beste Epoche 20/20):** MAE **2.19** · RMSE 4.84 · sMAPE 26.3 % · R² 0.937 · Bias -0.36 · 1.5 min auf cuda
 - **Artefakte:** `experiments/runs/E04_scratch/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. **Vortraining hilft klar:** ohne ImageNet-Gewichte MAE 2.19, Δ +0.69 [+0.49, +0.88]. Achtung: zusätzlich andere Normalisierung und lr 1e-3 (für Training von Grund auf nötig) → kein reiner Ein-Faktor-Vergleich. Zusammen mit E05: Vortraining ist wertvoll als Startpunkt, muss aber feingetunt werden.
+- **Nächster Schritt:** Vortrainierte Gewichte beibehalten.
 
 ## E09_lr_1e-4 — Faktor Lernrate: 1e-4 (3x tiefer)
 <!-- run:E09_lr_1e-4 -->
@@ -274,8 +274,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0001 · Batch 32 · max. 20 Epochen · Seed 42
 - **Resultat (Val, beste Epoche 18/20):** MAE **1.66** · RMSE 3.70 · sMAPE 15.6 % · R² 0.963 · Bias -0.34 · 1.4 min auf cuda
 - **Artefakte:** `experiments/runs/E09_lr_1e-4/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. MAE 1.66, Δ +0.16 [+0.02, +0.28]. Zu tiefe Lernrate: das Modell ist nach 20 Epochen noch nicht ausgelernt (beste Epoche 18). Mit E09_lr_1e-3 zusammen: 3e-4 liegt im optimalen Bereich – eine typische U-Kurve.
+- **Nächster Schritt:** Lernrate 3e-4 beibehalten.
 
 ## E01_paper_split — 1:1 Paper-Protokoll: gleiches Modell wie E00, aber offizieller AGAR-Split (Val = Test wie im Paper)
 <!-- run:E01_paper_split -->
@@ -284,8 +284,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Setup:** basiert auf `E00_baseline` · Split `official_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
 - **Resultat (Val, beste Epoche 19/20):** MAE **1.49** · RMSE 3.60 · sMAPE 9.1 % · R² 0.968 · Bias -0.72 · 1.7 min auf cuda
 - **Artefakte:** `experiments/runs/E01_paper_split/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Anderes Val-Set (offizielles AGAR-Val, n=1'106, ohne leere Platten) → MAE 1.49 ist **nicht** direkt mit 1.505 vergleichbar. Leakage-Messung innerhalb von E01: Bilder von Schalen, die auch im Training vorkommen (n=160), MAE 1.30 vs. 1.53 ohne Duplikat (n=946). Der Effekt ist klein und in den Dichteklassen uneinheitlich (1–10: 0.63 vs. 0.39) → das Netz erkennt Schalen kaum wieder, es zählt. Der gruppierte Split bleibt trotzdem richtig (saubere Messung), aber das Paper-Protokoll überschätzt die Leistung nur wenig.
+- **Nächster Schritt:** Befund im Notebook Teil 3 zeigen (Leakage gefunden, Effekt gemessen).
 
 ## E12_jitter04 — Stärkerer Farb-/Kontrast-Jitter (0.4 statt 0.2)
 - **Status:** geplant (2026-12-08, Josip)
@@ -330,8 +330,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 512 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 123
 - **Resultat (Val, beste Epoche 5/11):** MAE **1.98** · RMSE 4.42 · sMAPE 24.3 % · R² 0.948 · Bias -1.02 · 1.2 min auf cuda
 - **Artefakte:** `experiments/runs/E02_res512_s123/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Seed-Wiederholung von E02_res512: MAE 1.98, beste Epoche 5, Early Stopping nach Epoche 11 – Val-Fehler schwankt bei hoher Lernrate stark, Geduld 6 bricht zu früh ab. Zusammen: 512 px = 1.50/1.36/1.98 → sehr instabil.
+- **Nächster Schritt:** Protokoll-Befund festhalten: Early Stopping mit Geduld 6 ist für einige Configs zu knapp.
 
 ## E06_loss_mse_s7 — Faktor Loss: MSE statt L1 (auf log1p-Ziel)
 <!-- run:E06_loss_mse_s7 -->
@@ -340,8 +340,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss mse · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 7
 - **Resultat (Val, beste Epoche 19/20):** MAE **1.46** · RMSE 3.06 · sMAPE 17.3 % · R² 0.975 · Bias -0.26 · 1.5 min auf cuda
 - **Artefakte:** `experiments/runs/E06_loss_mse_s7/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Seed-Wiederholung von E06: MAE 1.46, Δ −0.04 [−0.20, +0.08].
+- **Nächster Schritt:** Siehe E06_loss_mse.
 
 ## E06_loss_mse_s123 — Faktor Loss: MSE statt L1 (auf log1p-Ziel)
 <!-- run:E06_loss_mse_s123 -->
@@ -350,8 +350,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss mse · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 123
 - **Resultat (Val, beste Epoche 20/20):** MAE **1.48** · RMSE 3.09 · sMAPE 16.7 % · R² 0.974 · Bias -0.49 · 1.5 min auf cuda
 - **Artefakte:** `experiments/runs/E06_loss_mse_s123/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Seed-Wiederholung von E06: MAE 1.48, Δ −0.02 [−0.13, +0.08]. Drei Seeds MSE: 1.42/1.46/1.48 (Mittel 1.46) vs. L1 1.50/1.50/1.51 → höchstens ein kleiner Vorteil, nicht signifikant.
+- **Nächster Schritt:** Siehe E06_loss_mse.
 
 ## E02_res512_s7 — Faktor Eingabeauflösung: 512 px statt 384 px
 <!-- run:E02_res512_s7 -->
@@ -360,8 +360,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 512 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 7
 - **Resultat (Val, beste Epoche 19/20):** MAE **1.36** · RMSE 2.91 · sMAPE 16.1 % · R² 0.977 · Bias -0.29 · 2.0 min auf cuda
 - **Artefakte:** `experiments/runs/E02_res512_s7/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Seed-Wiederholung von E02_res512: MAE 1.36, Δ −0.15 [−0.32, −0.02].
+- **Nächster Schritt:** Siehe E02_res512.
 
 ## E14_density — Eigenes Modell: Dichtekarte statt einer Zahl (ResNet18-Encoder + Decoder)
 <!-- run:E14_density -->
@@ -370,8 +370,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18_density (pretrained=True, freeze=False) · 384 px · Ziel density · Loss density · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
 - **Resultat (Val, beste Epoche 20/20):** MAE **1.20** · RMSE 3.16 · sMAPE 14.8 % · R² 0.973 · Bias -0.17 · 1.5 min auf cuda
 - **Artefakte:** `experiments/runs/E14_density/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. **Hypothese bestätigt:** Dichtekarte statt einer Zahl senkt den MAE auf 1.20, Δ −0.31 [−0.50, −0.17]. Der Gewinn liegt genau bei verschmolzenen/dichten Platten: 51–100 Kolonien MAE 1.89 statt 4.48, 11–50 1.55 statt 2.01; bei 1–10 leicht schlechter (0.57 vs. 0.48). Bias −0.17 statt −0.71. Lernkurve: startet schlechter (Epoche 1 MAE 8.9, der Decoder ist neu), holt bis Epoche 20 auf. Loss-Werte nicht mit Regression vergleichbar (anderer Loss). >100 Kolonien (n=3) weiterhin stark unterzählt.
+- **Nächster Schritt:** Seeds prüfen (→ _s7, _s123) und mit grösserem Encoder kombinieren (→ E16).
 
 ## E12_jitter04 — Stärkerer Farb-/Kontrast-Jitter (0.4 statt 0.2)
 <!-- run:E12_jitter04 -->
@@ -380,8 +380,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
 - **Resultat (Val, beste Epoche 18/20):** MAE **1.47** · RMSE 3.34 · sMAPE 13.8 % · R² 0.970 · Bias -0.28 · 1.4 min auf cuda
 - **Artefakte:** `experiments/runs/E12_jitter04/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. MAE 1.47, Δ −0.03 [−0.21, +0.11] – kein messbarer Effekt. Bei B. subtilis sinkt der MAE zwar (2.4 vs. 5.8), aber n=13 Bilder. Hypothese (Kontrast-Robustheit) nicht belegt; das kontrastarme Bild 13358 wird erst vom Dichtemodell besser gezählt (11 → 45).
+- **Nächster Schritt:** Jitter 0.2 beibehalten.
 
 ## E13_resnet34 — Tieferes Backbone: ResNet34
 <!-- run:E13_resnet34 -->
@@ -390,8 +390,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet34 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
 - **Resultat (Val, beste Epoche 19/20):** MAE **1.35** · RMSE 3.07 · sMAPE 18.1 % · R² 0.975 · Bias -0.62 · 1.5 min auf cuda
 - **Artefakte:** `experiments/runs/E13_resnet34/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. MAE 1.35, Δ −0.15 [−0.26, −0.05] – tieferes Netz hilft etwas (ein Seed).
+- **Nächster Schritt:** ResNet50 testen (→ E13_resnet50).
 
 ## E13_resnet50 — Tieferes Backbone: ResNet50
 <!-- run:E13_resnet50 -->
@@ -400,8 +400,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet50 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
 - **Resultat (Val, beste Epoche 20/20):** MAE **1.19** · RMSE 2.60 · sMAPE 12.0 % · R² 0.982 · Bias -0.29 · 1.8 min auf cuda
 - **Artefakte:** `experiments/runs/E13_resnet50/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. MAE 1.19, Δ −0.31 [−0.48, −0.17]; bei >100 Kolonien MAE nur 2.8 (n=3). Aber Seeds 7/123: 1.45/1.31 → Mittel 1.32, grosse Streuung. Grösseres Netz hilft im Mittel, ist aber weniger stabil als das Dichtemodell.
+- **Nächster Schritt:** Mit Dichtekarte kombinieren (→ E16_density_r50).
 
 ## E14_density_s7 — Eigenes Modell: Dichtekarte statt einer Zahl (ResNet18-Encoder + Decoder)
 <!-- run:E14_density_s7 -->
@@ -410,8 +410,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18_density (pretrained=True, freeze=False) · 384 px · Ziel density · Loss density · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 7
 - **Resultat (Val, beste Epoche 20/20):** MAE **1.20** · RMSE 3.08 · sMAPE 14.6 % · R² 0.975 · Bias -0.48 · 1.5 min auf cuda
 - **Artefakte:** `experiments/runs/E14_density_s7/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Seed-Wiederholung von E14: MAE 1.20, Δ −0.31 [−0.47, −0.17].
+- **Nächster Schritt:** Siehe E14_density.
 
 ## E14_density_s123 — Eigenes Modell: Dichtekarte statt einer Zahl (ResNet18-Encoder + Decoder)
 <!-- run:E14_density_s123 -->
@@ -420,8 +420,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18_density (pretrained=True, freeze=False) · 384 px · Ziel density · Loss density · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 123
 - **Resultat (Val, beste Epoche 20/20):** MAE **1.21** · RMSE 3.13 · sMAPE 15.1 % · R² 0.974 · Bias -0.24 · 1.5 min auf cuda
 - **Artefakte:** `experiments/runs/E14_density_s123/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Seed-Wiederholung von E14: MAE 1.21, Δ −0.29 [−0.45, −0.17]. Drei Seeds 1.20/1.20/1.21 → sehr stabil; der Effekt ist robust.
+- **Nächster Schritt:** Siehe E14_density.
 
 ## E15_mse_res512 — Kandidat bestes Modell: MSE-Loss + 512 px
 <!-- run:E15_mse_res512 -->
@@ -430,8 +430,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 512 px · Ziel log1p · Loss mse · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
 - **Resultat (Val, beste Epoche 17/20):** MAE **1.43** · RMSE 3.34 · sMAPE 17.2 % · R² 0.970 · Bias -0.51 · 2.0 min auf cuda
 - **Artefakte:** `experiments/runs/E15_mse_res512/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. Kombination MSE + 512 px: MAE 1.43, Δ −0.07 [−0.17, +0.02] – keine Addition der (ohnehin nicht signifikanten) Einzeleffekte. Kein Ein-Faktor-Experiment, nur Kandidat.
+- **Nächster Schritt:** Verworfen zugunsten der Dichtekarte.
 
 ## E16_density_r50_s7 — Dichtekarte mit ResNet50-Encoder (Kombination der zwei stärksten Befunde)
 <!-- run:E16_density_r50_s7 -->
@@ -440,8 +440,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet50_density (pretrained=True, freeze=False) · 384 px · Ziel density · Loss density · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 7
 - **Resultat (Val, beste Epoche 20/20):** MAE **0.99** · RMSE 2.74 · sMAPE 11.1 % · R² 0.980 · Bias -0.34 · 1.7 min auf cuda
 - **Artefakte:** `experiments/runs/E16_density_r50_s7/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Seed-Wiederholung von E16: MAE 0.99, Δ −0.51 [−0.71, −0.37] – bester Einzellauf, wurde aber bewusst nicht als finales Modell gewählt (kein nachträgliches Seed-Picking).
+- **Nächster Schritt:** Siehe E16_density_r50.
 
 ## E16_density_r50 — Dichtekarte mit ResNet50-Encoder (Kombination der zwei stärksten Befunde)
 <!-- run:E16_density_r50 -->
@@ -450,8 +450,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet50_density (pretrained=True, freeze=False) · 384 px · Ziel density · Loss density · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
 - **Resultat (Val, beste Epoche 20/20):** MAE **1.02** · RMSE 2.69 · sMAPE 14.9 % · R² 0.981 · Bias -0.22 · 1.8 min auf cuda
 - **Artefakte:** `experiments/runs/E16_density_r50/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. **Bestes Modell auf Val:** MAE 1.02, Δ −0.49 [−0.66, −0.35]; 51–100 Kolonien 1.89, 11–50 1.36. Dichtekarte und grösserer Encoder ergänzen sich (E14 −0.31, E13 −0.31 einzeln, zusammen −0.49 – teilweise additiv). Seeds: 1.02/0.99/1.48 – s123 bricht früh ab. **Als finales Modell gewählt (Seed 42, Standard-Seed, vor dem Test festgelegt).**
+- **Nächster Schritt:** Einmaliger Test (→ Abschnitt «Finaler Test»: Test-MAE 0.99).
 
 ## E13_resnet50_s123 — Tieferes Backbone: ResNet50
 <!-- run:E13_resnet50_s123 -->
@@ -460,8 +460,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet50 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 123
 - **Resultat (Val, beste Epoche 20/20):** MAE **1.31** · RMSE 2.92 · sMAPE 11.4 % · R² 0.977 · Bias -0.24 · 1.8 min auf cuda
 - **Artefakte:** `experiments/runs/E13_resnet50_s123/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Seed-Wiederholung von E13_resnet50: MAE 1.31, Δ −0.19 [−0.33, −0.07]. ResNet50: 1.19/1.45/1.31.
+- **Nächster Schritt:** Siehe E13_resnet50.
 
 ## E13_resnet50_s7 — Tieferes Backbone: ResNet50
 <!-- run:E13_resnet50_s7 -->
@@ -470,8 +470,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet50 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 7
 - **Resultat (Val, beste Epoche 17/20):** MAE **1.45** · RMSE 3.06 · sMAPE 13.3 % · R² 0.975 · Bias -0.31 · 1.8 min auf cuda
 - **Artefakte:** `experiments/runs/E13_resnet50_s7/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Seed-Wiederholung von E13_resnet50: MAE 1.45, Δ −0.05 [−0.19, +0.09].
+- **Nächster Schritt:** Siehe E13_resnet50.
 
 ## E16_density_r50_s123 — Dichtekarte mit ResNet50-Encoder (Kombination der zwei stärksten Befunde)
 <!-- run:E16_density_r50_s123 -->
@@ -480,8 +480,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet50_density (pretrained=True, freeze=False) · 384 px · Ziel density · Loss density · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 123
 - **Resultat (Val, beste Epoche 7/13):** MAE **1.48** · RMSE 3.49 · sMAPE 17.1 % · R² 0.967 · Bias -0.59 · 1.1 min auf cuda
 - **Artefakte:** `experiments/runs/E16_density_r50_s123/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Seed-Wiederholung von E16: MAE 1.48, beste Epoche 7, Early Stopping nach Epoche 13 (Val-Loss 2.2 schwankt stark bei hoher Lernrate). Gleiches Muster wie E02_res512_s123. **Protokoll-Befund:** Early Stopping mit Geduld 6 ist für grössere Modelle zu knapp; mit Cosine-Schedule wäre volles Training über 20 Epochen sinnvoller.
+- **Nächster Schritt:** Als Grenze im Bericht nennen (Seed-Streuung E16: 0.99–1.48).
 
 ---
 
