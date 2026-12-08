@@ -10,6 +10,7 @@ mkdir -p logs
 srun -A g234 -p debug -N1 -t 00:30:00 --environment="$REPO/scripts/cscs/cfu.toml" bash -c '
 set -euo pipefail
 source $SCRATCH/cfu/venv/bin/activate
+unset MPLBACKEND   # cfu.toml setzt Agg (für Training); im Notebook sollen Plots inline erscheinen
 export CFU_PREPARED_ROOT=$SCRATCH/cfu/prepared CFU_CHECKPOINT_ROOT=$SCRATCH/cfu/checkpoints
 python -c "import nbconvert, ipykernel" 2>/dev/null || pip install -q nbconvert ipykernel
 python -m jupyter nbconvert --to notebook --execute --inplace \
