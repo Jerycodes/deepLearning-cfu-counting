@@ -57,3 +57,23 @@ class Timer:
 
     def minutes(self) -> float:
         return (time.time() - self.t0) / 60
+
+
+from contextlib import contextmanager
+
+
+@contextmanager
+def file_lock(path):
+    """Exklusive Sperre (fcntl) – parallele Läufe (z.B. 4 GPUs pro Knoten) schreiben
+    results.csv und JOURNAL.md sonst gleichzeitig und überschreiben sich gegenseitig."""
+    import fcntl
+    from pathlib import Path as _P
+
+    p = _P(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with open(p, "w") as fh:
+        fcntl.flock(fh, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(fh, fcntl.LOCK_UN)
