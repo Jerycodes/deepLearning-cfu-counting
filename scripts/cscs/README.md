@@ -53,6 +53,21 @@ srun -A g234 -p debug -t 00:15:00 --environment=$PWD/scripts/cscs/cfu.toml bash 
 Danach auf dem Mac `sync_from_cscs.sh` und `experiments/inspect/E00_baseline_cscs/index.html` öffnen.
 Ohne Grad-CAM geht es auch lokal: `python scripts/inspect_images.py --run <RUN> --no-cam`.
 
+## Abgabe-Notebook mit Outputs erzeugen
+
+Das Notebook braucht Checkpoints und Bilder, die nur auf `$SCRATCH` liegen – deshalb auf Clariden ausführen (debug, ~5–10 min).
+Es trainiert nichts und wertet das Testset nicht neu aus.
+
+```bash
+cd ~/deepLearning-cfu-counting && bash scripts/cscs/run_notebook.sh
+```
+
+Danach auf dem Mac abholen (überschreibt die lokale Notebook-Datei mit der ausgeführten Version):
+
+```bash
+cd ~/deepLearning-cfu-counting && rsync -av clariden:deepLearning-cfu-counting/notebooks/cfu_counting.ipynb notebooks/cfu_counting.ipynb
+```
+
 ## Regeln (wie in CLAUDE.md)
 
 - Testset nicht anfassen; Modellwahl nur auf Val.
