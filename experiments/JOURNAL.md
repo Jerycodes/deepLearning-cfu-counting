@@ -504,3 +504,46 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
   - **Grenzen, ehrlich:** (1) >100 Kolonien: nur 5 Testbilder, dort unterzählt E16 stärker als die Baseline (Bias −20.9) – keine belastbare Aussage, aber ein Warnsignal für sehr dichte Platten. (2) sMAPE ist bei E16 leicht höher (13.7 vs. 13.0 %), getrieben von leeren Platten (2 leere Platten mit kleiner Vorhersage > 0). (3) Seed-Streuung: eine von drei E16-Wiederholungen brach früh ab (Val 1.48) – das Trainingsprotokoll (Early Stopping, Geduld 6) ist für dieses Modell nicht robust. (4) Bei einigen Mischkulturen (z.B. Val 15009/15844) bleibt die Vorhersage bei der Zahl sichtbarer Flecken statt der AGAR-Zahl; ob dort echte Teilkolonien oder Mehrfach-Annotationen vorliegen, lässt sich am Bild nicht entscheiden. (5) Nur lower-res-Subset; Cross-Domain (dark) und externer Datensatz (Makrai) nicht getestet.
   - Schwächste Spezies im Test: B. subtilis (MAE 5.4, n=21, dichte und kontrastarme Platten), danach Mischkulturen (1.3, n=375).
 - **Danach:** Testset wird nicht mehr verwendet. Keine Modelländerung auf Basis dieser Zahlen.
+
+## E10_dark — Anderes Subset: Training auf dark (DSLR, 3456x4000 -> 1024 px) statt lower-res
+<!-- run:E10_dark -->
+- **Datum / Autor:** 2026-12-08 23:18 / Josip  (Git -)
+- **Hypothese / Warum:** Dark hat 1.4x mehr Bilder, aber kleinere Kolonien (~3 % der Bildbreite) und einen grösseren Dichtebereich (bis 300). Erwartung: höherer absoluter MAE als E00. Zusätzlich Cross-Domain-Test: dieses Modell auf lower-res Val auswerten und E00 auf dark Val (python -m cfu.evaluate --run ... --subsets ...).
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['dark'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
+- **Resultat (Val, beste Epoche 20/20):** MAE **2.58** · RMSE 7.74 · sMAPE 11.8 % · R² 0.969 · Bias -1.10 · 2.0 min auf cuda
+- **Artefakte:** `experiments/runs/E10_dark/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Eigenes Val-Set (dark, n=700) → MAE 2.58 ist **nicht** mit lower-res (1.505) vergleichbar. dark ist dichter (76 Platten mit 51–100, 49 mit >100 Kolonien; lower-res: 41 bzw. 3) und die Kolonien sind kleiner (Median 3.9 % statt 5.2 % der Bildbreite). Hypothese «höherer absoluter MAE» bestätigt, der relative Fehler ist aber gut (sMAPE 11.8 %, R² 0.969). Lernkurve: beste Epoche 20 von 20 – noch nicht ausgelernt, mehr Epochen könnten helfen. Fehler wie bei lower-res bei dichten Platten (51–100: 4.67, >100: 18.0, Unterzählung). Cross-Domain (siehe Abschnitt unten): auf lower-res-Val MAE 11.2 – das dark-Modell überträgt sich nicht.
+- **Nächster Schritt:** Cross-Domain-Matrix (Abschnitt «Cross-Domain» unten); dark-Modell nicht für lower-res verwenden.
+
+## E11_lowres_dark — Beide Subsets kombiniert (lower-res + dark)
+<!-- run:E11_lowres_dark -->
+- **Datum / Autor:** 2026-12-08 23:18 / Josip  (Git -)
+- **Hypothese / Warum:** Mehr und vielfältigere Daten (zwei Kameras, zwei Beleuchtungen). Erwartung: pro Subset mindestens so gut wie die Einzelmodelle (E00, E10), robuster gegenüber Domänenwechsel – und das beste Modell für den Makrai-Test.
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres', 'dark'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 15 Epochen · Seed 42
+- **Resultat (Val, beste Epoche 12/15):** MAE **2.35** · RMSE 8.47 · sMAPE 17.7 % · R² 0.941 · Bias -1.10 · 2.4 min auf cuda
+- **Artefakte:** `experiments/runs/E11_lowres_dark/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Gemischtes Val-Set (n=1'321) → MAE 2.35 nur als Mittelwert; aussagekräftig ist die Aufteilung: lower-res 1.62 (Spezialist E00_baseline_cscs: 1.505), dark 3.00 (Spezialist E10: 2.58). **Hypothese «pro Subset mindestens so gut wie die Einzelmodelle» nicht bestätigt:** auf beiden Subsets etwas schlechter (+0.11 bzw. +0.42). Aber: ein einziges Modell funktioniert auf beiden Kameras, während jeder Spezialist auf dem fremden Subset versagt (MAE 11–28). Einschränkung: E11 lief nur 15 statt 20 Epochen (Config, wegen ~2.5× mehr Bildern) und hat bei Epoche 12 sein Bestes – kein reiner Ein-Faktor-Vergleich. Bias −1.10, vor allem dichte dark-Platten unterzählt.
+- **Nächster Schritt:** Für den Einsatz mit unbekannter Kamera ist das gemischte Modell die robustere Wahl; Kombination mit der Dichtekarte wäre der nächste Schritt (nicht mehr durchgeführt).
+
+---
+
+## Cross-Domain (Val, keine Testdaten) — trainiert auf × ausgewertet auf
+<!-- crossdomain -->
+_(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_
+- **Ausführung:** `python -m cfu.evaluate --run <RUN> --split val --subsets <lowres|dark> --prepared agar_lowres_dark_1024`, Clariden-Job 4139642. Dateien: `experiments/runs/<RUN>/val_<subset>_predictions.csv`. Nur Val – das Testset wird nicht verwendet.
+- **Matrix (Val-MAE in Kolonien; fett = eigenes Subset):**
+
+| trainiert auf ↓ / ausgewertet auf → | lower-res (n=621) | dark (n=700) |
+|---|---|---|
+| E00_baseline_cscs (lower-res, ResNet18-Regression) | **1.51** | 27.86 |
+| E16_density_r50 (lower-res, Dichtekarte ResNet50) | **1.02** | 23.07 |
+| E10_dark (dark, ResNet18-Regression) | 11.16 | **2.58** |
+| E11_lowres_dark (beide, ResNet18-Regression) | **1.62** | **3.00** |
+
+- **Interpretation:**
+  - **Starker Domänenbruch in beide Richtungen:** Ein Modell, das nur eine Kamera gesehen hat, zählt auf der anderen 4–18× schlechter. E00 auf dark sagt fast immer ~0 voraus (Bias −27.8; «zählbar» nur in 2.4 % der Fälle erkannt).
+  - **Nicht nur ein Dichte-Effekt:** dark-Val ist zwar dichter (76 Platten mit 51–100, 49 mit >100 Kolonien), aber auch bei **dünnen Platten (1–10 Kolonien)** versagt E00 auf dark (MAE 3.0, Bias −3.0 – Kolonien werden schlicht übersehen) und E10 auf lower-res (MAE 2.7). Ursache sind Aussehen und Aufnahme: dunkler Hintergrund vs. heller, andere Kamera/Beleuchtung, kleinere Kolonien (Median 3.9 % vs. 5.2 % der Bildbreite).
+  - **Dichtekarte überträgt sich etwas besser:** E16 auf dark 23.1 statt 27.9, bei 1–10 Kolonien 1.8 statt 3.0 und kaum Bias (+0.35) – lokales Zählen generalisiert besser als die globale Zahl. Aber leere dark-Platten bekommen ~3 Kolonien (Fehlalarm), dichte werden weiter massiv unterzählt.
+  - **Gemischtes Training (E11) löst das Problem weitgehend:** ein Modell für beide Kameras, mit kleinem Preis gegenüber den Spezialisten (+0.11 bzw. +0.42).
+  - **Folgerung für den Einsatz:** Das finale Modell E16 (nur lower-res) ist **nur für diese Kamera** gültig. Für eine neue Aufnahmesituation müssten Daten dieser Domäne ins Training (wie E11) – das gilt auch für den externen Makrai-Datensatz (Smartphone-Fotos), der nicht getestet wurde.
+
