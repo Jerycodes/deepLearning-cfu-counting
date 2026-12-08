@@ -13,7 +13,11 @@ for f in results.csv JOURNAL.md; do
 done
 # nur abgeschlossene Läufe (mit summary.json), ohne Checkpoints (die bleiben auf $SCRATCH/cfu/checkpoints)
 for run in $(ssh "$HOST" 'cd deepLearning-cfu-counting/experiments/runs && ls -d */summary.json 2>/dev/null | xargs -n1 dirname'); do
-  if [[ -e "$REPO/experiments/runs/$run" ]]; then echo "[skip] $run existiert lokal"; continue; fi
+  if [[ -e "$REPO/experiments/runs/$run" ]]; then
+    # bestehender Lauf: nur NEUE Dateien holen (z.B. Cross-Domain-Auswertungen), nichts überschreiben
+    rsync -az --ignore-existing --exclude 'checkpoints/' "$HOST:deepLearning-cfu-counting/experiments/runs/$run" "$REPO/experiments/runs/"
+    continue
+  fi
   rsync -az --exclude 'checkpoints/' "$HOST:deepLearning-cfu-counting/experiments/runs/$run" "$REPO/experiments/runs/"
   echo "[neu]  $run"
 done
