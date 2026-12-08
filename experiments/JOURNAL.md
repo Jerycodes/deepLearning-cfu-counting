@@ -136,3 +136,153 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Artefakte:** `experiments/runs/baseline_smoke_smoke/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
 - **Nächster Schritt:** _(ausfüllen)_
+
+## E00_baseline_smoke — Baseline: ResNet18 (ImageNet) feingetunt, lower-res, 384 px, log1p-Ziel, L1-Loss, Augmentation
+<!-- run:E00_baseline_smoke -->
+- **Datum / Autor:** 2026-12-08 20:12 / Jeremy  (Git -)
+- **Hypothese / Warum:** Ein vortrainiertes ResNet18 mit Regressionskopf lernt die Koloniezahl aus dem Gesamtbild, wenn die Kolonien gross genug bleiben (lower-res: Median-Kolonie ~4 % der Bildbreite = ~16 px bei 384 px). Erwartung: Val-MAE deutlich unter dem trivialen Modell «immer Median» (~12 Kolonien) und sMAPE unter 30 %. Das log1p-Ziel soll die rechtsschiefe Verteilung (Median 13, max 225) entschärfen; L1 ist robust gegen Ausreisser.
+- **Setup:** basiert auf `-` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
+- **Resultat (Val, beste Epoche 2/2):** MAE **13.67** · RMSE 23.74 · sMAPE 154.3 % · R² -0.484 · Bias -13.67 · 0.2 min auf cuda
+- **Artefakte:** `experiments/runs/E00_baseline_smoke/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
+- **Nächster Schritt:** _(ausfüllen)_
+
+## E03_no_augment — Faktor Augmentation: keine Augmentation
+<!-- run:E03_no_augment -->
+- **Datum / Autor:** 2026-12-08 20:19 / Jeremy  (Git -)
+- **Hypothese / Warum:** Ohne Flips/Drehungen/Farbjitter sieht das Netz jede Platte in jeder Epoche identisch. Erwartung: Train-Loss sinkt schneller, Val-MAE wird schlechter und steigt früher wieder an (Overfitting, Woche 4).
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment False · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
+- **Resultat (Val, beste Epoche 3/9):** MAE **2.19** · RMSE 4.57 · sMAPE 26.5 % · R² 0.944 · Bias +0.15 · 0.5 min auf cuda
+- **Artefakte:** `experiments/runs/E03_no_augment/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
+- **Nächster Schritt:** _(ausfüllen)_
+
+## E00_baseline_s7 — Baseline: ResNet18 (ImageNet) feingetunt, lower-res, 384 px, log1p-Ziel, L1-Loss, Augmentation
+<!-- run:E00_baseline_s7 -->
+- **Datum / Autor:** 2026-12-08 20:20 / Jeremy  (Git -)
+- **Hypothese / Warum:** Ein vortrainiertes ResNet18 mit Regressionskopf lernt die Koloniezahl aus dem Gesamtbild, wenn die Kolonien gross genug bleiben (lower-res: Median-Kolonie ~4 % der Bildbreite = ~16 px bei 384 px). Erwartung: Val-MAE deutlich unter dem trivialen Modell «immer Median» (~12 Kolonien) und sMAPE unter 30 %. Das log1p-Ziel soll die rechtsschiefe Verteilung (Median 13, max 225) entschärfen; L1 ist robust gegen Ausreisser.
+- **Setup:** basiert auf `-` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 7
+- **Resultat (Val, beste Epoche 18/20):** MAE **1.50** · RMSE 3.63 · sMAPE 20.2 % · R² 0.965 · Bias -0.56 · 1.5 min auf cuda
+- **Artefakte:** `experiments/runs/E00_baseline_s7/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
+- **Nächster Schritt:** _(ausfüllen)_
+
+## E00_baseline_s123 — Baseline: ResNet18 (ImageNet) feingetunt, lower-res, 384 px, log1p-Ziel, L1-Loss, Augmentation
+<!-- run:E00_baseline_s123 -->
+- **Datum / Autor:** 2026-12-08 20:20 / Jeremy  (Git -)
+- **Hypothese / Warum:** Ein vortrainiertes ResNet18 mit Regressionskopf lernt die Koloniezahl aus dem Gesamtbild, wenn die Kolonien gross genug bleiben (lower-res: Median-Kolonie ~4 % der Bildbreite = ~16 px bei 384 px). Erwartung: Val-MAE deutlich unter dem trivialen Modell «immer Median» (~12 Kolonien) und sMAPE unter 30 %. Das log1p-Ziel soll die rechtsschiefe Verteilung (Median 13, max 225) entschärfen; L1 ist robust gegen Ausreisser.
+- **Setup:** basiert auf `-` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 123
+- **Resultat (Val, beste Epoche 17/20):** MAE **1.51** · RMSE 3.27 · sMAPE 16.8 % · R² 0.971 · Bias -0.38 · 1.5 min auf cuda
+- **Artefakte:** `experiments/runs/E00_baseline_s123/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
+- **Nächster Schritt:** _(ausfüllen)_
+
+## E00_baseline_cscs — Baseline: ResNet18 (ImageNet) feingetunt, lower-res, 384 px, log1p-Ziel, L1-Loss, Augmentation
+<!-- run:E00_baseline_cscs -->
+- **Datum / Autor:** 2026-12-08 20:20 / Jeremy  (Git -)
+- **Hypothese / Warum:** Ein vortrainiertes ResNet18 mit Regressionskopf lernt die Koloniezahl aus dem Gesamtbild, wenn die Kolonien gross genug bleiben (lower-res: Median-Kolonie ~4 % der Bildbreite = ~16 px bei 384 px). Erwartung: Val-MAE deutlich unter dem trivialen Modell «immer Median» (~12 Kolonien) und sMAPE unter 30 %. Das log1p-Ziel soll die rechtsschiefe Verteilung (Median 13, max 225) entschärfen; L1 ist robust gegen Ausreisser.
+- **Setup:** basiert auf `-` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
+- **Resultat (Val, beste Epoche 20/20):** MAE **1.51** · RMSE 3.55 · sMAPE 13.9 % · R² 0.966 · Bias -0.71 · 1.5 min auf cuda
+- **Artefakte:** `experiments/runs/E00_baseline_cscs/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
+- **Nächster Schritt:** _(ausfüllen)_
+
+## E02_res224_cscs — Faktor Eingabeauflösung: 224 px statt 384 px
+<!-- run:E02_res224_cscs -->
+- **Datum / Autor:** 2026-12-08 20:20 / Jeremy  (Git -)
+- **Hypothese / Warum:** Kolonien sind klein; bei 224 px ist eine Median-Kolonie nur ~9 px gross. Erwartung: spürbar schlechterer MAE als E00 – vor allem bei dichten Platten (>50 Kolonien), wo Kolonien verschmelzen.
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 224 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
+- **Resultat (Val, beste Epoche 19/20):** MAE **1.70** · RMSE 4.18 · sMAPE 16.3 % · R² 0.953 · Bias -0.36 · 0.9 min auf cuda
+- **Artefakte:** `experiments/runs/E02_res224_cscs/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
+- **Nächster Schritt:** _(ausfüllen)_
+
+## E06_loss_mse — Faktor Loss: MSE statt L1 (auf log1p-Ziel)
+<!-- run:E06_loss_mse -->
+- **Datum / Autor:** 2026-12-08 20:21 / Jeremy  (Git -)
+- **Hypothese / Warum:** MSE bestraft grosse Fehler quadratisch. Erwartung: ähnlicher MAE, evtl. besserer RMSE bei dichten Platten, aber empfindlicher auf Ausreisser/Label-Rauschen.
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss mse · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
+- **Resultat (Val, beste Epoche 20/20):** MAE **1.42** · RMSE 2.97 · sMAPE 15.5 % · R² 0.976 · Bias -0.47 · 1.4 min auf cuda
+- **Artefakte:** `experiments/runs/E06_loss_mse/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
+- **Nächster Schritt:** _(ausfüllen)_
+
+## E08_small_cnn — Eigenes Modell: kleines VGG-artiges CNN (2.4 Mio. Parameter) von Grund auf
+<!-- run:E08_small_cnn -->
+- **Datum / Autor:** 2026-12-08 20:21 / Jeremy  (Git -)
+- **Hypothese / Warum:** Bewertungsraster Punkt 7. Ein kleines CNN mit Global Average Pooling kann lokale Kolonie-Muster summieren. Erwartung: schlechter als das vortrainierte ResNet18, aber deutlich besser als der triviale Median-Schätzer; braucht mehr Epochen und Train-Statistik zur Normalisierung.
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · small_cnn (pretrained=False, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.001 · Batch 32 · max. 30 Epochen · Seed 42
+- **Resultat (Val, beste Epoche 7/15):** MAE **3.34** · RMSE 6.86 · sMAPE 30.2 % · R² 0.874 · Bias -2.25 · 1.5 min auf cuda
+- **Artefakte:** `experiments/runs/E08_small_cnn/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
+- **Nächster Schritt:** _(ausfüllen)_
+
+## E09_lr_1e-3 — Faktor Lernrate: 1e-3 (3x höher)
+<!-- run:E09_lr_1e-3 -->
+- **Datum / Autor:** 2026-12-08 20:21 / Jeremy  (Git -)
+- **Hypothese / Warum:** Höhere Lernrate beim Feintunen kann vortrainierte Gewichte «zerstören». Erwartung: unruhigere Val-Kurve, evtl. schlechterer MAE als E00.
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.001 · Batch 32 · max. 20 Epochen · Seed 42
+- **Resultat (Val, beste Epoche 20/20):** MAE **1.63** · RMSE 3.91 · sMAPE 16.3 % · R² 0.959 · Bias -0.97 · 1.4 min auf cuda
+- **Artefakte:** `experiments/runs/E09_lr_1e-3/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
+- **Nächster Schritt:** _(ausfüllen)_
+
+## E02_res512 — Faktor Eingabeauflösung: 512 px statt 384 px
+<!-- run:E02_res512 -->
+- **Datum / Autor:** 2026-12-08 20:22 / Jeremy  (Git -)
+- **Hypothese / Warum:** Mehr Pixel pro Kolonie (~22 px) sollten das Zählen dichter Platten verbessern. Erwartung: besserer MAE als E00, aber ~1.8x längere Epochen und mehr GPU-Speicher (Batch evtl. auf 16 reduzieren).
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 512 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
+- **Resultat (Val, beste Epoche 18/20):** MAE **1.50** · RMSE 3.47 · sMAPE 19.8 % · R² 0.968 · Bias -0.39 · 2.0 min auf cuda
+- **Artefakte:** `experiments/runs/E02_res512/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
+- **Nächster Schritt:** _(ausfüllen)_
+
+## E07_target_count — Faktor Zielvariable: Koloniezahl direkt statt log1p
+<!-- run:E07_target_count -->
+- **Datum / Autor:** 2026-12-08 20:22 / Jeremy  (Git -)
+- **Hypothese / Warum:** Ohne log-Transformation dominieren dichte Platten (bis 225) den Loss. Erwartung: besserer absoluter MAE bei dichten Platten, schlechterer relativer Fehler (sMAPE) bei dünnen Platten (1–10 Kolonien).
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel count · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
+- **Resultat (Val, beste Epoche 3/9):** MAE **1.97** · RMSE 4.31 · sMAPE 27.1 % · R² 0.950 · Bias -0.24 · 0.7 min auf cuda
+- **Artefakte:** `experiments/runs/E07_target_count/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
+- **Nächster Schritt:** _(ausfüllen)_
+
+## E05_head_only — Variante A der Folien: Backbone eingefroren, nur Regressionskopf trainieren
+<!-- run:E05_head_only -->
+- **Datum / Autor:** 2026-12-08 20:23 / Jeremy  (Git -)
+- **Hypothese / Warum:** Der Kopf allein (512 -> 1) kann die ImageNet-Features nur linear kombinieren. Erwartung: schneller pro Epoche, aber klar schlechterer MAE als Feintuning (E00), weil ImageNet-Features nicht «zählen».
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=True) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.001 · Batch 32 · max. 20 Epochen · Seed 42
+- **Resultat (Val, beste Epoche 20/20):** MAE **4.18** · RMSE 8.58 · sMAPE 37.7 % · R² 0.802 · Bias -1.80 · 1.4 min auf cuda
+- **Artefakte:** `experiments/runs/E05_head_only/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
+- **Nächster Schritt:** _(ausfüllen)_
+
+## E04_scratch — Faktor Vortraining: ResNet18 ohne ImageNet-Gewichte
+<!-- run:E04_scratch -->
+- **Datum / Autor:** 2026-12-08 20:24 / Jeremy  (Git -)
+- **Hypothese / Warum:** Vortrainierte Filter (Kanten, Flecken) helfen auch bei Agarplatten. Erwartung: von Grund auf trainiert ist der Val-MAE bei 20 Epochen deutlich schlechter und die Lernkurve unruhiger. Normalisierung mit Train-Statistik statt ImageNet-Werten (Prinzip: Vorverarbeitung nur auf Train fitten).
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=False, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.001 · Batch 32 · max. 20 Epochen · Seed 42
+- **Resultat (Val, beste Epoche 20/20):** MAE **2.19** · RMSE 4.84 · sMAPE 26.3 % · R² 0.937 · Bias -0.36 · 1.5 min auf cuda
+- **Artefakte:** `experiments/runs/E04_scratch/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
+- **Nächster Schritt:** _(ausfüllen)_
+
+## E09_lr_1e-4 — Faktor Lernrate: 1e-4 (3x tiefer)
+<!-- run:E09_lr_1e-4 -->
+- **Datum / Autor:** 2026-12-08 20:24 / Jeremy  (Git -)
+- **Hypothese / Warum:** Tiefere Lernrate = vorsichtigeres Feintuning. Erwartung: langsamere Konvergenz, in 20 Epochen evtl. noch nicht am Optimum, dafür stabil.
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0001 · Batch 32 · max. 20 Epochen · Seed 42
+- **Resultat (Val, beste Epoche 18/20):** MAE **1.66** · RMSE 3.70 · sMAPE 15.6 % · R² 0.963 · Bias -0.34 · 1.4 min auf cuda
+- **Artefakte:** `experiments/runs/E09_lr_1e-4/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
+- **Nächster Schritt:** _(ausfüllen)_
+
+## E01_paper_split — 1:1 Paper-Protokoll: gleiches Modell wie E00, aber offizieller AGAR-Split (Val = Test wie im Paper)
+<!-- run:E01_paper_split -->
+- **Datum / Autor:** 2026-12-08 20:25 / Jeremy  (Git -)
+- **Hypothese / Warum:** Vergleichbarkeit mit Majchrowska et al. 2021: offizielle Train/Val-Listen (lower-res), zufällig 75/25, Val dient wie im Paper zugleich als Test. Erwartung: Der Val-MAE ist OPTIMISTISCHER als in E00, weil ~9 % der Val-Bilder dieselbe Schale zeigen wie ein Trainingsbild (Leakage). cfu.analysis.leakage_effect zeigt, ob das Netz bei geleakten Schalen besser abschneidet («wiedererkennen statt zählen»). Referenz Paper (Detektion, lower-res): MAE 1.83 (Faster R-CNN) / 1.57 (Cascade R-CNN) – nicht direkt vergleichbar (Detektion vs. Regression).
+- **Setup:** basiert auf `E00_baseline` · Split `official_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
+- **Resultat (Val, beste Epoche 19/20):** MAE **1.49** · RMSE 3.60 · sMAPE 9.1 % · R² 0.968 · Bias -0.72 · 1.7 min auf cuda
+- **Artefakte:** `experiments/runs/E01_paper_split/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
+- **Nächster Schritt:** _(ausfüllen)_

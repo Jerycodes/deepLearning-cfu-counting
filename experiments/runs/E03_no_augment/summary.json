@@ -1,0 +1,22 @@
+{
+  "run": "E03_no_augment",
+  "finished": "2026-12-08 20:19",
+  "git_commit": "",
+  "device": "cuda",
+  "n_train": 3053,
+  "n_val": 621,
+  "epochs_run": 9,
+  "best_epoch": 3,
+  "train_loss_best": 0.27135,
+  "val_loss_best": 0.16018,
+  "val_mae": 2.1941,
+  "val_rmse": 4.569,
+  "val_smape": 26.542,
+  "val_r2": 0.9439,
+  "val_bias": 0.1451,
+  "val_acc_within_3_or_10pct": 78.74,
+  "minutes": 0.5,
+  "checkpoint": "/users/jjukic/deepLearning-cfu-counting/experiments/runs/E03_no_augment/checkpoints/best.pt",
+  "smoke": false,
+  "normalize_values": null
+}

@@ -1,0 +1,59 @@
+data:
+  prepared: agar_lowres_1024
+  split_file: data/splits/grouped_v1.csv
+  subsets:
+  - lowres
+  include_empty: true
+  input_size: 384
+  target: log1p
+  normalize: train_stats
+  augment: true
+  augment_params:
+    hflip: true
+    vflip: true
+    rot90: true
+    rotate_deg: 0
+    color_jitter: 0.2
+  max_train_images: null
+  max_val_images: null
+model:
+  arch: resnet18
+  pretrained: false
+  freeze_backbone: false
+  dropout: 0.2
+  head_hidden: 0
+train:
+  epochs: 20
+  batch_size: 32
+  eval_batch_size: 64
+  lr: 0.001
+  weight_decay: 0.0001
+  optimizer: adamw
+  scheduler: cosine
+  loss: l1
+  early_stopping_patience: 6
+  select_metric: val_mae
+  seed: 42
+  num_workers: 16
+  amp: true
+tracking:
+  wandb: false
+  wandb_project: cfu-counting
+  wandb_entity: null
+name: E04_scratch
+description: 'Faktor Vortraining: ResNet18 ohne ImageNet-Gewichte'
+author: Jeremy
+created: '2026-10-21'
+hypothesis: 'Vortrainierte Filter (Kanten, Flecken) helfen auch bei Agarplatten. Erwartung:
+  von Grund auf
+
+  trainiert ist der Val-MAE bei 20 Epochen deutlich schlechter und die Lernkurve unruhiger.
+
+  Normalisierung mit Train-Statistik statt ImageNet-Werten (Prinzip: Vorverarbeitung
+  nur auf Train
+
+  fitten).
+
+  '
+based_on: E00_baseline
+config_path: /users/jjukic/deepLearning-cfu-counting/configs/experiments/E04_scratch.yaml
