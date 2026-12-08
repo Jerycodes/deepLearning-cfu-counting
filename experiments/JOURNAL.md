@@ -594,3 +594,8 @@ _(Claude, 09.12.2026 – vom Team zu prüfen)_
 | E10_dark | 2026-12-08 23:18 | `cdcaa92` | `3bafb0d` |
 | E11_lowres_dark | 2026-12-08 23:18 | `cdcaa92` | `3bafb0d` |
 
+
+## Nachtrag 09.12.2026 — Smoke-Läufe in results.csv
+<!-- nachtrag:smoke -->
+_(Claude, 09.12.2026 – vom Team zu prüfen)_
+- `baseline_smoke_smoke` (21.10.) und `E00_baseline_smoke` (08.12.) sind **Pipeline-Tests** (`--smoke`, 2 Epochen, Val-MAE ~13.7) und keine Experimente. Sie bleiben in `results.csv` und `experiments/runs/` stehen (Regel 3), werden aber von `cfu.analysis.results_table()` standardmässig ausgeblendet (`include_smoke=True` zeigt sie) und erscheinen nicht in `RESULTS.md`.
