@@ -1,0 +1,22 @@
+{
+  "run": "E13_resnet34",
+  "finished": "2026-12-08 21:45",
+  "git_commit": "",
+  "device": "cuda",
+  "n_train": 3053,
+  "n_val": 621,
+  "epochs_run": 20,
+  "best_epoch": 19,
+  "train_loss_best": 0.1166,
+  "val_loss_best": 0.07189,
+  "val_mae": 1.351,
+  "val_rmse": 3.072,
+  "val_smape": 18.051,
+  "val_r2": 0.9746,
+  "val_bias": -0.6224,
+  "val_acc_within_3_or_10pct": 92.27,
+  "minutes": 1.5,
+  "checkpoint": "/users/jjukic/deepLearning-cfu-counting/experiments/runs/E13_resnet34/checkpoints/best.pt",
+  "smoke": false,
+  "normalize_values": null
+}

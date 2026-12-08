@@ -1,0 +1,55 @@
+data:
+  prepared: agar_lowres_1024
+  split_file: data/splits/grouped_v1.csv
+  subsets:
+  - lowres
+  include_empty: true
+  input_size: 384
+  target: density
+  normalize: imagenet
+  augment: true
+  augment_params:
+    hflip: true
+    vflip: true
+    rot90: true
+    rotate_deg: 0
+    color_jitter: 0.2
+  max_train_images: null
+  max_val_images: null
+model:
+  arch: resnet18_density
+  pretrained: true
+  freeze_backbone: false
+  dropout: 0.2
+  head_hidden: 0
+train:
+  epochs: 20
+  batch_size: 32
+  eval_batch_size: 64
+  lr: 0.0003
+  weight_decay: 0.0001
+  optimizer: adamw
+  scheduler: cosine
+  loss: density
+  early_stopping_patience: 6
+  select_metric: val_mae
+  seed: 123
+  num_workers: 16
+  amp: true
+tracking:
+  wandb: false
+  wandb_project: cfu-counting
+  wandb_entity: null
+name: E14_density_s123
+description: 'Eigenes Modell: Dichtekarte statt einer Zahl (ResNet18-Encoder + Decoder)'
+author: Josip
+created: '2026-12-08'
+hypothesis: 'Fehleranalyse E00: Das Regressionsmodell zählt verschmolzene Kolonien
+  als einen Klumpen (15009: 47 Kolonien, 15 Klumpen, Vorhersage 16; Bias -2.7 bei
+  >40 % verschmolzenen Kolonien). Eine Dichtekarte aus den Kolonie-Mittelpunkten gibt
+  dem Netz pro Ort eine Rückmeldung, wie viele Kolonien dort liegen. Erwartung: deutlich
+  kleinere Unterzählung bei dichten/verschmolzenen Platten und tieferer Gesamt-MAE
+  als E00. Nicht strikt ein Faktor (Ziel, Kopf und Loss ändern zusammen) – es ist
+  ein anderer Modelltyp und wird als solcher verglichen.'
+based_on: E00_baseline
+config_path: /users/jjukic/deepLearning-cfu-counting/configs/experiments/E14_density.yaml

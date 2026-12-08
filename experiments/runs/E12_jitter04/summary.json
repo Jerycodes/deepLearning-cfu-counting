@@ -1,0 +1,22 @@
+{
+  "run": "E12_jitter04",
+  "finished": "2026-12-08 21:45",
+  "git_commit": "",
+  "device": "cuda",
+  "n_train": 3053,
+  "n_val": 621,
+  "epochs_run": 20,
+  "best_epoch": 18,
+  "train_loss_best": 0.13253,
+  "val_loss_best": 0.09061,
+  "val_mae": 1.4743,
+  "val_rmse": 3.3445,
+  "val_smape": 13.825,
+  "val_r2": 0.9699,
+  "val_bias": -0.2801,
+  "val_acc_within_3_or_10pct": 91.95,
+  "minutes": 1.4,
+  "checkpoint": "/users/jjukic/deepLearning-cfu-counting/experiments/runs/E12_jitter04/checkpoints/best.pt",
+  "smoke": false,
+  "normalize_values": null
+}
