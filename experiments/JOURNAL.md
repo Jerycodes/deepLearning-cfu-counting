@@ -141,3 +141,16 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Import / Herkunft:** Am 2026-12-07 aus dem vollständigen Colab-Backup `E02_res224_20261207_202641_913318.zip` übernommen; vorheriges Teilbackup unverändert aufbewahrt. Codebasis laut COLAB_SOURCE.json: aad47c90fcebddfb4ec561176125d97d23ac92ce (exp/E02_res224). Checkpoint separat ausserhalb des Repositories gesichert.
 
 - **Nachprüfung nach Dichte:** Dieselben 621 Val-Bild-IDs in beiden Läufen. MAE steigt bei 1–10 Kolonien von 0.448 auf 0.582 (n=272), bei 11–50 von 2.061 auf 2.112 (n=276), bei 51–100 von 4.016 auf 4.309 (n=41) und bei >100 von 21.699 auf 34.438 (n=3). Der stärkste absolute Anstieg liegt bei >100, ist wegen nur drei Bildern aber unsicher.
+
+## Arbeitsstand 2026-12-08 – Auftrag und Bonus
+
+Die Planungstabelle vom Oktober ist historisch. Aktueller Stand:
+- E00_baseline und E02_res224 abgeschlossen; 512-px-Variante weiterhin offen.
+- E08_small_cnn, E03_no_augment und E06_loss_mse als nächste Läufe vorgesehen; noch keine abgeschlossenen Resultate.
+- GPU-freier E00/E02-Vergleich: `scripts/compare_resolution.py`, Bericht und Tabellen unter `experiments/comparisons/E00_vs_E02_res224/`.
+- Testset und externe Makrai-Daten wurden dabei nicht ausgewertet.
+- Bonus Grad-CAM ist vorbereitet, aber noch nicht erzeugt und interpretiert. Keine Bonus-Erfüllung allein durch vorhandenen Code.
+- Separates Moodle-Dokument mit vorgegebener Notebook-Struktur fehlt weiterhin.
+- Trainingslaufzeiten sind beobachtete Werte, keine kontrollierten Geschwindigkeitsmessungen.
+
+- **Visuelle Nachprüfung (08.12.2026):** Fünf der sechs grössten E02-Fehler sind Mischkulturen. Bei 14665/15346 sind unterschiedlich grosse und kontrastarme Koloniestrukturen sichtbar; bei 15009 ist die Unterzählung bei beiden Auflösungen ähnlich stark. Auflösung allein erklärt folglich nicht alle Ausreisser. Beleuchtung und heterogene Koloniegrössen sind weitere Hypothesen. Diagramme und Fehlerbilder sind im Abgabe-Notebook eingebettet.

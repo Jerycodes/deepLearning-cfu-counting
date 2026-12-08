@@ -1,0 +1,30 @@
+PROJEKTSTATUS – 08.12.2026
+
+PFLICHTEN AUS DEM BEWERTUNGSRASTER
+1 Datensatzanalyse: Doku/Index/Verteilungsdiagramme vorhanden; Abgabe-Outputs abschliessend prüfen.
+2 Aufbereitung/Splitting: vorhanden, gruppierte Splits und Leakage-Dokumentation.
+3 Metriken: begründet; E00/E02 aus Vorhersagen nachgerechnet.
+4 Augmentation: implementiert/begründet; Vergleich E03 noch trainieren und interpretieren.
+5 Loss: L1/log1p begründet; Vergleich E06 noch trainieren und interpretieren.
+6 Bestehendes Modell: ResNet18-Baseline E00 abgeschlossen.
+7 Eigenes Modell: SmallCNN implementiert; E08 trainieren, begründen und fair als Architekturvergleich einordnen.
+8 Performancevergleich: E00/E02 abgeschlossen; eigenes CNN und weitere Läufe ergänzen.
+9 Parameterstudie: Auflösung 384/224 abgeschlossen; weitere Faktoren geplant.
+10 Fehleranalyse: Vergleich nach Dichte/Spezies, gepaarte Vorhersagen und schlimmste Bildbeispiele erstellt; Ursachen als Hypothesen kennzeichnen.
+11 BONUS: Grad-CAM-Code/Colab-Zellen vorbereitet; Karten erzeugen und inhaltlich interpretieren.
+
+ABSCHLUSS
+- Separates Moodle-Dokument Projektvorgaben beschaffen und Notebook-Struktur abgleichen.
+- Jedes neue Ergebnis samt Interpretation, Lernkurven und Config importieren.
+- Modellwahl ausschliesslich nach Validierung begründen.
+- Danach einmaliger finaler Test; Ergebnis unverändert berichten.
+- Abgabe-Notebook mit sichtbaren Outputs, Journal, Grenzen und Fazit fertigstellen.
+- Teamangaben und Zugänglichkeit für Dozenten prüfen; Abgabe laut Repo 18.12.2026 12:00.
+
+ERWEITERTER TEAMPLAN (zusätzlich zum Bewertungsraster)
+- E01 Paper-Split, E02_res512, E04 ohne Vortraining, E05 nur Kopf,
+  E07 direkte Zielzahl, E09 Lernrate, E10/E11 Dark/Cross-Domain.
+- Seed-Wiederholungen zur Einordnung von Trainingsschwankungen.
+- Dark-Bilder und vorbereitete Makrai-Daten fehlen lokal; externe Generalisierung offen.
+- E02_res512 ändert aktuell zusätzlich Batchgrösse: kein reiner Ein-Faktor-Vergleich.
+- Nicht alle Teamplan-Varianten sind eigenständige Pflichtpunkte des Auftrags.
