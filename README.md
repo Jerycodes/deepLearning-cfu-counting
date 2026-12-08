@@ -91,7 +91,8 @@ kurz: die offiziellen Listen haben kein Testset und 9 % der Val-Bilder zeigen ei
 |---|---|---|
 | Jeremy Nathan | @Jerycodes | Daten, Repo, Baseline |
 | Josip Jukic | @JJukic | Experimente, Auswertung |
-| _(Mitglied 3)_ | | |
+| Katherina Hagen | | |
+| Stirling Mullholand | | |
 
 ## Lizenz / Daten
 
