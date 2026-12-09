@@ -1,0 +1,10 @@
+# Welle 5 – Raster 9 «Batchgrösse»: einziger Faktor batch_size (16 / 64 statt 32), lr bleibt 3e-4.
+# Seeds wie die Referenz E00_baseline_cscs (42 / 7 / 123) -> direkter Vergleich per gepaartem Bootstrap.
+# Start (Clariden, debug-Partition): sbatch -p debug -t 00:30:00 scripts/cscs/queue.sbatch configs/queues/wave5.txt
+# 6 Läufe auf 4 GPUs (Zeile i -> GPU i mod 4): die langsameren bs16-Läufe liegen auf drei verschiedenen GPUs.
+E17_bs16          E17_bs16   train.seed=42
+E17_bs16_s7       E17_bs16   train.seed=7     author=Josip
+E17_bs16_s123     E17_bs16   train.seed=123   author=Josip
+E17_bs64          E17_bs64   train.seed=42
+E17_bs64_s7       E17_bs64   train.seed=7     author=Josip
+E17_bs64_s123     E17_bs64   train.seed=123   author=Josip

@@ -451,6 +451,7 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Resultat (Val, beste Epoche 20/20):** MAE **1.02** · RMSE 2.69 · sMAPE 14.9 % · R² 0.981 · Bias -0.22 · 1.8 min auf cuda
 - **Artefakte:** `experiments/runs/E16_density_r50/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** _(Entwurf Claude, 08.12.2026 – von Josip zu prüfen)_ Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. **Bestes Modell auf Val:** MAE 1.02, Δ −0.49 [−0.66, −0.35]; 51–100 Kolonien 1.89, 11–50 1.36. Dichtekarte und grösserer Encoder ergänzen sich (E14 −0.31, E13 −0.31 einzeln, zusammen −0.49 – teilweise additiv). Seeds: 1.02/0.99/1.48 – s123 bricht früh ab. **Als finales Modell gewählt (Seed 42, Standard-Seed, vor dem Test festgelegt).**
+- **Nachtrag 2026-12-09 (Seed-Mittel):** Die Effekte oben vergleichen je Seed 42. Über drei Seeds gemittelt (Referenz 1.50): E14 1.20 (Δ −0.30), E13_resnet50 1.32 (Δ −0.19), E16 1.16 (Δ −0.34; ohne den früh abgebrochenen Seed 123: −0.50). Die Kombination bleibt die beste, die Additivität ist mit Seed-Mitteln aber schwächer als oben formuliert. Das Notebook (Teile 9, 10, 15) berichtet jetzt Mittel und Spannweite.
 - **Nächster Schritt:** Einmaliger Test (→ Abschnitt «Finaler Test»: Test-MAE 0.99).
 
 ## E13_resnet50_s123 — Tieferes Backbone: ResNet50
@@ -599,3 +600,15 @@ _(Claude, 09.12.2026 – vom Team zu prüfen)_
 <!-- nachtrag:smoke -->
 _(Claude, 09.12.2026 – vom Team zu prüfen)_
 - `baseline_smoke_smoke` (21.10.) und `E00_baseline_smoke` (08.12.) sind **Pipeline-Tests** (`--smoke`, 2 Epochen, Val-MAE ~13.7) und keine Experimente. Sie bleiben in `results.csv` und `experiments/runs/` stehen (Regel 3), werden aber von `cfu.analysis.results_table()` standardmässig ausgeblendet (`include_smoke=True` zeigt sie) und erscheinen nicht in `RESULTS.md`.
+
+## E17_bs16 — Faktor Batchgrösse: 16 statt 32
+- **Status:** geplant (2026-12-09, Josip)
+- **Hypothese / Warum:** Raster 9 nennt die Batchgrösse explizit. Nur die Batchgrösse ändert sich (lr bleibt 3e-4, keine Skalierung), damit es ein Ein-Faktor-Vergleich gegen E00_baseline_cscs ist. Kleinere Batches = doppelt so viele, verrauschtere Gradientenschritte pro Epoche (implizite Regularisierung). Erwartung: Val-MAE gleich oder leicht besser (innerhalb ±0.1 der Seed-Streuung), unruhigere Lernkurve, längere Laufzeit.
+- **Abweichung von `E00_baseline`:** train.batch_size=16
+- **Resultat / Interpretation:** _(folgt nach dem Lauf – cfu.train ersetzt diesen Eintrag automatisch)_
+
+## E17_bs64 — Faktor Batchgrösse: 64 statt 32
+- **Status:** geplant (2026-12-09, Josip)
+- **Hypothese / Warum:** Raster 9 nennt die Batchgrösse explizit. Nur die Batchgrösse ändert sich (lr bleibt 3e-4, keine Skalierung), damit es ein Ein-Faktor-Vergleich gegen E00_baseline_cscs ist. Grössere Batches = halb so viele Optimierungsschritte in 20 Epochen bei gleicher Lernrate. Erwartung: glattere Lernkurve, aber Val-MAE leicht schlechter (Netz nach 20 Epochen weniger weit trainiert, ähnlich E09_lr_1e-4).
+- **Abweichung von `E00_baseline`:** train.batch_size=64
+- **Resultat / Interpretation:** _(folgt nach dem Lauf – cfu.train ersetzt diesen Eintrag automatisch)_

@@ -1,0 +1,12 @@
+name: E17_bs16
+description: 'Faktor Batchgrösse: 16 statt 32'
+author: Josip
+created: '2026-12-09'
+based_on: E00_baseline
+hypothesis: 'Raster 9 nennt die Batchgrösse explizit. Nur die Batchgrösse ändert sich
+  (lr bleibt 3e-4, keine Skalierung), damit es ein Ein-Faktor-Vergleich gegen E00_baseline_cscs
+  ist. Kleinere Batches = doppelt so viele, verrauschtere Gradientenschritte pro Epoche
+  (implizite Regularisierung). Erwartung: Val-MAE gleich oder leicht besser (innerhalb
+  ±0.1 der Seed-Streuung), unruhigere Lernkurve, längere Laufzeit.'
+train:
+  batch_size: 16

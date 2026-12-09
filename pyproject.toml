@@ -9,18 +9,18 @@ description = "Deep Learning Projekt HS 2026 (FHNW BAI): Koloniezählung (CFU) a
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "numpy",
-    "pandas",
-    "pyyaml",
-    "pillow",
-    "matplotlib",
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "pyyaml>=6.0",
+    "pillow>=10.0",
+    "matplotlib>=3.8",
 ]
 
 [project.optional-dependencies]
 # Training (Colab bringt torch/torchvision bereits mit)
-train = ["torch", "torchvision", "tqdm"]
+train = ["torch>=2.6", "torchvision>=0.21", "tqdm>=4.66"]
 # Statistik-Tests im Notebook (sonst Permutationstests als Fallback)
-stats = ["scipy"]
+stats = ["scipy>=1.11"]
 # Optionales Online-Tracking
 wandb = ["wandb"]
 dev = ["pytest", "nbformat"]

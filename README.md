@@ -2,7 +2,8 @@
 
 **Koloniezählung (CFU) auf Agarplatten mit Deep Learning** – Projekt im Modul Deep Learning, FHNW BSc Business AI, HS 2026.
 Ein Faltungsnetz schätzt aus dem Foto einer Petrischale die Anzahl Kolonien (Bildregression). Datensatz: **AGAR**
-(Majchrowska et al. 2021, 18'000 Bilder); externer Generalisierungstest: Makrai et al. 2023.
+(Majchrowska et al. 2021, 18'000 Bilder). Ein externer Test mit Makrai et al. 2023 war geplant, wurde aber nicht
+durchgeführt (Begründung im Notebook, Teil 12).
 
 Abgabe: **18.12.2026, 12:00** (Moodle) – Notebook mit Experimentierjournal, Repo-Link reicht (Repo dann öffentlich stellen).
 
@@ -12,10 +13,18 @@ Das Ziel ist nicht die beste Genauigkeit, sondern **systematisches Experimentier
 Augmentation, Vortraining, Loss, Zielvariable, Lernrate, Modellgrösse, Subset) beeinflussen das Zählen wie stark –
 und warum? Jedes Experiment hat eine Hypothese, jede Zahl ist reproduzierbar, jedes Resultat steht im Journal.
 
+## Ergebnis in Kürze
+
+- **Bestes Modell:** Dichtekarten-Netz mit ResNet50-Encoder (`E16_density_r50`, Seed 42, vor dem Test auf Val gewählt).
+- **Einmaliger Test** (1'012 lower-res-Bilder, `experiments/final_test/`): MAE **0.99** Kolonien, ResNet18-Baseline 1.41
+  (Differenz −0.42, 95 %-KI −0.52 bis −0.32).
+- **Val, Mittel über drei Seeds:** Baseline 1.50 · Dichtekarte ResNet18 1.20 · Dichtekarte ResNet50 1.16 (Seeds 0.99–1.48).
+- Alle Experimente, Hypothesen und Interpretationen: `notebooks/cfu_counting.ipynb` und `experiments/JOURNAL.md`.
+
 ## Schnellstart für Gruppenmitglieder
 
 ```bash
-git clone https://github.com/<org>/deepLearning-cfu-counting.git
+git clone https://github.com/Jerycodes/deepLearning-cfu-counting.git
 cd deepLearning-cfu-counting
 pip install -e ".[train,stats]"          # lokal; in Colab: siehe docs/05_colab_workflow.md
 cp configs/paths.example.yaml configs/paths.local.yaml   # eigene Pfade eintragen (nicht im Git)
@@ -90,8 +99,9 @@ kurz: die offiziellen Listen haben kein Testset und 9 % der Val-Bilder zeigen ei
 | Name | GitHub | Rolle |
 |---|---|---|
 | Jeremy Nathan | @Jerycodes | Daten, Repo, Baseline |
-| _(Mitglied 2)_ | | |
-| _(Mitglied 3)_ | | |
+| Josip Jukic | @JJukic | Experimente, Auswertung |
+| Katherina Hagen | | |
+| Stirling Mullholand | | |
 
 ## Lizenz / Daten
 
