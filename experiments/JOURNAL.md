@@ -126,3 +126,13 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
   dichten Platten / Mischkulturen?), E07_target_count (verschwindet die Unterzählung ohne log-Ziel?), E00_baseline_s7
   (Seed-Schwankung messen, bevor kleine Unterschiede interpretiert werden). Fehleranalyse Teil 11: die schlechtesten
   Bilder (Mischkulturen) anschauen.
+
+## E00_baseline_smoke — Baseline: ResNet18 (ImageNet) feingetunt, lower-res, 384 px, log1p-Ziel, L1-Loss, Augmentation
+<!-- run:E00_baseline_smoke -->
+- **Datum / Autor:** 2026-12-09 13:27 / Jeremy  (Git -)
+- **Hypothese / Warum:** Ein vortrainiertes ResNet18 mit Regressionskopf lernt die Koloniezahl aus dem Gesamtbild, wenn die Kolonien gross genug bleiben (lower-res: Median-Kolonie ~4 % der Bildbreite = ~16 px bei 384 px). Erwartung: Val-MAE deutlich unter dem trivialen Modell «immer Median» (~12 Kolonien) und sMAPE unter 30 %. Das log1p-Ziel soll die rechtsschiefe Verteilung (Median 13, max 225) entschärfen; L1 ist robust gegen Ausreisser.
+- **Setup:** basiert auf `-` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
+- **Resultat (Val, beste Epoche 2/2):** MAE **13.63** · RMSE 23.67 · sMAPE 153.9 % · R² -0.476 · Bias -13.63 · 0.4 min auf mps
+- **Artefakte:** `experiments/runs/E00_baseline_smoke/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
+- **Nächster Schritt:** _(ausfüllen)_

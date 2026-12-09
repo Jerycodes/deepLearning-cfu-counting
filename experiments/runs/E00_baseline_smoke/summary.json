@@ -1,0 +1,22 @@
+{
+  "run": "E00_baseline_smoke",
+  "finished": "2026-12-09 13:27",
+  "git_commit": "",
+  "device": "mps",
+  "n_train": 3053,
+  "n_val": 621,
+  "epochs_run": 2,
+  "best_epoch": 2,
+  "train_loss_best": 1.70876,
+  "val_loss_best": 2.94179,
+  "val_mae": 13.6266,
+  "val_rmse": 23.6739,
+  "val_smape": 153.857,
+  "val_r2": -0.4761,
+  "val_bias": -13.6266,
+  "val_acc_within_3_or_10pct": 46.09,
+  "minutes": 0.4,
+  "checkpoint": "/Users/_dlrunner/runner-3/_work/deepLearning-cfu-counting/deepLearning-cfu-counting/experiments/runs/E00_baseline_smoke/checkpoints/best.pt",
+  "smoke": true,
+  "normalize_values": null
+}
