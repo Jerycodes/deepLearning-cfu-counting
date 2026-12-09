@@ -21,7 +21,7 @@ import pandas as pd
 import torch
 
 from cfu import repo_root
-from cfu.config import load_config, parse_value, set_by_dotted
+from cfu.config import dump_config, load_config, parse_value, set_by_dotted
 from cfu.data.dataset import build_loaders, to_counts
 from cfu.engine import build_loss, predict, train_one_epoch
 from cfu.metrics import format_metrics, regression_metrics
@@ -66,6 +66,8 @@ def run(cfg: dict, smoke: bool = False) -> dict:
 
     tracker = RunTracker(cfg)
     loaders = build_loaders(cfg)
+    # build_loaders ergänzt train_stats; auch im Config-Snapshot sichern.
+    dump_config(cfg, tracker.run_dir / "config.yaml")
     model = build_model(cfg).to(device)
     print(model_summary(model))
     loss_fn = build_loss(tr.get("loss", "l1"))

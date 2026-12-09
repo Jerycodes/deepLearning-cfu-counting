@@ -126,3 +126,32 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
   dichten Platten / Mischkulturen?), E07_target_count (verschwindet die Unterzählung ohne log-Ziel?), E00_baseline_s7
   (Seed-Schwankung messen, bevor kleine Unterschiede interpretiert werden). Fehleranalyse Teil 11: die schlechtesten
   Bilder (Mischkulturen) anschauen.
+
+
+## E08 – abgebrochener Vorversuch
+Teilversuch mit zehn Epochen aus Colab-Backup unter experiments/interrupted/ aufbewahrt; Ursache des Abbruchs nicht belegt. Kein abgeschlossener Vergleichslauf. Neuer Lauf separat von Epoche 1 gestartet.
+
+## E08_small_cnn — Eigenes Modell: kleines VGG-artiges CNN (2.4 Mio. Parameter) von Grund auf
+<!-- run:E08_small_cnn -->
+- **Datum / Autor:** 2026-12-09 13:05 / Katharina  (Git -)
+- **Hypothese / Warum:** Bewertungsraster Punkt 7. Ein kleines CNN mit Global Average Pooling kann lokale Kolonie-Muster summieren. Erwartung: schlechter als das vortrainierte ResNet18, aber deutlich besser als der triviale Median-Schätzer; braucht mehr Epochen und Train-Statistik zur Normalisierung.
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · small_cnn (pretrained=False, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.001 · Batch 32 · max. 30 Epochen · Seed 42
+- **Resultat (Val, beste Epoche 6/14):** MAE **3.30** · RMSE 6.43 · sMAPE 35.3 % · R² 0.889 · Bias -1.60 · 20.8 min auf cuda
+- **Artefakte:** `experiments/runs/E08_small_cnn/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** Das eigene CNN erreicht Val-MAE 3.3009 gegenüber 1.4825 bei ResNet18 (+122.7 %). RMSE 6.4279, sMAPE 35.256 %, R² 0.8889 und Bias -1.5999 zeigen stärkere Fehler und Unterzählung. Der aus den Trainingsdaten bestimmte konstante Median-Schätzer (Median 12) erreicht auf Val MAE 14.7536; das CNN ist besser als diese triviale Referenz. Beste Epoche 6; acht weitere Epochen ohne niedrigeren Val-MAE führten nach Epoche 14 zum vorgesehenen Early Stopping, nicht zu einem Abbruch. Die spätere Verbesserung des Val-Loss allein bestimmt den Checkpoint nicht, da Val-MAE die Auswahlmetrik ist. Architektur, Vortraining, Lernrate, Dropout, Normalisierung und Trainingsbudget unterscheiden sich; daher kein isolierter Nachweis eines Architektur- oder Vortrainingseffekts. Nur ein Seed pro Modell; Laufzeitwerte nicht kontrolliert.
+- **Nächster Schritt:** E03 und E06 auf demselben Split durchführen; Baseline vorläufig beibehalten; Grad-CAM-Beispiele unten einordnen. Testset bleibt unberührt.
+
+
+### E08 Bonus – Grad-CAM (09.12.2026)
+- Sechs gespeicherte Original/Heatmap-Paare aus dem vollständigen Backup geprüft: drei grösste und drei kleinste Validierungsfehler, nicht repräsentativ für die gesamte Verteilung.
+- 16129 und 13155: deutliche lokale Aktivierung nahe der einzelnen Kolonie; Vorhersage jeweils etwa 1. Das passt zur richtigen Vorhersage, beweist aber keine allgemeine Zählstrategie.
+- 14816: starke Aktivierung im unteren Bereich nahe der kleinen Kolonie, zusätzliche Aktivierung am Rand. Richtige Zahl kann mit breiter/teilweise kontextbezogener Aktivierung einhergehen.
+- 14665/15346: breite Aktivierungen im oberen und rechten Schalenbereich statt einzeln aufgelöster Kolonien. Starke Unterzählung (107 → 48.4 bzw. 104 → 46.1). Ein Teil der Aktivierungen liegt nahe am Rand; Kontextabhängigkeit ist eine Hypothese.
+- 13358: auffällige grüne Beleuchtung und sehr starke Unterzählung (54 → 0.66); die Karte hebt dennoch mehrere Regionen hervor. Beleuchtung als möglicher Einfluss ist nicht kausal belegt.
+- Grenzen: Grad-CAM des letzten Blocks ist räumlich grob (bei fünf Poolings und 384 px etwa 12×12), auf jedes Bild separat normiert und zeigt positive Beiträge zur transformierten Ausgabe. Farbintensitäten sind nicht zwischen Bildern absolut vergleichbar; blaue Regionen sind kein Beweis für irrelevante Pixel. Keine kausale Erklärung allein aus der Heatmap.
+- Normalisierung für die Erklärung: gespeicherte Trainingsstatistik mean=[0.2565,0.227,0.149], std=[0.1328,0.1221,0.0952], keine Augmentation. Bonusartefakte unter `experiments/runs/E08_small_cnn/explainability/`.
+- Herkunft: E08_small_cnn_bonus_20261209_131342_676124.zip; vollständiger Lauf und zehn Epochen des Vorversuchs separat aufbewahrt. Checkpoints ausserhalb des Git-Repositories gesichert.
+
+
+### Korrektur Bonus-Normalisierung (09.12.2026)
+Die oben beschriebenen Heatmaps sind VORLÄUFIG und kein gültiger Explainability-Nachweis: Der gespeicherte Config-Snapshot enthält bei diesem alten Lauf keine normalize_values. Die Colab-Vorlage fiel deshalb auf ImageNet-Werte zurück, obwohl E08 mit train_stats trainiert wurde. Titel/Vorhersagen stammen aus der gültigen Val-Tabelle, die Grad-CAM-Berechnung lief jedoch auf anders normalisierten Inputs. Aussagen über Modellfokus dürfen aus diesen alten Karten nicht übernommen werden. Artefakte zur Nachvollziehbarkeit erhalten; korrigierte Karten separat unter explainability_corrected erzeugen und zuerst die neu berechneten Vorhersagen gegen val_predictions.csv prüfen. Trainingskennzahlen unverändert gültig.
