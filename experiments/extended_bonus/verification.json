@@ -1,0 +1,24 @@
+{
+  "tests": "13 passed in 33.51s",
+  "device": "cpu",
+  "training_performed": false,
+  "new_test_predictions": false,
+  "validation_images": [
+    "16129",
+    "15346",
+    "13358"
+  ],
+  "ig_baselines": [
+    "blur",
+    "black"
+  ],
+  "ig_steps": 64,
+  "max_absolute_completeness_residual": 0.009207963943481445,
+  "notebook_schema": "valid",
+  "attribution_arrays": "finite, all 384x384",
+  "script_sha256": {
+    "scripts/extended_explainability.py": "09a86997246080606ffac3b89decb0f24b0c5294a7c5134941425ff36dfe1893",
+    "scripts/grouped_bootstrap.py": "a2c020af460042f70ff601a6796ec56c1969d216b30396ab48c5eb034ba17422",
+    "src/cfu/explain.py": "419e8249c8018f4fe2470184f61e74f9b508337a78fde7ab2463a60a7808a03f"
+  }
+}

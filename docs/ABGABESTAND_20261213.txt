@@ -22,3 +22,7 @@ Keine weiteren GPU-Läufe sind aus der vorhandenen Pflichtabdeckung automatisch 
 Neue Experimente nach dem finalen Test dürfen nicht anhand dieses Testsets entwickelt werden.
 
 Lokale Abschlussprüfung: 10 pytest-Tests auf CPU bestanden, inklusive eingefrorenem Inplace-ReLU-Modell für Grad-CAM und Normalisierungswiederherstellung. Notebook-Schema und Python-Zellsyntax gültig. Sechs korrigierte Bonusvorhersagen mit echtem E08-Checkpoint auf CPU gegen Colab-Tabelle verifiziert (Toleranz 0.05). Gesamtes Notebook wegen fehlender Gruppencheckpoints lokal nicht neu ausgeführt.
+
+Ergänzter Folienabgleich: docs/FOLIENABGLEICH_W01_W07.txt. Zusätzliche tatsächlich berechnete Bonusverfahren unter experiments/extended_bonus/report.html. Gruppengrösse formal noch mit Dozent zu bestätigen.
+
+Nach erweitertem Folienabgleich: 13 CPU-Tests bestanden, IG und Occlusion tatsächlich ausgeführt, 3 Methodenvergleichs-Abbildungen visuell geprüft, Untergruppentabellen und gruppierter Bootstrap ergänzt.

@@ -1,0 +1,20 @@
+{
+  "constant_baseline": {
+    "train_median": 12.0,
+    "n_train": 3053,
+    "n_val": 621,
+    "val_mae": 14.753623188405797
+  },
+  "models": [
+    {
+      "configuration": "E00_baseline",
+      "parameters": 11177025,
+      "fp32_parameter_MiB": 42.636966705322266
+    },
+    {
+      "configuration": "E08_small_cnn",
+      "parameters": 2354145,
+      "fp32_parameter_MiB": 8.980350494384766
+    }
+  ]
+}
