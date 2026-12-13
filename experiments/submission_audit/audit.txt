@@ -1,0 +1,10 @@
+ABGABEPRÜFUNG
+37 Ergebniszeilen, 37 Läufe geprüft, 2 gespeicherte finale Tests nachgerechnet.
+
+Befunde:
+Keine Abweichungen in den geprüften Kennzahlen und Artefakten.
+
+Grenzen:
+Nur gespeicherte Vorhersagen nachgerechnet; keine Modelle erneut ausgeführt.
+Kein vollständiger Notebook-Neulauf; benötigte Checkpoints liegen auf CSCS/Mac/Drive.
+Moodle-Projektvorgaben und menschliche inhaltliche Freigabe weiterhin erforderlich.

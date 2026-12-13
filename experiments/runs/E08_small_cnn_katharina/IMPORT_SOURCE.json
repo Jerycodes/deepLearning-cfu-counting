@@ -1,0 +1,7 @@
+{
+  "source_branch": "exp/E08_small_cnn",
+  "source_commit": "0c089eaff3b9f5e2a7927bb45deea9a2c1fe6069",
+  "original_run": "E08_small_cnn",
+  "imported_run": "E08_small_cnn_katharina",
+  "reason": "Run name collision; both independent training runs preserved."
+}

@@ -100,7 +100,7 @@ kurz: die offiziellen Listen haben kein Testset und 9 % der Val-Bilder zeigen ei
 |---|---|---|
 | Jeremy Nathan | @Jerycodes | Daten, Repo, Baseline |
 | Josip Jukic | @JJukic | Experimente, Auswertung |
-| Katherina Hagen | | |
+| Katharina Hagen | | Colab-Vergleiche E02/E08, Grad-CAM |
 | Stirling Mullholand | | |
 
 ## Lizenz / Daten

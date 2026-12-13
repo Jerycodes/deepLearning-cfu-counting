@@ -68,16 +68,29 @@ from contextlib import contextmanager
 
 @contextmanager
 def file_lock(path):
-    """Exklusive Sperre (fcntl) – parallele Läufe (z.B. 4 GPUs pro Knoten) schreiben
+    """Exklusive Sperre (fcntl auf Unix, msvcrt auf Windows) – parallele Läufe schreiben
     results.csv und JOURNAL.md sonst gleichzeitig und überschreiben sich gegenseitig."""
-    import fcntl
     from pathlib import Path as _P
 
     p = _P(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    with open(p, "w") as fh:
-        fcntl.flock(fh, fcntl.LOCK_EX)
+    with open(p, "a+b") as fh:
+        if os.name == "nt":
+            import msvcrt
+            fh.seek(0, 2)
+            if fh.tell() == 0:
+                fh.write(b"0")
+                fh.flush()
+            fh.seek(0)
+            msvcrt.locking(fh.fileno(), msvcrt.LK_LOCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(fh, fcntl.LOCK_EX)
         try:
             yield
         finally:
-            fcntl.flock(fh, fcntl.LOCK_UN)
+            if os.name == "nt":
+                fh.seek(0)
+                msvcrt.locking(fh.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                fcntl.flock(fh, fcntl.LOCK_UN)

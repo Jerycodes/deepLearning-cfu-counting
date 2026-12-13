@@ -1,0 +1,13 @@
+ACHTUNG: VORLÄUFIG / FALSCHE INPUT-NORMALISIERUNG. Diese Karten nicht für Modellfokus-Aussagen verwenden. Korrektur siehe Journal.
+
+
+
+### E08 Bonus – Grad-CAM (09.12.2026)
+- Sechs gespeicherte Original/Heatmap-Paare aus dem vollständigen Backup geprüft: drei grösste und drei kleinste Validierungsfehler, nicht repräsentativ für die gesamte Verteilung.
+- 16129 und 13155: deutliche lokale Aktivierung nahe der einzelnen Kolonie; Vorhersage jeweils etwa 1. Das passt zur richtigen Vorhersage, beweist aber keine allgemeine Zählstrategie.
+- 14816: starke Aktivierung im unteren Bereich nahe der kleinen Kolonie, zusätzliche Aktivierung am Rand. Richtige Zahl kann mit breiter/teilweise kontextbezogener Aktivierung einhergehen.
+- 14665/15346: breite Aktivierungen im oberen und rechten Schalenbereich statt einzeln aufgelöster Kolonien. Starke Unterzählung (107 → 48.4 bzw. 104 → 46.1). Ein Teil der Aktivierungen liegt nahe am Rand; Kontextabhängigkeit ist eine Hypothese.
+- 13358: auffällige grüne Beleuchtung und sehr starke Unterzählung (54 → 0.66); die Karte hebt dennoch mehrere Regionen hervor. Beleuchtung als möglicher Einfluss ist nicht kausal belegt.
+- Grenzen: Grad-CAM des letzten Blocks ist räumlich grob (bei fünf Poolings und 384 px etwa 12×12), auf jedes Bild separat normiert und zeigt positive Beiträge zur transformierten Ausgabe. Farbintensitäten sind nicht zwischen Bildern absolut vergleichbar; blaue Regionen sind kein Beweis für irrelevante Pixel. Keine kausale Erklärung allein aus der Heatmap.
+- Normalisierung für die Erklärung: gespeicherte Trainingsstatistik mean=[0.2565,0.227,0.149], std=[0.1328,0.1221,0.0952], keine Augmentation. Bonusartefakte unter `experiments/runs/E08_small_cnn/explainability/`.
+- Herkunft: E08_small_cnn_bonus_20261209_131342_676124.zip; vollständiger Lauf und zehn Epochen des Vorversuchs separat aufbewahrt. Checkpoints ausserhalb des Git-Repositories gesichert.

@@ -612,3 +612,13 @@ _(Claude, 09.12.2026 – vom Team zu prüfen)_
 - **Hypothese / Warum:** Raster 9 nennt die Batchgrösse explizit. Nur die Batchgrösse ändert sich (lr bleibt 3e-4, keine Skalierung), damit es ein Ein-Faktor-Vergleich gegen E00_baseline_cscs ist. Grössere Batches = halb so viele Optimierungsschritte in 20 Epochen bei gleicher Lernrate. Erwartung: glattere Lernkurve, aber Val-MAE leicht schlechter (Netz nach 20 Epochen weniger weit trainiert, ähnlich E09_lr_1e-4).
 - **Abweichung von `E00_baseline`:** train.batch_size=64
 - **Resultat / Interpretation:** _(folgt nach dem Lauf – cfu.train ersetzt diesen Eintrag automatisch)_
+
+
+## Integrationsnachtrag 13.12.2026 – Katharinas unabhängige Colab-Läufe
+- E02_res224: 224 px, Val-MAE 1.6466, importiert von exp/E02_res224. Der Gruppenlauf E02_res224_cscs bleibt separat; Geräte-/Umgebungsunterschiede nicht als Seed-Effekt interpretieren.
+- E08_small_cnn_katharina: unabhängiger Lauf, Val-MAE 3.3009, beste Epoche 6/14; ursprünglich ebenfalls E08_small_cnn genannt. Zur Vermeidung einer Kollision mit Jeremys E08_small_cnn (MAE 3.3372, Epoche 7/15) ist nur der Importname ergänzt. Config-Snapshot und Vorhersagen bleiben unverändert; Herkunft steht in IMPORT_SOURCE.json. Gleicher Seed bedeutet bei anderer Hardware/Umgebung keine unabhängige Seed-Wiederholung.
+- Beide Zusatzläufe dienen der Dokumentation und verändern nicht die bereits am 08.12. getroffene finale Modellauswahl. Keine erneute Testauswertung.
+- Korrigierte Grad-CAM-Karten des Katharina-Laufs samt ausführlicher Interpretation liegen unter experiments/runs/E08_small_cnn_katharina/explainability_corrected_20261213_142019_756150. Alte unkorrekte Karten sind ausdrücklich nicht Interpretationsgrundlage.
+- Noch ausstehend: Review/Merge der Integrationsänderungen und formaler Abgabeabgleich mit den separaten Moodle-Projektvorgaben.
+
+- Abschlussprüfung Integration: 37 gespeicherte Läufe und zwei finale Testtabellen nachgerechnet ohne Abweichungen. 10 CPU-Tests bestanden. Korrigierte Grad-CAM-Vorhersagen des Katharina-Laufs zusätzlich mit echtem Checkpoint auf CPU geprüft. Der vollständige Abgabe-Notebook-Neulauf auf Zielhardware bleibt ausstehend; keine neue Testset-Modellauswahl.

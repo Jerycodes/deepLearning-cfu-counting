@@ -1,0 +1,247 @@
+{
+  "results_rows": 37,
+  "checked_runs": 37,
+  "runs": [
+    {
+      "run": "E00_baseline",
+      "n_predictions": 621,
+      "smoke": false,
+      "mae": 1.4825224128219001
+    },
+    {
+      "run": "baseline_smoke_smoke",
+      "n_predictions": 128,
+      "smoke": true,
+      "mae": 13.686817470945313
+    },
+    {
+      "run": "E00_baseline_smoke",
+      "n_predictions": 128,
+      "smoke": true,
+      "mae": 13.666979491429688
+    },
+    {
+      "run": "E03_no_augment",
+      "n_predictions": 621,
+      "smoke": false,
+      "mae": 2.1941238727375203
+    },
+    {
+      "run": "E00_baseline_s7",
+      "n_predictions": 621,
+      "smoke": false,
+      "mae": 1.4992310502648953
+    },
+    {
+      "run": "E00_baseline_s123",
+      "n_predictions": 621,
+      "smoke": false,
+      "mae": 1.5084223986499194
+    },
+    {
+      "run": "E00_baseline_cscs",
+      "n_predictions": 621,
+      "smoke": false,
+      "mae": 1.5051755348397744
+    },
+    {
+      "run": "E02_res224_cscs",
+      "n_predictions": 621,
+      "smoke": false,
+      "mae": 1.6988620465816426
+    },
+    {
+      "run": "E06_loss_mse",
+      "n_predictions": 621,
+      "smoke": false,
+      "mae": 1.4216934685394524
+    },
+    {
+      "run": "E08_small_cnn",
+      "n_predictions": 621,
+      "smoke": false,
+      "mae": 3.337224594009662
+    },
+    {
+      "run": "E09_lr_1e-3",
+      "n_predictions": 621,
+      "smoke": false,
+      "mae": 1.6275510302871175
+    },
+    {
+      "run": "E02_res512",
+      "n_predictions": 621,
+      "smoke": false,
+      "mae": 1.4957286990676328
+    },
+    {
+      "run": "E07_target_count",
+      "n_predictions": 621,
+      "smoke": false,
+      "mae": 1.969082803542673
+    },
+    {
+      "run": "E05_head_only",
+      "n_predictions": 621,
+      "smoke": false,
+      "mae": 4.179382733462158
+    },
+    {
+      "run": "E04_scratch",
+      "n_predictions": 621,
+      "smoke": false,
+      "mae": 2.190635182571659
+    },
+    {
+      "run": "E09_lr_1e-4",
+      "n_predictions": 621,
+      "smoke": false,
+      "mae": 1.6613871626666668
+    },
+    {
+      "run": "E01_paper_split",
+      "n_predictions": 1106,
+      "smoke": false,
+      "mae": 1.4937114237070526
+    },
+    {
+      "run": "E02_res512_s123",
+      "n_predictions": 621,
+      "smoke": false,
+      "mae": 1.982544678711755
+    },
+    {
+      "run": "E06_loss_mse_s7",
+      "n_predictions": 621,
+      "smoke": false,
+      "mae": 1.460683000237359
+    },
+    {
+      "run": "E06_loss_mse_s123",
+      "n_predictions": 621,
+      "smoke": false,
+      "mae": 1.4837728798022543
+    },
+    {
+      "run": "E02_res512_s7",
+      "n_predictions": 621,
+      "smoke": false,
+      "mae": 1.3564881992441225
+    },
+    {
+      "run": "E14_density",
+      "n_predictions": 621,
+      "smoke": false,
+      "mae": 1.1958909109458937
+    },
+    {
+      "run": "E12_jitter04",
+      "n_predictions": 621,
+      "smoke": false,
+      "mae": 1.4742886158619968
+    },
+    {
+      "run": "E13_resnet34",
+      "n_predictions": 621,
+      "smoke": false,
+      "mae": 1.3510084017769728
+    },
+    {
+      "run": "E13_resnet50",
+      "n_predictions": 621,
+      "smoke": false,
+      "mae": 1.1934282749377616
+    },
+    {
+      "run": "E14_density_s7",
+      "n_predictions": 621,
+      "smoke": false,
+      "mae": 1.198394431779388
+    },
+    {
+      "run": "E14_density_s123",
+      "n_predictions": 621,
+      "smoke": false,
+      "mae": 1.2141936989919484
+    },
+    {
+      "run": "E15_mse_res512",
+      "n_predictions": 621,
+      "smoke": false,
+      "mae": 1.4307522716421899
+    },
+    {
+      "run": "E16_density_r50_s7",
+      "n_predictions": 621,
+      "smoke": false,
+      "mae": 0.9910682740096617
+    },
+    {
+      "run": "E16_density_r50",
+      "n_predictions": 621,
+      "smoke": false,
+      "mae": 1.0150985821014493
+    },
+    {
+      "run": "E13_resnet50_s123",
+      "n_predictions": 621,
+      "smoke": false,
+      "mae": 1.3118700610392915
+    },
+    {
+      "run": "E13_resnet50_s7",
+      "n_predictions": 621,
+      "smoke": false,
+      "mae": 1.450677410852496
+    },
+    {
+      "run": "E16_density_r50_s123",
+      "n_predictions": 621,
+      "smoke": false,
+      "mae": 1.480690196247987
+    },
+    {
+      "run": "E10_dark",
+      "n_predictions": 700,
+      "smoke": false,
+      "mae": 2.5784361938478573
+    },
+    {
+      "run": "E11_lowres_dark",
+      "n_predictions": 1321,
+      "smoke": false,
+      "mae": 2.352959024236692
+    },
+    {
+      "run": "E02_res224",
+      "n_predictions": 621,
+      "smoke": false,
+      "mae": 1.646584257736071
+    },
+    {
+      "run": "E08_small_cnn_katharina",
+      "n_predictions": 621,
+      "smoke": false,
+      "mae": 3.300914288921095
+    }
+  ],
+  "saved_final_tests": [
+    {
+      "run": "E16_density_r50",
+      "n": 1012,
+      "mae": 0.9861664791777373
+    },
+    {
+      "run": "E00_baseline_cscs",
+      "n": 1012,
+      "mae": 1.407031870589822
+    }
+  ],
+  "notebook_errors": [],
+  "issues": [],
+  "limitations": [
+    "Nur gespeicherte Vorhersagen nachgerechnet; keine Modelle erneut ausgeführt.",
+    "Kein vollständiger Notebook-Neulauf; benötigte Checkpoints liegen auf CSCS/Mac/Drive.",
+    "Moodle-Projektvorgaben und menschliche inhaltliche Freigabe weiterhin erforderlich."
+  ]
+}

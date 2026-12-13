@@ -30,6 +30,14 @@ from cfu.utils import get_device, git_commit, now_str
 def load_run(run: str, device=None):
     run_dir = repo_root() / "experiments" / "runs" / run
     cfg = load_yaml(run_dir / "config.yaml")
+    # Frühere train_stats-Läufe haben die Statistiken nur in summary.json.
+    if cfg["data"].get("normalize") == "train_stats" and not cfg["data"].get("normalize_values"):
+        summary_path = run_dir / "summary.json"
+        summary = json.loads(summary_path.read_text(encoding="utf-8")) if summary_path.exists() else {}
+        values = summary.get("normalize_values")
+        if not values or not values.get("mean") or not values.get("std"):
+            raise ValueError(f"Trainingsnormalisierung fehlt für {run}; Auswertung abgebrochen.")
+        cfg["data"]["normalize_values"] = values
     device = device or get_device()
     model = build_model(cfg).to(device)
     ckpt = run_dir / "checkpoints" / "best.pt"

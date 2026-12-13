@@ -1,0 +1,6 @@
+pytest -q
+10 passed in 40.22s
+CPU, lokale isolierte Testumgebung, Windows.
+Notebook-Schema und Python-Zellsyntax geprüft.
+Sechs Bonusvorhersagen mit echtem Checkpoint auf CPU nachgerechnet.
+Kein erneutes Training auf echten Daten, keine neue Testset-Auswertung.

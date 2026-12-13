@@ -18,26 +18,34 @@ class GradCAM:
         self.layer = target_layer or model.last_conv_layer()
         self.acts = None
         self.grads = None
-        self.layer.register_forward_hook(self._fwd)
-        self.layer.register_full_backward_hook(self._bwd)
+        self.handle = self.layer.register_forward_hook(self._fwd)
 
     def _fwd(self, m, i, o):
-        self.acts = o.detach()
+        self.acts = o
 
-    def _bwd(self, m, gi, go):
-        self.grads = go[0].detach()
+    def close(self):
+        self.handle.remove()
+        self.acts = None
 
     def __call__(self, x: torch.Tensor) -> tuple[np.ndarray, float]:
         """x: [1,3,S,S] -> (Heatmap [S,S] in 0..1, vorhergesagter Wert (transformiert))."""
-        self.model.zero_grad()
-        out = self.model(x)
-        out.sum().backward()
-        w = self.grads.mean(dim=(2, 3), keepdim=True)
-        cam = F.relu((w * self.acts).sum(1, keepdim=True))
-        cam = F.interpolate(cam, size=x.shape[-2:], mode="bilinear", align_corners=False)[0, 0]
-        cam = cam - cam.min()
-        cam = cam / (cam.max() + 1e-8)
-        return cam.cpu().numpy(), float(out.sum().item())  # Dichtekarte: Summe; Regression: der eine Wert
+        if x.shape[0] != 1:
+            raise ValueError("Grad-CAM erwartet genau ein Bild.")
+        # Kein Modul-Backward-Hook: kompatibel mit Inplace-ReLU. Auch ein
+        # eingefrorener Backbone benötigt einen differenzierbaren Input.
+        with torch.enable_grad():
+            x = x.detach().requires_grad_(True)
+            self.model.zero_grad(set_to_none=True)
+            out = self.model(x)
+            gradients = torch.autograd.grad(out.sum(), self.acts)[0]
+            w = gradients.mean(dim=(2, 3), keepdim=True)
+            cam = F.relu((w * self.acts).sum(1, keepdim=True))
+            cam = F.interpolate(cam, size=x.shape[-2:], mode="bilinear", align_corners=False)[0, 0]
+            cam = cam - cam.min()
+            cam = cam / (cam.max() + 1e-8)
+            result = cam.detach().cpu().numpy(), float(out.sum().detach().item())
+        self.acts = None
+        return result
 
 
 def overlay(img_tensor: torch.Tensor, cam: np.ndarray, mean, std):

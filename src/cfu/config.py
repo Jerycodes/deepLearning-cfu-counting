@@ -32,7 +32,7 @@ def deep_merge(base: dict, override: dict) -> dict:
 
 
 def load_yaml(path: str | Path) -> dict:
-    with open(path) as f:
+    with open(path, encoding="utf-8") as f:
         return yaml.safe_load(f) or {}
 
 
@@ -76,5 +76,5 @@ def parse_value(text: str) -> Any:
 
 
 def dump_config(cfg: dict, path: str | Path) -> None:
-    with open(path, "w") as f:
+    with open(path, "w", encoding="utf-8") as f:
         yaml.safe_dump(cfg, f, sort_keys=False, allow_unicode=True)
