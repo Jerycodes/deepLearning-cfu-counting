@@ -11,7 +11,7 @@ Technische Prüfung auf feat/abgabe-audit, ausgehend von feat/abgabe-fazit plus 
 
 Noch offen vor Abgabe:
 1. Gruppenreview der als Entwurf markierten Interpretationen und des Fazits; KI darf diese Freigabe nicht behaupten.
-2. Separate Moodle-Struktur prüfen, falls vorhanden; andernfalls Bewertungsraster als Abgleich dokumentieren.
+2. Offizielles Bewertungsraster jetzt abgeglichen: docs/BEWERTUNGSRASTER_ABGLEICH.txt. Zusätzliche Strukturvorlage nur prüfen, falls der Abgabeauftrag eine bereitstellt.
 3. Integrationsbranch/PR prüfen und nach dev, anschliessend main übernehmen. Doppelte alte Experiment-PRs nicht blind mergen.
 4. Abgabe-Notebook auf der Zielumgebung mit vorhandenen Checkpoints vollständig ausführen und Outputs durchsehen.
    Testzellen laden nur bestehende Resultate; keinen erneuten finalen Test starten.

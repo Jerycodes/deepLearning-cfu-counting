@@ -1,0 +1,47 @@
+ABGLEICH MIT DEM OFFIZIELLEN BEWERTUNGSRASTER – 13.12.2026
+
+Quelle: Projektbewertungraster_HS26_DeepLearning_BAI.pdf (1 Seite)
+SHA256: de85b9451a94c9baf1ed121d1ddb192dd5a3695e0ea8a1411ac61fc2c9ab029d
+
+100 reguläre Punkte + 5 optionale Bonuspunkte = maximal 105. Dies ist ein Nachweisabgleich, keine Punktevergabe und keine Garantie voller Punktzahl.
+
+1. Datensatzanalyse – maximal 15 Punkte
+Nachweise vorhanden: Notebook Teil 2; docs/02_datensatz_agar.md; data/index und Split-Verteilungsdiagramme.
+
+2. Datenaufbereitung & Splitting – maximal 10 Punkte
+Nachweise vorhanden: Notebook Teil 3; docs/03_split_strategie.md; grouped_v1 samt Reports und Gruppentests.
+
+3. Wahl & Begründung der Metriken – maximal 10 Punkte
+Nachweise vorhanden: Notebook Teil 4; src/cfu/metrics.py; MAE/RMSE/sMAPE/R²/Bias sowie laborbezogene Sensitivität/Spezifität.
+
+4. Data Augmentation Strategie – maximal 10 Punkte
+Nachweise vorhanden: Notebook Teil 5; src/cfu/data/dataset.py; Vergleich E03_no_augment mit Baseline und Interpretation im Journal.
+
+5. Wahl der Lossfunktion – maximal 5 Punkte
+Nachweise vorhanden: Notebook Teil 6; src/cfu/engine.py; L1/log1p begründet; E06 und E07 samt Ergebnissen.
+
+6. Modellwahl / Baseline-Netzwerk – maximal 10 Punkte
+Nachweise vorhanden: Notebook Teil 7; ResNet18-Regressor; E00-Baselines und nachvollziehbare Konfigurationen.
+
+7. Eigenes Modell-Design – maximal 15 Punkte
+Nachweise vorhanden: Notebook Teil 7; src/cfu/models/small_cnn.py; Gruppen-E08 und unabhängiger E08_small_cnn_katharina mit Ergebnissen. Designbegründung beim Gruppenreview besonders prüfen.
+
+8. Performanceanalyse & Vergleich – maximal 10 Punkte
+Nachweise vorhanden: Notebook Teil 9; experiments/RESULTS.md; Lernkurven und Vorhersagen; Hauptvergleich/Seeds/andere Protokolle getrennt.
+
+9. Parameterstudien & Experimente – maximal 10 Punkte
+Nachweise vorhanden: Notebook Teile 8/10; Experimente zu Auflösung, Augmentation, Loss, Lernrate, Vortraining und weiteren Faktoren; Journal. Nicht jede Config ist einzeln Pflicht.
+
+10. Fehleranalyse – maximal 5 Punkte
+Nachweise vorhanden: Notebook Teil 11; Fehlerbilder und Kennzahlen nach Dichte/Spezies; sechs E02-Beispiele und Bildinspektionen der Gruppe. Bei Regression grosse Zählfehler statt Fehlklassifikationen erläutern.
+
+11. Bonus: Explainability / Visualisierung – maximal 5 Punkte
+Nachweise vorhanden: Notebook Teil 13 plus eingebettete korrigierte Grad-CAM-Karten und Interpretation des Katharina-Laufs; Modelleingaben/Normalisierung geprüft, Grenzen dokumentiert.
+
+VERBLEIBENDE ABSCHLUSSPRÜFUNGEN
+- Inhaltliches Gruppenreview aller Begründungen, Interpretationen und des Fazits; Nachweis vorhanden bedeutet nicht automatisch volle Punkte.
+- Notebook einmal vollständig auf der Zielumgebung mit den vorhandenen Checkpoints ausführen und alle Outputs prüfen.
+- Änderungen über Review nach dev/main integrieren; Zugriff für Dozenten und Moodle-Abgabe sicherstellen.
+
+ABGRENZUNG
+Das vorliegende Raster schreibt keine bestimmte Notebookstruktur, keinen externen Makrai-Test und keine feste Zahl an Experimenten vor. Die bestehende Struktur 0–15 deckt alle Rasterkriterien ab. Eine zusätzliche Moodle-Vorlage nur dann abgleichen, falls im Abgabeauftrag tatsächlich eine bereitgestellt ist; ihr Fehlen ist durch dieses Raster allein kein offener Pflichtpunkt. Weitere Vorgaben des eigentlichen Abgabeauftrags bleiben gültig.
