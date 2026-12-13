@@ -155,3 +155,28 @@ Teilversuch mit zehn Epochen aus Colab-Backup unter experiments/interrupted/ auf
 
 ### Korrektur Bonus-Normalisierung (09.12.2026)
 Die oben beschriebenen Heatmaps sind VORLÄUFIG und kein gültiger Explainability-Nachweis: Der gespeicherte Config-Snapshot enthält bei diesem alten Lauf keine normalize_values. Die Colab-Vorlage fiel deshalb auf ImageNet-Werte zurück, obwohl E08 mit train_stats trainiert wurde. Titel/Vorhersagen stammen aus der gültigen Val-Tabelle, die Grad-CAM-Berechnung lief jedoch auf anders normalisierten Inputs. Aussagen über Modellfokus dürfen aus diesen alten Karten nicht übernommen werden. Artefakte zur Nachvollziehbarkeit erhalten; korrigierte Karten separat unter explainability_corrected erzeugen und zuerst die neu berechneten Vorhersagen gegen val_predictions.csv prüfen. Trainingskennzahlen unverändert gültig.
+
+
+## Bonus abgeschlossen: korrigierte Grad-CAM-Auswertung (13.12.2026)
+
+Die sechs Karten in explainability_corrected_20261213_142019_756150 ersetzen die vorherigen, falsch normalisierten Bonuskarten als Interpretationsgrundlage. Die alten Dateien bleiben ausschliesslich zur Nachvollziehbarkeit erhalten.
+
+Methode und Prüfung:
+- Modell: E08 SmallCNN, bestes Checkpoint (Epoche 6); keine erneute Modelloptimierung.
+- Input 384 px, ohne Augmentation, Trainingsnormalisierung mean=[0.2565,0.227,0.149], std=[0.1328,0.1221,0.0952]. normalization.json stimmt exakt mit summary.json überein.
+- Letzter Feature-Block, Gradienten der log1p-Ausgabe, kanalweise gemittelt, ReLU und bilineare Hochskalierung. Korrekturzelle prüft vor jeder Karte die neu berechnete Koloniezahl gegen die gespeicherte Validierungsvorhersage (Toleranz 0.05). Laut übergebener Colab-Abschlussmeldung lief diese Zelle bis zur ZIP-Sicherung durch; hier lokal wurden Bilder und Metadaten geprüft, nicht das Modell erneut ausgeführt.
+- Auswahl: deterministisch drei grösste und drei kleinste Fehler der gespeicherten Validierungsvorhersagen. Keine Testbilder, kein repräsentativer Querschnitt.
+
+Beobachtungen:
+1. 16129 und 13155: starke lokale Aktivierung nahe der einzelnen Kolonie, Vorhersage jeweils etwa 1. Dies passt zur korrekten Vorhersage; Rand und Aufdruck sind überwiegend schwächer hervorgehoben.
+2. 14816: stärkste Aktivierung nahe der kleinen Kolonie im unteren Bildteil. Die Karte ist wesentlich gröber als die Kolonie selbst.
+3. 14665 und 15346: breite Aktivierungen im oberen und rechten Bereich der Schale, teilweise nahe dem Rand; keine getrennte Abbildung aller Kolonien. Gleichzeitig starke Unterzählung (107 → 48.4; 104 → 46.1). Die Karten sind vereinbar mit einer groben, unvollständigen Erfassung dichter Mischkulturen, beweisen den Fehlermechanismus aber nicht.
+4. 13358: wahre Zahl 54, Vorhersage etwa 0.66. Die korrigierte Karte hebt vor allem Umgebung und Rand hervor, während der kolonienreiche Innenbereich überwiegend blau bleibt. Dies legt als Hypothese eine unerwünschte Empfindlichkeit gegenüber Beleuchtung oder Kontext nahe. Farbe, Spezies und Morphologie sind in diesem Einzelbeispiel nicht getrennt kontrolliert.
+
+Grenzen und Folgerung:
+- Grad-CAM ist eine lokale Empfindlichkeitsvisualisierung, kein kausaler Beweis und keine Zähldichtekarte. Blau bedeutet nicht automatisch irrelevant; die ReLU blendet negative Beiträge aus.
+- Räumliche Basis etwa 12×12 bei fünf Pooling-Stufen; hochskalierte Farben suggerieren keine Pixelgenauigkeit. Jede Karte ist separat normiert, daher keine absoluten Farbvergleiche zwischen Bildern.
+- Nur sechs gezielt ausgewählte Bilder und ein trainierter Seed. Keine allgemeine Robustheitsaussage.
+- Konsequenz: ResNet18 bleibt aufgrund der Validierungsmetriken die bessere Referenz. Beleuchtungsrobustheit und Kontextabhängigkeit könnten mit kontrollierter Farbstörung/Occlusion auf Validierungsdaten untersucht werden. Keine Anpassung anhand des Testsets.
+
+Herkunft: E08_small_cnn_bonus_corrected_20261213_142019_756150.zip. Bonuskarten erzeugt, visuell geprüft und mit dieser begrenzten Interpretation dokumentiert. Andere offene Projektaufgaben bleiben davon unberührt.
