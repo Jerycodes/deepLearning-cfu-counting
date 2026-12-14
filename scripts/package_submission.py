@@ -11,6 +11,7 @@ import zipfile
 from pathlib import Path
 
 import nbformat
+import nbconvert
 from nbconvert import HTMLExporter
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,7 +78,12 @@ def main():
                                               '[here / "projekt", here] + list(here.parents)')
     notebook_path = output/'CFU_Projekt_Abgabe_Entwurf.ipynb'
     nbformat.write(notebook,notebook_path)
-    exporter = HTMLExporter(template_name='lab')
+    # Auch eine isolierte pip --target-Installation enthält die Vorlagen
+    # neben site-packages, ausserhalb der üblichen Jupyter-Suchpfade.
+    templates = Path(nbconvert.__file__).resolve().parents[1]/'share/jupyter/nbconvert/templates'
+    exporter = HTMLExporter(template_name='lab',
+                            extra_template_basedirs=[str(templates)] if templates.exists() else [],
+                            extra_template_paths=[str(templates)] if templates.exists() else [])
     exporter.exclude_input = True
     exporter.exclude_input_prompt = True
     exporter.exclude_output_prompt = True
