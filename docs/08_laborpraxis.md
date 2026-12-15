@@ -1,7 +1,8 @@
 # Hintergrund aus der Laborpraxis
 
 Aussagen von Jeremy Nathan, früher Biologielaborant, am 15.12.2026 aus der Erinnerung diktiert und von Claude geordnet.
-Es sind Erfahrungswerte aus der Laborarbeit, keine Norm und keine Literatur. Verwendet im Notebook (Motivation, Fehleranalyse,
+Es sind Erfahrungswerte aus der Laborarbeit, keine Norm und keine Literatur. Die Bilder in AGAR und Makrai stammen nicht von
+Jeremy, sondern aus den öffentlichen Datensätzen (Quellen im Notebook, Teil 15). Verwendet im Notebook (Motivation, Fehleranalyse,
 Erklärbarkeit, Fazit) und als Quelle für zwei Hypothesen, die wir an den AGAR-Daten geprüft haben.
 
 ## Wozu Kolonien gezählt werden
@@ -95,7 +96,7 @@ Erklärbarkeit, Fazit) und als Quelle für zwei Hypothesen, die wir an den AGAR-
 | Fehler × Verdünnungsfaktor, wenige Kolonien am kritischsten | relative Metriken (sMAPE, ±3 Kolonien bzw. ±10 %) und der Fehler bei 1–10 Kolonien zählen |
 | zwei Kolonien sehen aus wie eine | Hauptfehler der Baseline: sie zählt Klumpen (Teil 11); die Dichtekarte setzt dort an |
 | bewegliche Bakterien verwachsen | *B. subtilis* ist die schwierigste Spezies |
-| Nährboden, Aussehen; Zählen je nach Kolonie vor hellem oder dunklem Hintergrund | Cross-Domain und Makrai: Aufnahme und Hintergrund entscheiden (Makrai: weiss viel schlechter als schwarz) |
+| Nährboden, Aussehen; Hintergrund je nach Kolonie hell oder dunkel – nur der besseren Sicht wegen, zählbar bleibt die Platte | Makrai: Die Annotation derselben Platte ist auf Schwarz und Weiss praktisch gleich, das Modell versagt aber auf Weiss → Grenze des Modells, nicht der Bilder; ein robustes Modell müsste beide Hintergründe können |
 | Luftblase oder Kontamination mitgezählt | geprüft: Platten mit Defekt- oder Kontaminationsboxen werden bei 1–10 Kolonien überzählt (Teil 11) |
 | Kolonien am Rand | geprüft (Näherung): nur die Baseline zeigt auf dünnen Platten einen schwachen Effekt (Teil 11) |
 | sehr kleine Kolonien | Auflösung: 224 px schlechter als 384 px; Makrai-Kolonien halb so gross |

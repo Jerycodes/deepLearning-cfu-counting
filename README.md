@@ -201,5 +201,5 @@ tests/              Smoke-Tests mit synthetischem Mini-AGAR
 ## 📄 Daten und Lizenz
 
 - **AGAR:** CC BY-NC 2.0 (NeuroSYS, https://agar.neurosys.com) – nicht kommerziell. Majchrowska et al., *AGAR: a microbial colony dataset for deep learning detection*, arXiv:2108.01234 (2021).
-- **Makrai et al. 2023** (externer Test, nur Auswertung; Bilder nicht im Repo): figshare 10.6084/m9.figshare.22022540.v3.
+- **Makrai et al. 2023** (externer Test, nur Auswertung; Bilder nicht im Repo): *Annotated dataset for deep-learning-based bacterial colony detection*, Scientific Data 10, 497, https://doi.org/10.1038/s41597-023-02404-8; Daten: figshare 10.6084/m9.figshare.22022540.v3.
 - **Code:** Lizenz noch festzulegen.

@@ -803,3 +803,12 @@ _(Entwurf Claude, 15.12.2026 – vom Team zu prüfen)_
   - (2) nur schwach und nur für die Baseline auf dünnen Platten; die Dichtekarte zeigt keinen Randeffekt.
   - Expertensicht auf die grössten Fehlerfälle 15009/15844: Auch ein Laborant kann am Foto nicht sicher sagen, ob die gelappten *S.-aureus*-Flecken eine oder mehrere Kolonien sind; die drei grossen *E.-coli*-Kolonien würde er gleich zählen. Das Label folgt dem AGAR-Protokoll (jeder Lappen einzeln).
 - **Grenzen:** Wenige betroffene Platten (11), mehrere Vergleiche auf denselben Val-Daten, Randgrenze geschätzt. Explorativ, keine Modelländerung.
+
+## Nachtrag 15.12.2026 — Makrai: Ist eine Platte auf weissem Hintergrund schwerer zu zählen?
+<!-- nachtrag:makrai-hintergrund -->
+_(Entwurf Claude, 15.12.2026 – vom Team zu prüfen)_
+- **Anlass:** Einwand aus der Laborpraxis (Jeremy): Im Labor wählt man den Hintergrund nur, weil man auf einem besser sieht – unzählbar wird eine Platte dadurch nicht, ein Modell sollte beides können. Zu prüfen war, ob die weissen Makrai-Fotos wirklich schwerer zu zählen sind.
+- **Prüfung:** Annotation derselben Platte auf beiden Hintergründen (146 Paare, `external_makrai_predictions.csv`) und Sichtprüfung zweier Paare, bei denen das Modell auf Weiss fast null vorhersagt (sp18_p03: wahr 25 auf beiden Fotos, Modell 28.4 auf Schwarz, 0.5 auf Weiss; sp08_p01: wahr 12, Modell 10.8 bzw. 0.4).
+- **Resultat:** Weiss minus Schwarz: Median 0 Kolonien, mittlere absolute Abweichung 4.9, relativ im Median 0.7 %, kein systematischer Unterschied (Wilcoxon p = 0.08). Die Kolonien sind auf beiden Fotos sichtbar. Laut Makrai et al. (Tabelle 1) sind die meisten Platten Blutagar (rot); die weissen Fotos sind zudem dunkler (Median-RGB der Plattenmitte 105/26/18 gegenüber 146/55/47 auf Schwarz).
+- **Interpretation:** Für Menschen sind die Platten auf Weiss genauso zählbar. Das Versagen ist eine Grenze des Modells (Domänenwechsel: Hintergrund, Nährboden, Belichtung), nicht der Bilder. Die frühere Formulierung im Notebook, die den Hintergrundwechsel im Labor als Erklärung nahm, ist korrigiert.
+- **Hinweis Lizenz:** Makrai-Bilder werden nicht ins Repo übernommen (Lizenz der figshare-Daten nicht geprüft); nur Zahlen und Vorhersagen.
