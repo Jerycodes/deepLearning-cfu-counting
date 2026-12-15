@@ -1,4 +1,4 @@
-"""Fehleranalyse und Vergleich von Läufen (Bewertungsraster Punkte 8–10).
+"""Fehleranalyse und Vergleich von Läufen.
 
 Alle Funktionen arbeiten mit den im Repo gespeicherten Artefakten (results.csv, history.csv, val_predictions.csv),
 brauchen also weder GPU noch Rohdaten – jedes Gruppenmitglied kann sie im Notebook ausführen.

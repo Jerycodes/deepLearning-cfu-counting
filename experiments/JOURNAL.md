@@ -210,7 +210,7 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 ## E08_small_cnn — Eigenes Modell: kleines VGG-artiges CNN (2.4 Mio. Parameter) von Grund auf
 <!-- run:E08_small_cnn -->
 - **Datum / Autor:** 2026-12-08 20:21 / Jeremy  (Git -)
-- **Hypothese / Warum:** Bewertungsraster Punkt 7. Ein kleines CNN mit Global Average Pooling kann lokale Kolonie-Muster summieren. Erwartung: schlechter als das vortrainierte ResNet18, aber deutlich besser als der triviale Median-Schätzer; braucht mehr Epochen und Train-Statistik zur Normalisierung.
+- **Hypothese / Warum:** Eigenes Netz-Design. Ein kleines CNN mit Global Average Pooling kann lokale Kolonie-Muster summieren. Erwartung: schlechter als das vortrainierte ResNet18, aber deutlich besser als der triviale Median-Schätzer; braucht mehr Epochen und Train-Statistik zur Normalisierung.
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · small_cnn (pretrained=False, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.001 · Batch 32 · max. 30 Epochen · Seed 42
 - **Resultat (Val, beste Epoche 7/15):** MAE **3.34** · RMSE 6.86 · sMAPE 30.2 % · R² 0.874 · Bias -2.25 · 1.5 min auf cuda
 - **Artefakte:** `experiments/runs/E08_small_cnn/` (config.yaml, history.csv, val_predictions.csv, plots/)
@@ -603,13 +603,13 @@ _(Claude, 09.12.2026 – vom Team zu prüfen)_
 
 ## E17_bs16 — Faktor Batchgrösse: 16 statt 32
 - **Status:** geplant (2026-12-09, Josip)
-- **Hypothese / Warum:** Raster 9 nennt die Batchgrösse explizit. Nur die Batchgrösse ändert sich (lr bleibt 3e-4, keine Skalierung), damit es ein Ein-Faktor-Vergleich gegen E00_baseline_cscs ist. Kleinere Batches = doppelt so viele, verrauschtere Gradientenschritte pro Epoche (implizite Regularisierung). Erwartung: Val-MAE gleich oder leicht besser (innerhalb ±0.1 der Seed-Streuung), unruhigere Lernkurve, längere Laufzeit.
+- **Hypothese / Warum:** Die Batchgrösse ist ein klassischer Trainings-Hyperparameter. Nur die Batchgrösse ändert sich (lr bleibt 3e-4, keine Skalierung), damit es ein Ein-Faktor-Vergleich gegen E00_baseline_cscs ist. Kleinere Batches = doppelt so viele, verrauschtere Gradientenschritte pro Epoche (implizite Regularisierung). Erwartung: Val-MAE gleich oder leicht besser (innerhalb ±0.1 der Seed-Streuung), unruhigere Lernkurve, längere Laufzeit.
 - **Abweichung von `E00_baseline`:** train.batch_size=16
 - **Resultat / Interpretation:** _(folgt nach dem Lauf – cfu.train ersetzt diesen Eintrag automatisch)_
 
 ## E17_bs64 — Faktor Batchgrösse: 64 statt 32
 - **Status:** geplant (2026-12-09, Josip)
-- **Hypothese / Warum:** Raster 9 nennt die Batchgrösse explizit. Nur die Batchgrösse ändert sich (lr bleibt 3e-4, keine Skalierung), damit es ein Ein-Faktor-Vergleich gegen E00_baseline_cscs ist. Grössere Batches = halb so viele Optimierungsschritte in 20 Epochen bei gleicher Lernrate. Erwartung: glattere Lernkurve, aber Val-MAE leicht schlechter (Netz nach 20 Epochen weniger weit trainiert, ähnlich E09_lr_1e-4).
+- **Hypothese / Warum:** Die Batchgrösse ist ein klassischer Trainings-Hyperparameter. Nur die Batchgrösse ändert sich (lr bleibt 3e-4, keine Skalierung), damit es ein Ein-Faktor-Vergleich gegen E00_baseline_cscs ist. Grössere Batches = halb so viele Optimierungsschritte in 20 Epochen bei gleicher Lernrate. Erwartung: glattere Lernkurve, aber Val-MAE leicht schlechter (Netz nach 20 Epochen weniger weit trainiert, ähnlich E09_lr_1e-4).
 - **Abweichung von `E00_baseline`:** train.batch_size=64
 - **Resultat / Interpretation:** _(folgt nach dem Lauf – cfu.train ersetzt diesen Eintrag automatisch)_
 
@@ -648,3 +648,7 @@ Beim finalen Gruppenmodell E16 liegt der Val-MAE bei B. subtilis bei 2.209 (n=13
 Für sechs Modellvergleiche wurde ein gepaarter Bootstrap mit 2000 Wiederholungen über die 607 Petrischalen-Gruppen der 621 Val-Bilder gerechnet. Negative MAE-Differenz bedeutet Vorteil gegenüber E00_baseline_cscs. Diese Intervalle berücksichtigen die Auswahl der Schalen, nicht die Trainingsseed-Streuung; sie sind explorativ und keine mehrfachtestkorrigierten Signifikanzbelege. Finale Testdaten wurden dafür nicht verwendet.
 
 Eine ausschliesslich auf Train bestimmte konstante Median-Referenz (12 Kolonien) erreicht Val-MAE 14.754. Das SmallCNN hat 2,354,145 Parameter (rund 8.98 MiB FP32-Gewichte), der ResNet18-Regressor 11,177,025 (42.64 MiB). Diese Zahlen enthalten keine Aktivierungen, Optimiererzustände oder gemessenen Geschwindigkeitsvorteile. Pruning oder Distillation wurden damit nicht durchgeführt.
+
+
+## Gemeinsamer Abgabestand – 15.12.2026
+Josips neue redaktionelle Änderungen von feat/abgabe-fazit (4e6e22f) mit Katharinas Prüfstand zusammengeführt. Alle Gruppenresultate und beide unabhängigen Zusatzläufe bleiben erhalten. Ein Hauptteil und Anhänge A–D; keine neue Modellwahl und kein erneuter finaler Test. Vergleich und Datenerhalt unter docs/VERGLEICH_ABGABE_BRANCHES_20261215.txt dokumentiert.

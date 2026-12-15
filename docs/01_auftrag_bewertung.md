@@ -1,6 +1,6 @@
 # Auftrag und Bewertung (aus den Modul-Unterlagen, Stand Oktober 2026)
 
-Quellen: Folien Woche 1 (Organisatorisches), Woche 2 (Rahmenbedingungen Projekt, Bewertungsraster),
+Quellen: Folien Woche 1 (Organisatorisches), Woche 2 (Rahmenbedingungen Projekt), PDF «Projektbewertung Deep Learning HS 2026»,
 «Vorschläge Projektthemen HS 2026», Moodle-Beschreibung «Upload Projekt – 18.12.2026, 12 Uhr».
 Das separate Dokument «Projektvorgaben» (Notebook-Struktur) von Moodle ist noch nicht eingearbeitet –
 sobald es vorliegt, Struktur des Notebooks damit abgleichen.
@@ -39,21 +39,27 @@ sobald es vorliegt, Struktur des Notebooks damit abgleichen.
 | Beispiele, wo das Netz danebenliegt, mit Gründen | `val_predictions.csv` je Lauf, `cfu.analysis`, Notebook Teil 11 |
 | Bonus: welche Bildbereiche berücksichtigt das Netz | `src/cfu/explain.py` (Grad-CAM), Notebook Teil 13 |
 
-## Bewertungsraster (Folien Woche 2) → Abdeckung
+## Bewertungsraster (PDF «Projektbewertung Deep Learning HS 2026», Moodle) → Abdeckung
 
-| # | Kriterium | Abdeckung |
-|---|---|---|
-| 1 | Datensatzanalyse: Beschreibung, Verteilungen, Visualisierung, Imbalancen | Index + Statistik (Klassen, Subsets, Spezies, Dichte, Kolonie-Grösse, Mischkulturen) |
-| 2 | Datenaufbereitung & Splitting: stratifiziert, begründet, Untergruppen | Schalen-Gruppen (Leakage-Befund), gruppierter stratifizierter Split, Tests, Vergleich mit offiziellem Split |
-| 3 | Wahl & Begründung der Metriken | MAE (Haupt), RMSE, sMAPE, R², Bias, acc@3, MAE pro Dichteklasse, Konfusionsmatrix Dichteklassen |
-| 4 | Data-Augmentation-Strategie | label-erhaltend (Flips, Drehungen, Farbjitter), keine Crops; Experiment E03 |
-| 5 | Wahl der Loss-Funktion | L1 auf log1p-Ziel; Vergleich MSE (E06), Zielvariable (E07) |
-| 6 | Modellwahl / Baseline | ResNet18 vortrainiert, Begründung in E00; Varianten E04 (scratch), E05 (Kopf) |
-| 7 | Eigenes Modell-Design | SmallCNN (E08) mit Begründung |
-| 8 | Performanceanalyse & Vergleich | results.csv, Lernkurven, Vorhersage-vs-Wahrheit |
-| 9 | Parameterstudien & Experimente | E02 (Auflösung), E09 (Lernrate), E03, E06, E07, E10/E11 (Subsets) |
-| 10 | Fehleranalyse | schlechteste Bilder, Fehler nach Dichte/Spezies/Hintergrund, Leakage-Effekt (E01) |
-| 11 | Bonus Explainability | Grad-CAM |
+Abgeglichen am 15.12.2026 mit dem offiziellen PDF (vorher nur aus den Folien Woche 2). Total 105 Punkte (inkl. 5 Bonus).
+
+| # | Kriterium (Wortlaut PDF) | Pkt. | Abdeckung im Projekt |
+|---|---|---|---|
+| 1 | Datensatzanalyse: Beschreibung, Klassenverteilung, Visualisierung, Diskussion von Imbalancen | 15 | Notebook Teil 2, `docs/02`: count_class, Subsets, Spezies, Dichteklassen, Kolonie-Grösse, Beispielbilder; Imbalancen (rechtsschiefe Zahl, seltene *B. subtilis*, Mischkulturen) mit Folgen (log1p, Stratifizierung) |
+| 2 | Datenaufbereitung & Splitting: Stratified Split, Begründung der Aufteilung, Berücksichtigung von Untergruppen | 10 | Teil 3, `docs/03`: Schalen-Gruppen (Leakage), stratifiziert nach Subset × Spezies × Dichteklasse, Chi²/KS, Vergleich mit offiziellem Split (E01) |
+| 3 | Wahl & Begründung der Metriken: sinnvolle Metriken, Begründung bzgl. Ziel (Sensitivität, Spezifität, etc.) | 10 | Teil 4, `metrics.py`: MAE, RMSE, sMAPE, R², Bias, acc@3, pro Dichteklasse; Sensitivität/Spezifität für «leer?» und «zählbarer Bereich 25–250», Precision/Recall pro Dichteklasse |
+| 4 | Data Augmentation Strategie: Auswahl geeigneter Methoden, Begründung, Umsetzung im Code | 10 | Teil 5, `data/dataset.py`: Flips, Drehungen, Farbjitter, keine Crops (label-erhaltend); E03, E12 |
+| 5 | Wahl der Lossfunktion: passende Lossfunktion mit kurzer Begründung | 5 | Teil 6: L1 auf log1p; E06 (MSE), E07 (rohe Zahl); `DensityLoss` für die Dichtekarte |
+| 6 | Modellwahl / Baseline-Netzwerk: Wahl und Begründung eines bestehenden Modells (ResNet, etc.) | 10 | Teil 7: ResNet18 (ImageNet); Varianten E04 (scratch), E05 (nur Kopf), E13 (ResNet34/50) |
+| 7 | Eigenes Modell-Design: Aufbau & Begründung eines eigenen Netzwerks | 15 | Teil 7: SmallCNN (E08) und Dichtekarten-Netz (E14/E16, aus der Fehleranalyse abgeleitet) |
+| 8 | Performanceanalyse & Vergleich: quantitativer Vergleich, Trainingskurven, Interpretation | 10 | Teil 9, `RESULTS.md`: gepaarter Bootstrap, Seed-Streuung, Lernkurven, Interpretation |
+| 9 | Parameterstudien & Experimente: Variation von Parametern (LR, Batchgrösse, etc.), Analyse der Effekte | 10 | Teil 10: Auflösung, Augmentation, Loss, Ziel, Lernrate (E09), Backbone, Subsets. **Batchgrösse (E17, Welle 5): angelegt, noch nicht trainiert** |
+| 10 | Fehleranalyse: Beispiele von Fehlklassifikationen, Diskussion möglicher Ursachen | 5 | Teil 11: schlechteste Bilder, Fehler nach Dichte/Spezies, Ursache am Bild geprüft, Konfusionsmatrix der Dichteklassen |
+| 11 | Bonus: Explainability / Visualisierung (optional, z.B. Grad-CAM) | 5 | Teil 13: Grad-CAM der Baseline, Dichtekarten von E16 |
+
+**Ergebnis des Abgleichs:** Gegenüber der bisherigen Liste neu bzw. präziser im PDF: Punktgewichte (Datensatzanalyse und
+eigenes Modell je 15), «Sensitivität, Spezifität» bei den Metriken (abgedeckt), «Umsetzung im Code» bei der Augmentation
+(abgedeckt), «Batchgrösse» als Beispiel bei den Parameterstudien (**E17 geplant; weitere Faktorstudien sind bereits durchgeführt**), «Trainingskurven» beim Vergleich (abgedeckt).
 
 ## Anspruch: Note 6 – was über «alles abgedeckt» hinausgeht
 

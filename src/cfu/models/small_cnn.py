@@ -1,4 +1,4 @@
-"""Eigenes Modell (Bewertungsraster Punkt 7): kleines CNN aus Standard-Bausteinen der Folien.
+"""Eigenes Modell: kleines CNN aus Standard-Bausteinen der Folien.
 
 Aufbau (VGG-artig, Woche 4 «Block-basierte NNs»):
     [Conv3x3 -> BatchNorm -> ReLU] x2 -> MaxPool(2)     pro Stufe, Kanäle 32 -> 64 -> 128 -> 256 -> 256

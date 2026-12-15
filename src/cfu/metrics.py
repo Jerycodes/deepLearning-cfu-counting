@@ -1,4 +1,4 @@
-"""Metriken für die Zählaufgabe (Bewertungsraster Punkt 3: Wahl & Begründung der Metriken).
+"""Metriken für die Zählaufgabe.
 
 Alle Metriken werden im Zähl-Raum berechnet (Kolonien), auch wenn das Netz log1p(Zahl) lernt.
 

@@ -1,4 +1,4 @@
-"""Dichtekarten-Netz: vortrainiertes ResNet als Encoder + kleiner Decoder (eigenes Design, Raster Punkt 7).
+"""Dichtekarten-Netz: vortrainiertes ResNet als Encoder + kleiner Decoder (eigenes Design).
 
 Aufbau (Ausgabe 1/8 der Eingabe, z.B. 384 px -> 48×48 Karte):
     ResNet bis layer3 (Stride 16, «was ist das?»)  --hochskalieren ×2-->  + layer2 (Stride 8, «wo genau?»)

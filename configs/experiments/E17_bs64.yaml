@@ -3,7 +3,7 @@ description: 'Faktor Batchgrösse: 64 statt 32'
 author: Josip
 created: '2026-12-09'
 based_on: E00_baseline
-hypothesis: 'Raster 9 nennt die Batchgrösse explizit. Nur die Batchgrösse ändert sich
+hypothesis: 'Die Batchgrösse ist ein klassischer Trainings-Hyperparameter. Nur die Batchgrösse ändert sich
   (lr bleibt 3e-4, keine Skalierung), damit es ein Ein-Faktor-Vergleich gegen E00_baseline_cscs
   ist. Grössere Batches = halb so viele Optimierungsschritte in 20 Epochen bei gleicher
   Lernrate. Erwartung: glattere Lernkurve, aber Val-MAE leicht schlechter (Netz nach
