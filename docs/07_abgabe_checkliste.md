@@ -21,8 +21,10 @@ Die beiden Smoke-Einträge (`baseline_smoke_smoke`, `E00_baseline_smoke`) brauch
 
 - [x] **Makrai** (15.12.): externer Test mit der Baseline `E00_baseline` (Notebook Teil 12, Journal «Externer Test»). Optional, nur
       Auswertung auf CSCS: `python -m cfu.evaluate --run E16_density_r50 --external makrai` (und `E11_lowres_dark`).
-- [ ] **Batchgrösse (E17_bs16, E17_bs64):** letzter fehlender Faktor der Parameterstudie. Entweder Welle 5 auf Clariden
-      (`configs/queues/wave5.txt`) oder auf einem Mac mit Apple-GPU: `scripts/mac/run_batch_mps.sh` (mit Referenzlauf auf demselben Gerät).
+- [ ] **Batchgrösse (E17_bs16, E17_bs64):** letzter fehlender Faktor der Parameterstudie. Stand 15.12.: auf dem Mac Studio mit je drei
+      Seeds und eigener Referenz auf demselben Gerät – drei Aufträge unter Actions > Mac Studio, Branch `abgabe/integration`:
+      `bash scripts/mac/seeds.sh E00_baseline E00_baseline_mps`, `… E17_bs16 E17_bs16_mps`, `… E17_bs64 E17_bs64_mps`.
+      Alternativen: Welle 5 auf Clariden (`configs/queues/wave5.txt`) oder ein einzelner Mac (`scripts/mac/run_batch_mps.sh`).
 - [ ] **Optionale Nachläufe (Training, nur gemeinsam auf CSCS):**
       E11 mit 20 statt 15 Epochen (dann ändert E11 nur einen Faktor);
       E10 mit mehr Epochen (beste Epoche war 20/20). Beides ist für die Abgabe nicht zwingend – die Einschränkung
