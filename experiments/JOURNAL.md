@@ -812,3 +812,33 @@ _(Entwurf Claude, 15.12.2026 – vom Team zu prüfen)_
 - **Resultat:** Weiss minus Schwarz: Median 0 Kolonien, mittlere absolute Abweichung 4.9, relativ im Median 0.7 %, kein systematischer Unterschied (Wilcoxon p = 0.08). Die Kolonien sind auf beiden Fotos sichtbar. Laut Makrai et al. (Tabelle 1) sind die meisten Platten Blutagar (rot); die weissen Fotos sind zudem dunkler (Median-RGB der Plattenmitte 105/26/18 gegenüber 146/55/47 auf Schwarz).
 - **Interpretation:** Für Menschen sind die Platten auf Weiss genauso zählbar. Das Versagen ist eine Grenze des Modells (Domänenwechsel: Hintergrund, Nährboden, Belichtung), nicht der Bilder. Die frühere Formulierung im Notebook, die den Hintergrundwechsel im Labor als Erklärung nahm, ist korrigiert.
 - **Hinweis Lizenz:** Makrai-Bilder werden nicht ins Repo übernommen (Lizenz der figshare-Daten nicht geprüft); nur Zahlen und Vorhersagen.
+
+## E00_baseline_studio — Baseline: ResNet18 (ImageNet) feingetunt, lower-res, 384 px, log1p-Ziel, L1-Loss, Augmentation
+<!-- run:E00_baseline_studio -->
+- **Datum / Autor:** 2026-12-15 23:27 / Jeremy  (Git 4220eee)
+- **Hypothese / Warum:** Ein vortrainiertes ResNet18 mit Regressionskopf lernt die Koloniezahl aus dem Gesamtbild, wenn die Kolonien gross genug bleiben (lower-res: Median-Kolonie ~4 % der Bildbreite = ~16 px bei 384 px). Erwartung: Val-MAE deutlich unter dem trivialen Modell «immer Median» (~12 Kolonien) und sMAPE unter 30 %. Das log1p-Ziel soll die rechtsschiefe Verteilung (Median 13, max 225) entschärfen; L1 ist robust gegen Ausreisser.
+- **Setup:** basiert auf `-` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
+- **Resultat (Val, beste Epoche 20/20):** MAE **1.45** · RMSE 3.33 · sMAPE 13.9 % · R² 0.970 · Bias -0.42 · 6.3 min auf mps
+- **Artefakte:** `experiments/runs/E00_baseline_studio/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
+- **Nächster Schritt:** _(ausfüllen)_
+
+## E00_baseline_studio_s7 — Baseline: ResNet18 (ImageNet) feingetunt, lower-res, 384 px, log1p-Ziel, L1-Loss, Augmentation
+<!-- run:E00_baseline_studio_s7 -->
+- **Datum / Autor:** 2026-12-15 23:32 / Jeremy  (Git 4220eee+dirty)
+- **Hypothese / Warum:** Ein vortrainiertes ResNet18 mit Regressionskopf lernt die Koloniezahl aus dem Gesamtbild, wenn die Kolonien gross genug bleiben (lower-res: Median-Kolonie ~4 % der Bildbreite = ~16 px bei 384 px). Erwartung: Val-MAE deutlich unter dem trivialen Modell «immer Median» (~12 Kolonien) und sMAPE unter 30 %. Das log1p-Ziel soll die rechtsschiefe Verteilung (Median 13, max 225) entschärfen; L1 ist robust gegen Ausreisser.
+- **Setup:** basiert auf `-` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 7
+- **Resultat (Val, beste Epoche 19/20):** MAE **1.54** · RMSE 3.30 · sMAPE 14.7 % · R² 0.971 · Bias -0.76 · 5.7 min auf mps
+- **Artefakte:** `experiments/runs/E00_baseline_studio_s7/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
+- **Nächster Schritt:** _(ausfüllen)_
+
+## E00_baseline_studio_s123 — Baseline: ResNet18 (ImageNet) feingetunt, lower-res, 384 px, log1p-Ziel, L1-Loss, Augmentation
+<!-- run:E00_baseline_studio_s123 -->
+- **Datum / Autor:** 2026-12-15 23:40 / Jeremy  (Git 4220eee+dirty)
+- **Hypothese / Warum:** Ein vortrainiertes ResNet18 mit Regressionskopf lernt die Koloniezahl aus dem Gesamtbild, wenn die Kolonien gross genug bleiben (lower-res: Median-Kolonie ~4 % der Bildbreite = ~16 px bei 384 px). Erwartung: Val-MAE deutlich unter dem trivialen Modell «immer Median» (~12 Kolonien) und sMAPE unter 30 %. Das log1p-Ziel soll die rechtsschiefe Verteilung (Median 13, max 225) entschärfen; L1 ist robust gegen Ausreisser.
+- **Setup:** basiert auf `-` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 123
+- **Resultat (Val, beste Epoche 17/20):** MAE **1.51** · RMSE 3.36 · sMAPE 12.4 % · R² 0.970 · Bias -0.26 · 6.1 min auf mps
+- **Artefakte:** `experiments/runs/E00_baseline_studio_s123/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
+- **Nächster Schritt:** _(ausfüllen)_
