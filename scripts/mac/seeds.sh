@@ -3,9 +3,10 @@
 # Namen wie im Projekt: <NAME> (Seed 42), <NAME>_s7, <NAME>_s123 – results_table fasst sie als ein Experiment zusammen.
 #
 # Gedacht für den Mac Studio (GitHub > Actions > Mac Studio > Run workflow), ein Auftrag pro Config, z.B.:
-#   bash scripts/mac/seeds.sh E00_baseline E00_baseline_mps
-#   bash scripts/mac/seeds.sh E17_bs16 E17_bs16_mps
-#   bash scripts/mac/seeds.sh E17_bs64 E17_bs64_mps
+#   bash scripts/mac/seeds.sh E00_baseline E00_baseline_studio
+#   bash scripts/mac/seeds.sh E17_bs16 E17_bs16_studio
+#   bash scripts/mac/seeds.sh E17_bs64 E17_bs64_studio
+# Namen mit Gerät (_studio, _mps für Jeremys MacBook): Faktoren nur mit der Referenz vom selben Gerät vergleichen.
 # Fertige Läufe (summary.json vorhanden) werden übersprungen. Läuft auch mit dem alten bash 3.2 von macOS.
 set -eu
 cd "$(dirname "$0")/../.."
