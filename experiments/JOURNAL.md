@@ -603,12 +603,12 @@ _(Claude, 09.12.2026 – vom Team zu prüfen)_
 
 ## E17_bs16 — Faktor Batchgrösse: 16 statt 32
 - **Status:** geplant (2026-12-09, Josip)
-- **Hypothese / Warum:** Raster 9 nennt die Batchgrösse explizit. Nur die Batchgrösse ändert sich (lr bleibt 3e-4, keine Skalierung), damit es ein Ein-Faktor-Vergleich gegen E00_baseline_cscs ist. Kleinere Batches = doppelt so viele, verrauschtere Gradientenschritte pro Epoche (implizite Regularisierung). Erwartung: Val-MAE gleich oder leicht besser (innerhalb ±0.1 der Seed-Streuung), unruhigere Lernkurve, längere Laufzeit.
+- **Hypothese / Warum:** Die Batchgrösse ist ein klassischer Trainings-Hyperparameter. Nur die Batchgrösse ändert sich (lr bleibt 3e-4, keine Skalierung), damit es ein Ein-Faktor-Vergleich gegen E00_baseline_cscs ist. Kleinere Batches = doppelt so viele, verrauschtere Gradientenschritte pro Epoche (implizite Regularisierung). Erwartung: Val-MAE gleich oder leicht besser (innerhalb ±0.1 der Seed-Streuung), unruhigere Lernkurve, längere Laufzeit.
 - **Abweichung von `E00_baseline`:** train.batch_size=16
 - **Resultat / Interpretation:** _(folgt nach dem Lauf – cfu.train ersetzt diesen Eintrag automatisch)_
 
 ## E17_bs64 — Faktor Batchgrösse: 64 statt 32
 - **Status:** geplant (2026-12-09, Josip)
-- **Hypothese / Warum:** Raster 9 nennt die Batchgrösse explizit. Nur die Batchgrösse ändert sich (lr bleibt 3e-4, keine Skalierung), damit es ein Ein-Faktor-Vergleich gegen E00_baseline_cscs ist. Grössere Batches = halb so viele Optimierungsschritte in 20 Epochen bei gleicher Lernrate. Erwartung: glattere Lernkurve, aber Val-MAE leicht schlechter (Netz nach 20 Epochen weniger weit trainiert, ähnlich E09_lr_1e-4).
+- **Hypothese / Warum:** Die Batchgrösse ist ein klassischer Trainings-Hyperparameter. Nur die Batchgrösse ändert sich (lr bleibt 3e-4, keine Skalierung), damit es ein Ein-Faktor-Vergleich gegen E00_baseline_cscs ist. Grössere Batches = halb so viele Optimierungsschritte in 20 Epochen bei gleicher Lernrate. Erwartung: glattere Lernkurve, aber Val-MAE leicht schlechter (Netz nach 20 Epochen weniger weit trainiert, ähnlich E09_lr_1e-4).
 - **Abweichung von `E00_baseline`:** train.batch_size=64
 - **Resultat / Interpretation:** _(folgt nach dem Lauf – cfu.train ersetzt diesen Eintrag automatisch)_

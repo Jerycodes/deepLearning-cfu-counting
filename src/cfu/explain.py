@@ -1,4 +1,4 @@
-"""Grad-CAM für die Regression (Bonus: Explainability, Bewertungsraster Punkt 11).
+"""Grad-CAM für die Regression (Erklärbarkeit).
 
 Idee: Welche Bildbereiche treiben die vorhergesagte Zahl nach oben? Gradient der Ausgabe bezüglich der
 Feature-Maps des letzten Faltungsblocks, kanalweise gemittelt und als Gewichte auf die Feature-Maps gelegt.

@@ -67,8 +67,8 @@ data/index/         AGAR-Index (eine Zeile pro Bild, alle Metadaten, Schalen-Gru
 data/splits/        Split-Dateien + Reports mit Statistik – im Git, FIX für alle Experimente
 data/raw|prepared/  Rohdaten / verkleinerte Bilder – NICHT im Git (Pfade in configs/paths.local.yaml)
 experiments/        JOURNAL.md, results.csv, runs/<NAME>/ (Config, Lernkurven, Vorhersagen), final_test/
-notebooks/          cfu_counting.ipynb – Abgabe-Notebook (Colab), Struktur = Bewertungsraster
-docs/               Auftrag & Bewertung, Datensatz, Split-Strategie, Experiment-Protokoll, Colab, Prinzipien-Checkliste
+notebooks/          cfu_counting.ipynb – Abgabe-Notebook (Daten → Split → Modelle → Experimente → Fehler → Generalisierung)
+docs/               Auftrag, Datensatz, Split-Strategie, Experiment-Protokoll, Colab, Prinzipien-Checkliste
 tests/              Smoke-Tests mit synthetischem Mini-AGAR (laufen auf CPU in ~1 min)
 ```
 

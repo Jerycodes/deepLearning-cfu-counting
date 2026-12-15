@@ -1,5 +1,5 @@
 # Standardwerte für alle Experimente. Eine Experiment-Config überschreibt nur, was abweicht.
-# Jeder Wert hier ist ein möglicher «Faktor» für eine Parameterstudie (Bewertungsraster Punkt 9).
+# Jeder Wert hier ist ein möglicher «Faktor» für eine Parameterstudie.
 
 data:
   prepared: agar_lowres_1024          # Ordner unter prepared_root (scripts/prepare_images.py)
