@@ -39,7 +39,12 @@ def load_run(run: str, device=None):
             raise ValueError(f"Trainingsnormalisierung fehlt für {run}; Auswertung abgebrochen.")
         cfg["data"]["normalize_values"] = values
     device = device or get_device()
-    model = build_model(cfg).to(device)
+    # Die Gewichte kommen vollständig aus dem Checkpoint: ImageNet-Gewichte nicht erst herunterladen
+    # (spart Zeit und funktioniert auch ohne Internet). cfg selbst bleibt unverändert.
+    build_cfg = json.loads(json.dumps(cfg))
+    if isinstance(build_cfg.get("model"), dict):
+        build_cfg["model"]["pretrained"] = False
+    model = build_model(build_cfg).to(device)
     ckpt = run_dir / "checkpoints" / "best.pt"
     if not ckpt.exists():
         from cfu.paths import get_path
