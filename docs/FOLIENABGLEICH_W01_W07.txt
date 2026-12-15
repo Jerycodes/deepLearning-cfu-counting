@@ -1,0 +1,63 @@
+FOLIENABGLEICH W01–W07 – 13.12.2026
+
+Einordnung: Explizite Projektpflichten und Bonus stehen in W01/W02/W06. Die übrigen Folien erläutern Methoden. Die Nutzerin wünscht zusätzlich eine möglichst breite sinnvolle Bonusabdeckung. Deshalb wurden ausser Grad-CAM auch Integrated Gradients, Occlusion, Baseline-/Füllwertsensitivität, Untergruppen und gruppierte Unsicherheitsanalyse tatsächlich berechnet. Kein neuer finaler Test und keine erneute Optimierung anhand seiner Ergebnisse.
+
+W01-Intro.pdf
+- PDF-Seite 8: Notebook mit vorgegebener Struktur und Experimentierjournal; vorhandenes Notebook 0–15 + eingebettetes Journal + Zusatzanalysen.
+- Ziele: reales Beispiel, neuronale Netze definieren, trainieren und testen; Daten, Code, mehrere trainierte Modelle und gespeicherter finaler Test vorhanden.
+- Formal: Folien nennen 2–3 Personen, README vier. Freigabe der Gruppengrösse mit Dozent noch zu bestätigen; Team nicht eigenmächtig ändern.
+
+W02.pdf
+- PDF-Seiten 50, 53–55: Datensatzbeschreibung/Verteilungen, Split, begründete Metriken, Augmentation, Loss, bestehendes Netz, eigenes Netz, Performance, Parameterstudien, Fehleranalyse; in Notebook Teilen 2–11 sowie Runs/Journal belegt.
+- Bonus S.53/55: Welche Bildbereiche werden berücksichtigt? Mit sechs korrigierten Grad-CAM-Beispielen, drei ausführlichen Methodenvergleichen und Dichtekarten-Ausgaben des Gruppenmodells abgedeckt.
+- Die Auflistung möglicher Parameter nennt Beispiele, keine Pflicht zu jeder denkbaren Variante.
+
+W03_training.pdf
+- PDF-S.32–35: Train/Val/Test trennen; Schalen gruppieren; Normalisierung nur auf Train; fixe Splits; Early Stopping und Checkpoint anhand Val. Im Code/Split und Datenprotokoll umgesetzt. Gruppierter Bootstrap berücksichtigt 607 Schalen-Gruppen statt unabhängige Einzelbilder anzunehmen.
+- S.55–57: Initialisierung/Optimierer/Batches/Epochen nachvollziehbar in Configs und PyTorch-Modellen. Keine neue Pflicht, sämtliche Initialisierungen zu trainieren.
+
+W04_Bilddaten_Netzwerke_PyTorch.pdf
+- CNN/ResNet/BatchNorm/Global Average Pooling: Architekturcode und eigenes SmallCNN vorhanden.
+- S.22–32: Augmentation label-erhaltend, nur Train, realistische Beispiele, Reihenfolge prüfen; Code und ausgegebene Augmentationsbeispiele vorhanden, keine Crops beim Zählen.
+- S.41–56: Dataset/DataLoader, vortrainiertes Modell, Loss, Optimierer/Scheduler, Train-/Evalmodus, bestes Checkpoint, einmaliger Test: umgesetzt und getestet.
+- S.58 »lohnt sich schon im Projekt«: Seeds, geräteunabhängiger Code, saubere Splits, bestes Checkpoint, Lernkurven und Early Stopping vorhanden.
+- S.58 »später, bei Bedarf«: AMP vorhanden. Gradient Clipping, torch.compile, Gradient Accumulation, TensorBoard sind keine zusätzlich bewerteten Pflicht-Boni und wurden nicht sämtlich implementiert. CSV/Journal/Reports protokollieren die Läufe bereits.
+
+W05_Tabellendaten.pdf
+- Wiederholung Augmentation gilt für unsere Bilddaten.
+- S.25: klassische ML-Baseline explizit für Track tabellarische Daten. Unser Track ist Bildregression, kein Tabular-Foundation-Model-Projekt.
+- Zusätzlich trotzdem ehrliche triviale Referenz berechnet: Trainingsmedian 12, Val-MAE 14.7536; nur auf Train bestimmt.
+- Entity Embeddings, TabICL/TabPFN und Tabellen-Imputation sind hier nicht erforderlich und nicht als durchgeführt ausgewiesen.
+
+W06_TransferLearning.pdf
+- S.5 bestätigt dieselben zehn Pflichten plus optionalen Explainability-Bonus.
+- S.8/13/16: vortrainiertes ResNet, komplettes Fine-Tuning, nur Kopf, ohne Vortraining und unterschiedliche LR sind in E00/E04/E05/E09 untersucht. Graduelles Auftauen ist eine weitere Variante, keine zusätzliche Pflicht.
+- Parametervergleich: SmallCNN 2,354,145 vs ResNet18-Regressor 11,177,025, Gewichtsgrösse in FP32 ausgewiesen (ohne Aktivierungen/Optimizer); keine unbelegte Geschwindigkeitsbehauptung.
+- S.19–28: Pruning und Distillation sind weiterführende Kompressionsmethoden. Sie wurden nicht durchgeführt und werden nicht als abgedecktes Experiment behauptet. Dafür nennt die Projektpflichtliste keinen weiteren Bonuspunkt.
+
+W07_Interpretierbarkeit_Fairness.pdf
+- S.8–17: post-hoc, lokale und modellunabhängige Erklärungen korrekt eingeordnet; drei lokale Verfahren verglichen.
+- S.18–19 Grad-CAM: letzter Block, kanalweise Gradientengewichte, ReLU, Hochskalierung; Grenzen/Schichtauflösung diskutiert.
+- S.20 Integrated Gradients: zwei Baselines (Schwarz/Blur), 64 Trapezschritte, signierte Attributionen und numerische Completeness geprüft.
+- S.21–23 Occlusion: Patchgrösse 96, Schrittweite 48, 49 Positionen, zwei Füllwerte; Ausgabeänderung und Maskenartefakte dokumentiert. Bei Regression wird log1p-Zahl statt Klassifikationswahrscheinlichkeit erklärt.
+- S.24–25: gute und falsche Vorhersagen, irreführende plausible Karten, Overtrust und fehlender Kausalnachweis besprochen.
+- S.30–37: Fairnesskriterien betreffen Personenentscheidungen. AGAR hat keine geschützten menschlichen Merkmale. Statt unpassender sozialer Fairnessbehauptungen werden Untergruppenfehler, Basisraten, Vorhersageraten, TPR/FPR/PPV je Spezies/Dichte berichtet, kleine Gruppen und fehlende Nenner markiert.
+- LIME, PDP/ALE, LOFO und ähnliche Methoden sind in der Übersicht weitere Beispiele; sie sind nicht sämtlich separate Projektpflichten und wurden nicht als durchgeführt behauptet.
+
+VERBLEIBENDER ABSCHLUSS
+- Menschliches Gruppenreview der Interpretationen und des Fazits, Genehmigung der Gruppengrösse bestätigen.
+- Vollständiges Notebook auf der Zielumgebung mit Gruppencheckpoints ausführen; sichtbare Outputs prüfen. Zusatzanalysen sind bereits berechnet und eingebettet.
+- Vorgeschriebene Struktur aus dem eigentlichen Moodle-Abgabeauftrag prüfen, falls dort konkretisiert.
+- Integrationsbranch reviewen/mergen, Dozentenzugriff und Moodle-Abgabe sicherstellen.
+- Makrai weiterhin ehrlich als nicht durchgeführt führen, bis Daten/Checkpoint in einer geeigneten Umgebung verfügbar sind. Kein Pflichtpunkt allein aus den sieben Folien ableitbar.
+
+Ein vollständiger Nachweisabgleich ist keine automatische Vergabe voller Punkte. Es werden keine erfundenen Experimente oder Freigaben ergänzt.
+
+QUELLENFINGERABDRÜCKE
+W01-Intro.pdf SHA256 7be13806917e7b13df35dd2413e51383a1a1b70fe676f70078c5d52c15f3ed3b
+W02.pdf SHA256 c96f2b0ef0f8ab789094d1a56260f412e47986dbd99801608a14d4da540f6e21
+W03_training.pdf SHA256 b363c46ebdfb067d1d4a36007b2375b88d4429678b3bf189e167409952dd97a3
+W04_Bilddaten_Netzwerke_PyTorch.pdf SHA256 9812021af4bd76746643083304108f8c24ebce6223e380a634234b396c705e89
+W05_Tabellendaten.pdf SHA256 b8ba3da7651bda7d27bb76730126ff1ab22895c763ba442c9cc0f2523ab8ddba
+W06_TransferLearning.pdf SHA256 408b07da08b9c751381ed36d4e43caad240370ebea1a2c1f39dbec5e71d65941
+W07_Interpretierbarkeit_Fairness.pdf SHA256 69ed776690ae1719be1dbfcd4ee3fcee21f9b15c8f34587c35ba80c4f52478a3

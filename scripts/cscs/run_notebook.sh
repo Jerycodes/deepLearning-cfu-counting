@@ -23,5 +23,6 @@ errs = [(i, o.get("ename"), o.get("evalue", "")[:200]) for i, c in enumerate(nb[
         for o in c.get("outputs", []) if o.get("output_type") == "error"]
 print("Zellen mit Fehler:", len(errs))
 for e in errs: print("  Zelle", *e)
+raise SystemExit(bool(errs))
 PY
 ' 2>&1 | tee logs/notebook-$(date +%Y%m%d-%H%M).log

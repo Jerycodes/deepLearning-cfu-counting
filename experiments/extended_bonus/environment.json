@@ -1,0 +1,15 @@
+{
+  "python": "3.12.16 (main, Oct 26 2026, 14:10:56) [MSC v.1944 64 bit (AMD64)]",
+  "torch": "2.15.0+cpu",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "matplotlib": "3.11.2",
+  "device": "cpu",
+  "threads": 2,
+  "checkpoint_sha256": "afbf45f93f269f8e943c638c27f7ce86383a52fbceca20ad9fdb72c1562b44b0",
+  "selected_validation_images": [
+    "16129",
+    "15346",
+    "13358"
+  ]
+}

@@ -612,3 +612,39 @@ _(Claude, 09.12.2026 – vom Team zu prüfen)_
 - **Hypothese / Warum:** Die Batchgrösse ist ein klassischer Trainings-Hyperparameter. Nur die Batchgrösse ändert sich (lr bleibt 3e-4, keine Skalierung), damit es ein Ein-Faktor-Vergleich gegen E00_baseline_cscs ist. Grössere Batches = halb so viele Optimierungsschritte in 20 Epochen bei gleicher Lernrate. Erwartung: glattere Lernkurve, aber Val-MAE leicht schlechter (Netz nach 20 Epochen weniger weit trainiert, ähnlich E09_lr_1e-4).
 - **Abweichung von `E00_baseline`:** train.batch_size=64
 - **Resultat / Interpretation:** _(folgt nach dem Lauf – cfu.train ersetzt diesen Eintrag automatisch)_
+
+
+## Integrationsnachtrag 13.12.2026 – Katharinas unabhängige Colab-Läufe
+- E02_res224: 224 px, Val-MAE 1.6466, importiert von exp/E02_res224. Der Gruppenlauf E02_res224_cscs bleibt separat; Geräte-/Umgebungsunterschiede nicht als Seed-Effekt interpretieren.
+- E08_small_cnn_katharina: unabhängiger Lauf, Val-MAE 3.3009, beste Epoche 6/14; ursprünglich ebenfalls E08_small_cnn genannt. Zur Vermeidung einer Kollision mit Jeremys E08_small_cnn (MAE 3.3372, Epoche 7/15) ist nur der Importname ergänzt. Config-Snapshot und Vorhersagen bleiben unverändert; Herkunft steht in IMPORT_SOURCE.json. Gleicher Seed bedeutet bei anderer Hardware/Umgebung keine unabhängige Seed-Wiederholung.
+- Beide Zusatzläufe dienen der Dokumentation und verändern nicht die bereits am 08.12. getroffene finale Modellauswahl. Keine erneute Testauswertung.
+- Korrigierte Grad-CAM-Karten des Katharina-Laufs samt ausführlicher Interpretation liegen unter experiments/runs/E08_small_cnn_katharina/explainability_corrected_20261213_142019_756150. Alte unkorrekte Karten sind ausdrücklich nicht Interpretationsgrundlage.
+- Noch ausstehend: Review/Merge der Integrationsänderungen und formaler Abgabeabgleich mit den separaten Moodle-Projektvorgaben.
+
+- Abschlussprüfung Integration: 37 gespeicherte Läufe und zwei finale Testtabellen nachgerechnet ohne Abweichungen. 10 CPU-Tests bestanden. Korrigierte Grad-CAM-Vorhersagen des Katharina-Laufs zusätzlich mit echtem Checkpoint auf CPU geprüft. Der vollständige Abgabe-Notebook-Neulauf auf Zielhardware bleibt ausstehend; keine neue Testset-Modellauswahl.
+
+
+## Erweiterter Folien-Bonus: Grad-CAM, Integrated Gradients und Occlusion
+
+Die W07-Methoden wurden auf drei vorab festgelegten Validierungsbeispielen des unveränderten SmallCNN verglichen: Einzelkolonie 16129, dichte Mischkultur 15346 und Beleuchtungs-Ausreisser 13358. Keine neuen Trainingsläufe, keine neue Testauswertung und keine Änderung der bereits final festgelegten Gruppen-Modellwahl.
+
+**Methode:** Alle Erklärungen beziehen sich auf die log1p-Ausgabe, nicht auf eine Klassenwahrscheinlichkeit. IG verwendet 64 Trapezschritte mit schwarzer und verschwommener Baseline (GaussianBlur-Radius 16 vor der Eingabeskalierung). Die signierten RGB-Attributionen werden summiert; ihre Summe wird gegen f(Input)-f(Baseline) geprüft. Occlusion verwendet 96×96-Patches bei Schrittweite 48 (49 Positionen) und vergleicht Trainings-Mittelfarbe mit Schwarz. Positive Occlusion-Werte bedeuten sinkende Ausgabe nach Maskierung, negative bedeuten steigende Ausgabe.
+
+**Interpretation:**
+- 16129: Grad-CAM und IG betonen die einzelne Kolonie. Die Occlusion mit Mittelfarbe senkt die Vorhersage beim Abdecken dieser Region. Schwarze Patches verändern auch Hintergrundbereiche und können die Ausgabe erhöhen. Der Füllwert beeinflusst die Erklärung sichtbar.
+- 15346: IG hebt lokale Koloniestrukturen hervor, Grad-CAM zeigt breite Bereiche, Occlusion grosse Regionen. Das Modell unterschätzt dennoch stark (104 → 46.1). Eine plausible Erklärungskarte beweist keine korrekte Zählung; die Methoden haben unterschiedliche räumliche Auflösung.
+- 13358: Grad-CAM zeigt positive Beiträge überwiegend an Rand/Umgebung. Occlusion im Inneren kann die Ausgabe erhöhen; IG zeigt dort auch negative Beiträge. Dies ist mit einer Fehlreaktion auf diese Bildkonstellation vereinbar. Es beweist weder eine isolierte Farbursache noch einen systematischen Effekt für die gesamte Spezies.
+
+**Numerische Prüfung:** Der grösste absolute IG-Completeness-Rest beträgt rund 0.0093 log1p-Einheiten. Nahezu vollständige numerische Attribution ist kein Nachweis einer kausalen Erklärung. Rohdaten und Restfehler liegen in integrated_gradients_completeness.csv und den NPZ-Dateien.
+
+**Visualisierung und Grenzen:** IG-Farbskalen sind pro Karte symmetrisch am 99.5-Perzentil des absoluten Werts abgeschnitten; gesättigte Extremwerte sind mit Pfeilen an der Farbskala gekennzeichnet. Die unveränderten Rohattributionen bleiben gespeichert. Farben zwischen Methoden/Bildern sind wegen unterschiedlicher Einheiten und Skalen nicht absolut vergleichbar. Schwarze Baseline, Blur und maskierte Bilder können ausserhalb der Trainingsverteilung liegen; ein verdecktes Bild hat zudem keine unveränderte echte Koloniezahl. Drei ausgewählte Beispiele sind kein repräsentativer Robustheitsnachweis. Übervertrauen in überzeugende Heatmaps vermeiden (W07).
+
+### Untergruppen und Fairness-Einordnung
+AGAR enthält keine Menschen und keine geschützten demografischen Merkmale. Demographic Parity oder Equalized Odds werden deshalb nicht als erfüllte soziale Fairnesskriterien behauptet. Stattdessen werden Fehler nach Spezies/Dichte, die Häufigkeit des Zählbereichs 25–250 sowie Vorhersagerate, TPR, FPR und PPV ausgewiesen. Wahrheitslabels werden für kategoriale Entscheidungen zur Vermeidung numerischer log1p-Rücktransformationsfehler auf ganze Zahlen gerundet.
+
+Beim finalen Gruppenmodell E16 liegt der Val-MAE bei B. subtilis bei 2.209 (n=13), bei Mischkulturen bei 1.644 (n=203). Die Häufigkeit des Bereichs 25–250 unterscheidet sich stark; gleiche Vorhersageraten pro Spezies wären daher kein sinnvolles pauschales Ziel. Ein TPR von 1 bei nur elf positiven B.-subtilis-Beispielen beweist keine perfekte Robustheit. Fehlende Nenner werden als NaN statt als perfekte Werte ausgegeben. Dies ist eine Leistungs-/Verteilungsanalyse, kein demografischer Fairnessnachweis.
+
+### Unsicherheit und Referenzen
+Für sechs Modellvergleiche wurde ein gepaarter Bootstrap mit 2000 Wiederholungen über die 607 Petrischalen-Gruppen der 621 Val-Bilder gerechnet. Negative MAE-Differenz bedeutet Vorteil gegenüber E00_baseline_cscs. Diese Intervalle berücksichtigen die Auswahl der Schalen, nicht die Trainingsseed-Streuung; sie sind explorativ und keine mehrfachtestkorrigierten Signifikanzbelege. Finale Testdaten wurden dafür nicht verwendet.
+
+Eine ausschliesslich auf Train bestimmte konstante Median-Referenz (12 Kolonien) erreicht Val-MAE 14.754. Das SmallCNN hat 2,354,145 Parameter (rund 8.98 MiB FP32-Gewichte), der ResNet18-Regressor 11,177,025 (42.64 MiB). Diese Zahlen enthalten keine Aktivierungen, Optimiererzustände oder gemessenen Geschwindigkeitsvorteile. Pruning oder Distillation wurden damit nicht durchgeführt.

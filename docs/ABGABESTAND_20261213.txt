@@ -1,0 +1,28 @@
+ABGABESTAND 13.12.2026
+
+Technische Prüfung auf feat/abgabe-audit, ausgehend von feat/abgabe-fazit plus aktuellem dev.
+- 37 dokumentierte Läufe: alle gespeicherten Val-MAE/RMSE/sMAPE/R²/Bias nachgerechnet, keine Abweichungen.
+- Zwei bereits gespeicherte finale Testauswertungen geprüft; keine neue Testvorhersage und keine neue Modellwahl.
+- E03/E06, eigener CNN-Vergleich, Seeds, Cross-Domain und finaler Test sind in den Gruppenartefakten vorhanden.
+- Katharinas E02 und E08 samt korrigiertem Bonus separat importiert; Gruppen-E08 nicht überschrieben.
+- Eigener E08 heisst im integrierten Stand E08_small_cnn_katharina. Originalname und Commit in IMPORT_SOURCE.json.
+- Smoke-Läufe nicht in den Modellvergleich aufnehmen. Unterschiedliche Protokolle und Seed-Streuung getrennt darstellen.
+- Bonuskorrektur zur Trainingsnormalisierung und robustere Grad-CAM-Berechnung in den Gruppencode übernommen.
+
+Noch offen vor Abgabe:
+1. Gruppenreview der als Entwurf markierten Interpretationen und des Fazits; KI darf diese Freigabe nicht behaupten.
+2. Offizielles Bewertungsraster jetzt abgeglichen: docs/BEWERTUNGSRASTER_ABGLEICH.txt. Zusätzliche Strukturvorlage nur prüfen, falls der Abgabeauftrag eine bereitstellt.
+3. Integrationsbranch/PR prüfen und nach dev, anschliessend main übernehmen. Doppelte alte Experiment-PRs nicht blind mergen.
+4. Abgabe-Notebook auf der Zielumgebung mit vorhandenen Checkpoints vollständig ausführen und Outputs durchsehen.
+   Testzellen laden nur bestehende Resultate; keinen erneuten finalen Test starten.
+5. Makrai bleibt ausdrücklich nicht durchgeführt; Daten fehlen lokal. Optionaler externer Test ist nicht mit fehlendem finalen AGAR-Test gleichzusetzen.
+6. GitHub-Namen/Rollen der Teammitglieder vervollständigen, Zugänglichkeit für Dozenten prüfen, Moodle-Abgabe durch ein Gruppenmitglied.
+
+Keine weiteren GPU-Läufe sind aus der vorhandenen Pflichtabdeckung automatisch erforderlich.
+Neue Experimente nach dem finalen Test dürfen nicht anhand dieses Testsets entwickelt werden.
+
+Lokale Abschlussprüfung: 10 pytest-Tests auf CPU bestanden, inklusive eingefrorenem Inplace-ReLU-Modell für Grad-CAM und Normalisierungswiederherstellung. Notebook-Schema und Python-Zellsyntax gültig. Sechs korrigierte Bonusvorhersagen mit echtem E08-Checkpoint auf CPU gegen Colab-Tabelle verifiziert (Toleranz 0.05). Gesamtes Notebook wegen fehlender Gruppencheckpoints lokal nicht neu ausgeführt.
+
+Ergänzter Folienabgleich: docs/FOLIENABGLEICH_W01_W07.txt. Zusätzliche tatsächlich berechnete Bonusverfahren unter experiments/extended_bonus/report.html. Gruppengrösse formal noch mit Dozent zu bestätigen.
+
+Nach erweitertem Folienabgleich: 13 CPU-Tests bestanden, IG und Occlusion tatsächlich ausgeführt, 3 Methodenvergleichs-Abbildungen visuell geprüft, Untergruppentabellen und gruppierter Bootstrap ergänzt.

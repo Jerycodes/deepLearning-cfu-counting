@@ -1,0 +1,7 @@
+image_id,subset,species,background,count_class,density_bin,dish_group,y_true,y_pred,abs_error
+14665,lowres,mixed,lower-resolution,countable,>100,14330,107.00001,48.418358,58.58165
+15346,lowres,mixed,lower-resolution,countable,>100,14906,103.999985,46.135117,57.86487
+13358,lowres,B.subtilis,lower-resolution,countable,51-100,13248,54.000004,0.6604546,53.33955
+16129,lowres,P.aeruginosa,lower-resolution,countable,1-10,15566,1.0,0.98385817,0.016141832
+13155,lowres,E.coli,lower-resolution,countable,1-10,13083,1.0,0.9918806,0.008119404
+14816,lowres,S.aureus,lower-resolution,countable,1-10,14459,1.0,0.99559945,0.0044005513

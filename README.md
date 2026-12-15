@@ -188,8 +188,8 @@ tests/              Smoke-Tests mit synthetischem Mini-AGAR
 <table>
 <tr>
 <td align="center" width="25%"><a href="https://github.com/Jerycodes"><img src="https://github.com/Jerycodes.png?size=100" width="80" alt=""><br><b>Jeremy Nathan</b></a><br><sub>@Jerycodes</sub></td>
-<td align="center" width="25%"><b>Katherina Hagen</b></td>
-<td align="center" width="25%"><b>Stirling Mullholand</b></td>
+<td align="center" width="25%"><a href="https://github.com/KatharinaHagen"><img src="https://github.com/KatharinaHagen.png?size=100" width="80" alt=""><br><b>Katharina Hagen</b></a><br><sub>@KatharinaHagen</sub></td>
+<td align="center" width="25%"><a href="https://github.com/st1rl1ng"><img src="https://github.com/st1rl1ng.png?size=100" width="80" alt=""><br><b>Stirling Mullholand</b></a><br><sub>@st1rl1ng</sub></td>
 <td align="center" width="25%"><a href="https://github.com/JJukic"><img src="https://github.com/JJukic.png?size=100" width="80" alt=""><br><b>Josip Jukic</b></a><br><sub>@JJukic</sub></td>
 </tr>
 </table>
