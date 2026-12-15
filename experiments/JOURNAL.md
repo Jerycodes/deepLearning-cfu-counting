@@ -292,36 +292,42 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Hypothese / Warum:** Fehleranalyse E00 (Bild 13358): kontrastarme B. subtilis auf dunklem Grund werden stark unterzählt. Mehr Helligkeits-/Kontrastvariation im Training soll das Netz robuster gegen schwachen Kontrast machen. Erwartung: kleinerer Fehler bei B. subtilis, Gesamt-MAE gleich oder besser; Risiko: zu starker Jitter verwischt schwache Kolonien.
 - **Abweichung von `E00_baseline`:** data.augment_params.color_jitter=0.4
 - **Resultat / Interpretation:** _(folgt nach dem Lauf – cfu.train ersetzt diesen Eintrag automatisch)_
+- **Nachtrag 15.12.2026:** Gelaufen. Dieser Plan-Eintrag wurde nicht automatisch ersetzt, weil ihm die Lauf-Markierung fehlte. Resultat und Interpretation stehen im Eintrag «E12_jitter04» weiter unten (dort `<!-- run:E12_jitter04 -->`).
 
 ## E13_resnet34 — Tieferes Backbone: ResNet34
 - **Status:** geplant (2026-12-08, Josip)
 - **Hypothese / Warum:** Der Fehler konzentriert sich auf dichte Platten (51-100 Kolonien: MAE ~4.5). Ein tieferes Netz (21 statt 11 Mio. Parameter) könnte komplexere Muster wie verschmolzene Kolonien besser auflösen. Erwartung: kleinerer MAE bei >50 Kolonien; bei ~3000 Trainingsbildern aber Overfitting-Risiko.
 - **Abweichung von `E00_baseline`:** model.arch=resnet34
 - **Resultat / Interpretation:** _(folgt nach dem Lauf – cfu.train ersetzt diesen Eintrag automatisch)_
+- **Nachtrag 15.12.2026:** Gelaufen. Dieser Plan-Eintrag wurde nicht automatisch ersetzt, weil ihm die Lauf-Markierung fehlte. Resultat und Interpretation stehen im Eintrag «E13_resnet34» weiter unten (dort `<!-- run:E13_resnet34 -->`).
 
 ## E13_resnet50 — Tieferes Backbone: ResNet50
 - **Status:** geplant (2026-12-08, Josip)
 - **Hypothese / Warum:** Wie E13_resnet34, eine Stufe grösser (25 Mio. Parameter, Bottleneck-Blöcke). Zusammen mit E00/E13_resnet34 zeigt das den Effekt der Modellgrösse als Kurve statt als Einzelpunkt.
 - **Abweichung von `E00_baseline`:** model.arch=resnet50
 - **Resultat / Interpretation:** _(folgt nach dem Lauf – cfu.train ersetzt diesen Eintrag automatisch)_
+- **Nachtrag 15.12.2026:** Gelaufen. Dieser Plan-Eintrag wurde nicht automatisch ersetzt, weil ihm die Lauf-Markierung fehlte. Resultat und Interpretation stehen im Eintrag «E13_resnet50» weiter unten (dort `<!-- run:E13_resnet50 -->`).
 
 ## E14_density — Eigenes Modell: Dichtekarte statt einer Zahl (ResNet18-Encoder + Decoder)
 - **Status:** geplant (2026-12-08, Josip)
 - **Hypothese / Warum:** Fehleranalyse E00: Das Regressionsmodell zählt verschmolzene Kolonien als einen Klumpen (15009: 47 Kolonien, 15 Klumpen, Vorhersage 16; Bias -2.7 bei >40 % verschmolzenen Kolonien). Eine Dichtekarte aus den Kolonie-Mittelpunkten gibt dem Netz pro Ort eine Rückmeldung, wie viele Kolonien dort liegen. Erwartung: deutlich kleinere Unterzählung bei dichten/verschmolzenen Platten und tieferer Gesamt-MAE als E00. Nicht strikt ein Faktor (Ziel, Kopf und Loss ändern zusammen) – es ist ein anderer Modelltyp und wird als solcher verglichen.
 - **Abweichung von `E00_baseline`:** model.arch=resnet18_density, data.target=density, train.loss=density
 - **Resultat / Interpretation:** _(folgt nach dem Lauf – cfu.train ersetzt diesen Eintrag automatisch)_
+- **Nachtrag 15.12.2026:** Gelaufen. Dieser Plan-Eintrag wurde nicht automatisch ersetzt, weil ihm die Lauf-Markierung fehlte. Resultat und Interpretation stehen im Eintrag «E14_density» weiter unten (dort `<!-- run:E14_density -->`).
 
 ## E15_mse_res512 — Kandidat bestes Modell: MSE-Loss + 512 px
 - **Status:** geplant (2026-12-08, Josip)
 - **Hypothese / Warum:** Kombination der zwei Faktoren, die in Welle 1 nicht schlechter als die Baseline waren (E06 MSE 1.42, E02_res512 1.50). Kein Ein-Faktor-Experiment, sondern Kandidat für das finale Modell; Entscheid erst nach den Seed-Wiederholungen von E06/E02_res512.
 - **Abweichung von `E00_baseline`:** train.loss=mse, data.input_size=512
 - **Resultat / Interpretation:** _(folgt nach dem Lauf – cfu.train ersetzt diesen Eintrag automatisch)_
+- **Nachtrag 15.12.2026:** Gelaufen. Dieser Plan-Eintrag wurde nicht automatisch ersetzt, weil ihm die Lauf-Markierung fehlte. Resultat und Interpretation stehen im Eintrag «E15_mse_res512» weiter unten (dort `<!-- run:E15_mse_res512 -->`).
 
 ## E16_density_r50 — Dichtekarte mit ResNet50-Encoder (Kombination der zwei stärksten Befunde)
 - **Status:** geplant (2026-12-08, Josip)
 - **Hypothese / Warum:** Welle 2: Dichtekarte (E14, 3 Seeds 1.20/1.20/1.21) und ResNet50 (E13, 1.19, ein Seed) senken den Val-MAE je um ~0.3 gegenüber der Baseline (1.50). Beide greifen das Kernproblem dichter/verschmolzener Platten an, aber auf verschiedene Art (Ziel vs. Kapazität). Erwartung: Kombination mindestens so gut wie das bessere der beiden; ob sich die Effekte addieren, ist offen. Kandidat für das finale Modell.
 - **Abweichung von `E00_baseline`:** model.arch=resnet50_density, data.target=density, train.loss=density
 - **Resultat / Interpretation:** _(folgt nach dem Lauf – cfu.train ersetzt diesen Eintrag automatisch)_
+- **Nachtrag 15.12.2026:** Gelaufen. Dieser Plan-Eintrag wurde nicht automatisch ersetzt, weil ihm die Lauf-Markierung fehlte. Resultat und Interpretation stehen im Eintrag «E16_density_r50» weiter unten (dort `<!-- run:E16_density_r50 -->`).
 
 ## E02_res512_s123 — Faktor Eingabeauflösung: 512 px statt 384 px
 <!-- run:E02_res512_s123 -->
@@ -693,3 +699,92 @@ _(Claude, 15.12.2026 – vom Team zu prüfen)_
 - **Notebook:** Katharinas angehängte Abschnitte an die passenden Stellen verschoben (Modellgrösse/Aufwand und Bootstrap über Petrischalen → Teil 9, Colab-Wiederholungen → Teile 9/10, Untergruppen → Teil 11, SmallCNN-Gegenprobe → Teil 13). Neu: absolute Zahlen pro Spezies und Split mit ECDF (Teil 3), externer Test Makrai (Teil 12), IG mit Sanity Check (Teil 13).
 - **Code:** `cfu.evaluate.load_run` setzt beim Laden eines Checkpoints `pretrained = False` (sonst würden vorher die ImageNet-Gewichte heruntergeladen; die geladenen Gewichte sind identisch). Makrai-Vorhersagen enthalten Kamera und Platten-Paar. Neu: `scripts/explain_baseline.py`, `scripts/mac/run_batch_mps.sh`.
 - **Keine** neue Testauswertung, keine Änderung der Modellwahl.
+
+---
+
+## Nachtrag 15.12.2026 — Katharinas Original-Einträge zu ihren Colab-Läufen
+<!-- nachtrag:katharina-original -->
+_(Übernommen von Claude aus `exp/E02_res224` und `exp/E08_small_cnn`, 15.12.2026 – Katharina bitte prüfen.)_
+- **Warum:** Beim Zusammenführen kam nur die Kurzfassung ins Journal (Integrationsnachtrag 13.12.). Damit jeder Lauf aus `results.csv` einen vollständigen Eintrag hat, folgen Katharinas Original-Einträge – inklusive abgebrochenem Vorversuch und korrigierter Grad-CAM-Normalisierung.
+- **Änderungen am Text:** keine, ausser Run-Name `E08_small_cnn` → `E08_small_cnn_katharina` samt Pfaden (Namenskollision mit Jeremys Lauf), Lauf-Name in einer Überschrift und ein entfernter Verweis auf die interne Abgabe-Checkliste. Der Ordner des abgebrochenen Vorversuchs (`experiments/interrupted/E08_20261209_124434/`) ist ebenfalls übernommen.
+- **Weiterer Ordner ohne Resultat:** `experiments/runs/E00_baseline_juk/` enthält nur eine `config.yaml` vom 21.10.2026 (Einrichtungstest von Josip, Commit `c61836b`). Kein abgeschlossener Lauf, darum keine Zeile in `results.csv`.
+
+## E02_res224 — Faktor Eingabeauflösung: 224 px statt 384 px
+<!-- run:E02_res224 -->
+- **Datum / Autor:** 2026-12-07 20:26 / Katharina  (Git -)
+- **Hypothese / Warum:** Kolonien sind klein; bei 224 px ist eine Median-Kolonie nur ~9 px gross. Erwartung: spürbar schlechterer MAE als E00 – vor allem bei dichten Platten (>50 Kolonien), wo Kolonien verschmelzen.
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 224 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
+- **Resultat (Val, beste Epoche 19/20):** MAE **1.65** · RMSE 3.86 · sMAPE 19.2 % · R² 0.960 · Bias -0.55 · 18.8 min auf cuda
+- **Artefakte:** `experiments/runs/E02_res224/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** Die Hypothese wird durch diesen einzelnen Lauf gestützt: Gegenüber E00 (384 px) steigt der Val-MAE von 1.4825 auf 1.6466 (+11.1 %), RMSE von 3.2899 auf 3.8649 und sMAPE von 14.193 auf 19.246 %. R² sinkt von 0.9709 auf 0.9599. Die gemessene Laufzeit sinkt von 23.3 auf 18.8 min (-19.3 %); Colab-Auslastung und Laufzeitumgebung können den Zeitvergleich beeinflussen. Kleinere Eingaben sparen hier Rechenzeit, kosten aber Genauigkeit. Der vermutete Mechanismus (weniger erkennbare Koloniedetails) ist damit noch nicht nachgewiesen. Ein Seed pro Konfiguration erlaubt keine Aussage zur statistischen Signifikanz.
+- **Nächster Schritt:** 384 px vorläufig als Referenz beibehalten; Fehler nach Dichte vergleichen und Seed-Wiederholungen bzw. E02_res512 planen. Testset bleibt unberührt.
+
+- **Import / Herkunft:** Am 2026-12-07 aus dem vollständigen Colab-Backup `E02_res224_20261207_202641_913318.zip` übernommen; vorheriges Teilbackup unverändert aufbewahrt. Codebasis laut COLAB_SOURCE.json: aad47c90fcebddfb4ec561176125d97d23ac92ce (exp/E02_res224). Checkpoint separat ausserhalb des Repositories gesichert.
+
+- **Nachprüfung nach Dichte:** Dieselben 621 Val-Bild-IDs in beiden Läufen. MAE steigt bei 1–10 Kolonien von 0.448 auf 0.582 (n=272), bei 11–50 von 2.061 auf 2.112 (n=276), bei 51–100 von 4.016 auf 4.309 (n=41) und bei >100 von 21.699 auf 34.438 (n=3). Der stärkste absolute Anstieg liegt bei >100, ist wegen nur drei Bildern aber unsicher.
+
+## Arbeitsstand 2026-12-08 – Auftrag und Bonus
+
+Die Planungstabelle vom Oktober ist historisch. Aktueller Stand:
+- E00_baseline und E02_res224 abgeschlossen; 512-px-Variante weiterhin offen.
+- E08_small_cnn, E03_no_augment und E06_loss_mse als nächste Läufe vorgesehen; noch keine abgeschlossenen Resultate.
+- GPU-freier E00/E02-Vergleich: `scripts/compare_resolution.py`, Bericht und Tabellen unter `experiments/comparisons/E00_vs_E02_res224/`.
+- Testset und externe Makrai-Daten wurden dabei nicht ausgewertet.
+- Bonus Grad-CAM ist vorbereitet, aber noch nicht erzeugt und interpretiert. Keine Bonus-Erfüllung allein durch vorhandenen Code.
+- Separates Moodle-Dokument mit vorgegebener Notebook-Struktur fehlt weiterhin.
+- Trainingslaufzeiten sind beobachtete Werte, keine kontrollierten Geschwindigkeitsmessungen.
+
+- **Visuelle Nachprüfung (08.12.2026):** Fünf der sechs grössten E02-Fehler sind Mischkulturen. Bei 14665/15346 sind unterschiedlich grosse und kontrastarme Koloniestrukturen sichtbar; bei 15009 ist die Unterzählung bei beiden Auflösungen ähnlich stark. Auflösung allein erklärt folglich nicht alle Ausreisser. Beleuchtung und heterogene Koloniegrössen sind weitere Hypothesen. Diagramme und Fehlerbilder sind im Abgabe-Notebook eingebettet.
+
+## E08 – abgebrochener Vorversuch
+Teilversuch mit zehn Epochen aus Colab-Backup unter experiments/interrupted/ aufbewahrt; Ursache des Abbruchs nicht belegt. Kein abgeschlossener Vergleichslauf. Neuer Lauf separat von Epoche 1 gestartet.
+
+## E08_small_cnn_katharina — Eigenes Modell: kleines VGG-artiges CNN (2.4 Mio. Parameter) von Grund auf
+<!-- run:E08_small_cnn_katharina -->
+- **Datum / Autor:** 2026-12-09 13:05 / Katharina  (Git -)
+- **Hypothese / Warum:** Ein kleines CNN mit Global Average Pooling kann lokale Kolonie-Muster summieren. Erwartung: schlechter als das vortrainierte ResNet18, aber deutlich besser als der triviale Median-Schätzer; braucht mehr Epochen und Train-Statistik zur Normalisierung.
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · small_cnn (pretrained=False, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.001 · Batch 32 · max. 30 Epochen · Seed 42
+- **Resultat (Val, beste Epoche 6/14):** MAE **3.30** · RMSE 6.43 · sMAPE 35.3 % · R² 0.889 · Bias -1.60 · 20.8 min auf cuda
+- **Artefakte:** `experiments/runs/E08_small_cnn_katharina/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** Das eigene CNN erreicht Val-MAE 3.3009 gegenüber 1.4825 bei ResNet18 (+122.7 %). RMSE 6.4279, sMAPE 35.256 %, R² 0.8889 und Bias -1.5999 zeigen stärkere Fehler und Unterzählung. Der aus den Trainingsdaten bestimmte konstante Median-Schätzer (Median 12) erreicht auf Val MAE 14.7536; das CNN ist besser als diese triviale Referenz. Beste Epoche 6; acht weitere Epochen ohne niedrigeren Val-MAE führten nach Epoche 14 zum vorgesehenen Early Stopping, nicht zu einem Abbruch. Die spätere Verbesserung des Val-Loss allein bestimmt den Checkpoint nicht, da Val-MAE die Auswahlmetrik ist. Architektur, Vortraining, Lernrate, Dropout, Normalisierung und Trainingsbudget unterscheiden sich; daher kein isolierter Nachweis eines Architektur- oder Vortrainingseffekts. Nur ein Seed pro Modell; Laufzeitwerte nicht kontrolliert.
+- **Nächster Schritt:** E03 und E06 auf demselben Split durchführen; Baseline vorläufig beibehalten; Grad-CAM-Beispiele unten einordnen. Testset bleibt unberührt.
+
+
+### E08 Bonus – Grad-CAM (09.12.2026)
+- Sechs gespeicherte Original/Heatmap-Paare aus dem vollständigen Backup geprüft: drei grösste und drei kleinste Validierungsfehler, nicht repräsentativ für die gesamte Verteilung.
+- 16129 und 13155: deutliche lokale Aktivierung nahe der einzelnen Kolonie; Vorhersage jeweils etwa 1. Das passt zur richtigen Vorhersage, beweist aber keine allgemeine Zählstrategie.
+- 14816: starke Aktivierung im unteren Bereich nahe der kleinen Kolonie, zusätzliche Aktivierung am Rand. Richtige Zahl kann mit breiter/teilweise kontextbezogener Aktivierung einhergehen.
+- 14665/15346: breite Aktivierungen im oberen und rechten Schalenbereich statt einzeln aufgelöster Kolonien. Starke Unterzählung (107 → 48.4 bzw. 104 → 46.1). Ein Teil der Aktivierungen liegt nahe am Rand; Kontextabhängigkeit ist eine Hypothese.
+- 13358: auffällige grüne Beleuchtung und sehr starke Unterzählung (54 → 0.66); die Karte hebt dennoch mehrere Regionen hervor. Beleuchtung als möglicher Einfluss ist nicht kausal belegt.
+- Grenzen: Grad-CAM des letzten Blocks ist räumlich grob (bei fünf Poolings und 384 px etwa 12×12), auf jedes Bild separat normiert und zeigt positive Beiträge zur transformierten Ausgabe. Farbintensitäten sind nicht zwischen Bildern absolut vergleichbar; blaue Regionen sind kein Beweis für irrelevante Pixel. Keine kausale Erklärung allein aus der Heatmap.
+- Normalisierung für die Erklärung: gespeicherte Trainingsstatistik mean=[0.2565,0.227,0.149], std=[0.1328,0.1221,0.0952], keine Augmentation. Bonusartefakte unter `experiments/runs/E08_small_cnn_katharina/explainability/`.
+- Herkunft: E08_small_cnn_bonus_20261209_131342_676124.zip; vollständiger Lauf und zehn Epochen des Vorversuchs separat aufbewahrt. Checkpoints ausserhalb des Git-Repositories gesichert.
+
+
+### Korrektur Bonus-Normalisierung (09.12.2026)
+Die oben beschriebenen Heatmaps sind VORLÄUFIG und kein gültiger Explainability-Nachweis: Der gespeicherte Config-Snapshot enthält bei diesem alten Lauf keine normalize_values. Die Colab-Vorlage fiel deshalb auf ImageNet-Werte zurück, obwohl E08 mit train_stats trainiert wurde. Titel/Vorhersagen stammen aus der gültigen Val-Tabelle, die Grad-CAM-Berechnung lief jedoch auf anders normalisierten Inputs. Aussagen über Modellfokus dürfen aus diesen alten Karten nicht übernommen werden. Artefakte zur Nachvollziehbarkeit erhalten; korrigierte Karten separat unter explainability_corrected erzeugen und zuerst die neu berechneten Vorhersagen gegen val_predictions.csv prüfen. Trainingskennzahlen unverändert gültig.
+
+
+## Bonus abgeschlossen: korrigierte Grad-CAM-Auswertung E08_small_cnn_katharina (13.12.2026)
+
+Die sechs Karten in explainability_corrected_20261213_142019_756150 ersetzen die vorherigen, falsch normalisierten Bonuskarten als Interpretationsgrundlage. Die alten Dateien bleiben ausschliesslich zur Nachvollziehbarkeit erhalten.
+
+Methode und Prüfung:
+- Modell: E08 SmallCNN, bestes Checkpoint (Epoche 6); keine erneute Modelloptimierung.
+- Input 384 px, ohne Augmentation, Trainingsnormalisierung mean=[0.2565,0.227,0.149], std=[0.1328,0.1221,0.0952]. normalization.json stimmt exakt mit summary.json überein.
+- Letzter Feature-Block, Gradienten der log1p-Ausgabe, kanalweise gemittelt, ReLU und bilineare Hochskalierung. Korrekturzelle prüft vor jeder Karte die neu berechnete Koloniezahl gegen die gespeicherte Validierungsvorhersage (Toleranz 0.05). Laut übergebener Colab-Abschlussmeldung lief diese Zelle bis zur ZIP-Sicherung durch; hier lokal wurden Bilder und Metadaten geprüft, nicht das Modell erneut ausgeführt.
+- Auswahl: deterministisch drei grösste und drei kleinste Fehler der gespeicherten Validierungsvorhersagen. Keine Testbilder, kein repräsentativer Querschnitt.
+
+Beobachtungen:
+1. 16129 und 13155: starke lokale Aktivierung nahe der einzelnen Kolonie, Vorhersage jeweils etwa 1. Dies passt zur korrekten Vorhersage; Rand und Aufdruck sind überwiegend schwächer hervorgehoben.
+2. 14816: stärkste Aktivierung nahe der kleinen Kolonie im unteren Bildteil. Die Karte ist wesentlich gröber als die Kolonie selbst.
+3. 14665 und 15346: breite Aktivierungen im oberen und rechten Bereich der Schale, teilweise nahe dem Rand; keine getrennte Abbildung aller Kolonien. Gleichzeitig starke Unterzählung (107 → 48.4; 104 → 46.1). Die Karten sind vereinbar mit einer groben, unvollständigen Erfassung dichter Mischkulturen, beweisen den Fehlermechanismus aber nicht.
+4. 13358: wahre Zahl 54, Vorhersage etwa 0.66. Die korrigierte Karte hebt vor allem Umgebung und Rand hervor, während der kolonienreiche Innenbereich überwiegend blau bleibt. Dies legt als Hypothese eine unerwünschte Empfindlichkeit gegenüber Beleuchtung oder Kontext nahe. Farbe, Spezies und Morphologie sind in diesem Einzelbeispiel nicht getrennt kontrolliert.
+
+Grenzen und Folgerung:
+- Grad-CAM ist eine lokale Empfindlichkeitsvisualisierung, kein kausaler Beweis und keine Zähldichtekarte. Blau bedeutet nicht automatisch irrelevant; die ReLU blendet negative Beiträge aus.
+- Räumliche Basis etwa 12×12 bei fünf Pooling-Stufen; hochskalierte Farben suggerieren keine Pixelgenauigkeit. Jede Karte ist separat normiert, daher keine absoluten Farbvergleiche zwischen Bildern.
+- Nur sechs gezielt ausgewählte Bilder und ein trainierter Seed. Keine allgemeine Robustheitsaussage.
+- Konsequenz: ResNet18 bleibt aufgrund der Validierungsmetriken die bessere Referenz. Beleuchtungsrobustheit und Kontextabhängigkeit könnten mit kontrollierter Farbstörung/Occlusion auf Validierungsdaten untersucht werden. Keine Anpassung anhand des Testsets.
+
+Herkunft: E08_small_cnn_bonus_corrected_20261213_142019_756150.zip. Bonuskarten erzeugt, visuell geprüft und mit dieser begrenzten Interpretation dokumentiert. Andere offene Projektaufgaben bleiben davon unberührt.
