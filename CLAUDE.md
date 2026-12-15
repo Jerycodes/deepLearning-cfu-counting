@@ -68,6 +68,10 @@ wie stark, und warum? Jedes Experiment hat eine Hypothese, jedes Resultat steht 
    label-erhaltend, Normalisierung nur aus Train, bestes Checkpoint nach Val-Metrik, Early Stopping, Seeds.
 8. **Branches:** nichts direkt auf `main`; Experimente auf `exp/<NAME>`, Code auf `feat/...`, PR nach `dev`.
 9. Sprache im Repo: Deutsch (Code-Kommentare und Doku), Variablen/Funktionen Englisch.
+10. **Das Notebook ist die Abgabe: kein Bezug auf das Bewertungsraster** (keine «Raster N», «Bewertungsraster»,
+    Punkte oder Note) – weder im Markdown noch in Ausgaben (eingebettetes Journal, Config-Hypothesen). Das Notebook
+    begründet inhaltlich. Das Raster steht nur intern in `docs/01_auftrag_bewertung.md`. Vor der Abgabe prüfen:
+    `grep -c -E 'Raster|Bewertung' notebooks/cfu_counting.ipynb` muss 0 ergeben.
 
 ## Wo was liegt
 
