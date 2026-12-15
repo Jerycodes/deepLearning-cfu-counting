@@ -54,6 +54,38 @@ Erklärbarkeit, Fazit) und als Quelle für zwei Hypothesen, die wir an den AGAR-
 - Kolonien am Rand und sehr kleine Kolonien.
 - Sich verzählen oder beim Hochrechnen einen Fehler machen.
 
+## Einschätzung der Fehlerfälle 15009 und 15844 (am Foto, ohne Angaben gezeigt)
+
+- Am Foto schwer zu sagen: Man müsste die Platte live sehen und die Bakterienart kennen.
+- Was gezählt wird, hängt vom Zweck ab:
+  - Reinkultur erwartet (z.B. nur *E. coli*): Kolonien einer anderen Art sind Kontamination und werden nicht gezählt.
+  - Gemischte Probe (z.B. Lebensmittel): Man kann nicht von Kontamination ausgehen, also zählen alle.
+- Grosse, flache Kolonien: je drei pro Platte (laut AGAR je drei *E. coli*).
+- Kleine gelbe Kolonien: teils zusammengewachsen. Manche Bakterien wachsen aber so, dass eine Kolonie wie mehrere aussieht;
+  andere liegen tatsächlich zu nah beieinander. Ohne die Art zu kennen und es selbst auszuprobieren, nicht klar zu entscheiden.
+  Im Zweifel gilt das Label des Datensatzes.
+
+## Wenn zwei Personen dieselbe Platte zählen
+
+- Kam selten vor; eine Regel zur zulässigen Abweichung ist nicht mehr in Erinnerung.
+
+## Wie die Platten angeschaut werden
+
+- Meist mit dem Deckel nach unten, gezählt und markiert am Boden: Dort sieht man besser (beim Deckel gibt es einen Abstand zum
+  Agar), und die Punkte verrutschen nicht (ein Deckel kann sich drehen – dann weiss man nicht mehr, was gezählt ist).
+- Nach dem Desinfizieren der Hände können Stiftpunkte verwischen – eine weitere Fehlerquelle.
+- Meist ohne Lampe oder Lupe. Je nach Kolonie, Bakterien und Agar vor hellem oder dunklem Hintergrund, teils abwechselnd –
+  was gerade besser zu sehen war.
+
+## Was ein automatischer Zähler können müsste (persönliche Sicht)
+
+- Die Genauigkeit zeigen: Precision, Recall, F1.
+- Erklärbarkeit: sehen, was genau gezählt wurde.
+- Testresultate für verschiedene Szenarien, z.B. Kolonien, die wie mehrere aussehen, aber eine sind.
+- Eventuell einstellbar je Anwendung: gemischte Probe oder gezielt eine Spezies (z.B. ein auf *E. coli* optimiertes Modell),
+  damit man weiss, dass es für diesen Zweck gut funktioniert.
+- Andere Laborfachleute hätten eventuell weitere Anforderungen.
+
 ## Was das für unser Projekt heisst (Claude, vom Team zu prüfen)
 
 | Aus der Laborpraxis | Im Projekt |
@@ -63,9 +95,12 @@ Erklärbarkeit, Fazit) und als Quelle für zwei Hypothesen, die wir an den AGAR-
 | Fehler × Verdünnungsfaktor, wenige Kolonien am kritischsten | relative Metriken (sMAPE, ±3 Kolonien bzw. ±10 %) und der Fehler bei 1–10 Kolonien zählen |
 | zwei Kolonien sehen aus wie eine | Hauptfehler der Baseline: sie zählt Klumpen (Teil 11); die Dichtekarte setzt dort an |
 | bewegliche Bakterien verwachsen | *B. subtilis* ist die schwierigste Spezies |
-| Nährboden, Aussehen | Cross-Domain und Makrai: Aufnahme und Hintergrund entscheiden |
+| Nährboden, Aussehen; Zählen je nach Kolonie vor hellem oder dunklem Hintergrund | Cross-Domain und Makrai: Aufnahme und Hintergrund entscheiden (Makrai: weiss viel schlechter als schwarz) |
 | Luftblase oder Kontamination mitgezählt | geprüft: Platten mit Defekt- oder Kontaminationsboxen werden bei 1–10 Kolonien überzählt (Teil 11) |
 | Kolonien am Rand | geprüft (Näherung): nur die Baseline zeigt auf dünnen Platten einen schwachen Effekt (Teil 11) |
 | sehr kleine Kolonien | Auflösung: 224 px schlechter als 384 px; Makrai-Kolonien halb so gross |
 | über 100 Kolonien: halbieren, vierteln, unzählbar | auch für die Modelle der schwierigste Bereich (>100 stark unterzählt) |
 | Punkt mit dem Stift auf jede gezählte Kolonie | Dichtekarte und Integrated Gradients zeigen ebenfalls Punkte – so liesse sich eine Zählung prüfen |
+| Precision, Recall, F1 | vorhanden für Entscheide (leer? Dichteklasse?); pro Kolonie bräuchte es Punkte → Peaks der Dichtekarte mit den Boxen abgleichen (offen) |
+| Resultate für verschiedene Szenarien | Fehler nach Dichte, Spezies, Defekt/Kontamination, Rand, Kamera (Cross-Domain), Labor und Hintergrund (Makrai) |
+| was gezählt wird, hängt vom Zweck ab | AGAR zählt alle Spezies einer Mischkultur; 15009/15844: Label folgt dem AGAR-Protokoll |

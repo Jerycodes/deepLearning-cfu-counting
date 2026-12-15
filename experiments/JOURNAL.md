@@ -788,3 +788,18 @@ Grenzen und Folgerung:
 - Konsequenz: ResNet18 bleibt aufgrund der Validierungsmetriken die bessere Referenz. Beleuchtungsrobustheit und Kontextabhängigkeit könnten mit kontrollierter Farbstörung/Occlusion auf Validierungsdaten untersucht werden. Keine Anpassung anhand des Testsets.
 
 Herkunft: E08_small_cnn_bonus_corrected_20261213_142019_756150.zip. Bonuskarten erzeugt, visuell geprüft und mit dieser begrenzten Interpretation dokumentiert. Andere offene Projektaufgaben bleiben davon unberührt.
+
+## Hypothesen aus der Laborpraxis — Defekte/Kontamination und Randkolonien (Val), 15.12.2026
+<!-- analyse:laborpraxis -->
+_(Entwurf Claude, 15.12.2026 – vom Team zu prüfen)_
+- **Warum:** Jeremy hat früher als Biologielaborant Kolonien von Hand gezählt (`docs/08_laborpraxis.md`). Zwei seiner typischen Fehlerquellen lassen sich mit den AGAR-Annotationen prüfen: Eine Luftblase oder Kontamination wird als Kolonie gezählt; Kolonien am Rand sind schwieriger.
+- **Hypothesen:** (1) Platten mit Defekt- oder Kontaminationsboxen (zählen laut AGAR nicht als Kolonie) werden zu hoch gezählt. (2) Platten mit vielen Kolonien am Rand haben einen grösseren relativen Fehler.
+- **Ausführung:** Nur Val (lower-res, n = 621), gespeicherte Vorhersagen von `E00_baseline_cscs` und `E16_density_r50`, kein Training, kein Test. (1) Mann-Whitney-Test des Fehlers mit Vorzeichen, Platten mit/ohne solche Boxen, getrennt nach Dichte. (2) Anteil der Kolonien in den äusseren 15 % des Agar-Radius (Radius = 99.5 %-Quantil des Abstands Koloniemitte–Bildmitte über alle lower-res-Kolonien; Schalen liegen zentriert), Vergleich ≥ 25 % gegen < 25 % und Spearman. Code im Notebook Teil 11; Beispielbilder mit `scripts/defect_examples.py` → `experiments/fehleranalyse/defekte_kontamination/`.
+- **Resultat:**
+  - (1) 1–10 Kolonien, 11 Platten mit Defekt/Kontamination gegenüber 261 ohne: Bias Baseline +1.40 gegenüber −0.22, finales Modell +2.18 gegenüber +0.01 (beide p < 0.001). 11–50 Kolonien (7 gegenüber 269): −0.47 gegenüber −0.87 (p = 0.02) bzw. −1.46 gegenüber −0.28 (p = 0.20).
+  - (2) 1–10 Kolonien: Baseline relativer Fehler 17.3 % (92 Platten mit ≥ 25 % Randkolonien) gegenüber 14.7 % (180), ρ = 0.21, p = 0.001; finales Modell 15.2 % gegenüber 17.4 %, ρ = −0.03. 11–50: Baseline ρ = 0.09 (p = 0.16), finales Modell ρ = −0.04.
+- **Interpretation:**
+  - (1) bestätigt: Beide Modelle machen den menschlichen Fehler, das finale (lokal zählende) Modell sogar stärker. Kritisch, weil dünne Platten im Labor die stark verdünnten sind (Fehler × Verdünnungsfaktor). Vermutlich zu wenige solche Beispiele im Training.
+  - (2) nur schwach und nur für die Baseline auf dünnen Platten; die Dichtekarte zeigt keinen Randeffekt.
+  - Expertensicht auf die grössten Fehlerfälle 15009/15844: Auch ein Laborant kann am Foto nicht sicher sagen, ob die gelappten *S.-aureus*-Flecken eine oder mehrere Kolonien sind; die drei grossen *E.-coli*-Kolonien würde er gleich zählen. Das Label folgt dem AGAR-Protokoll (jeder Lappen einzeln).
+- **Grenzen:** Wenige betroffene Platten (11), mehrere Vergleiche auf denselben Val-Daten, Randgrenze geschätzt. Explorativ, keine Modelländerung.
