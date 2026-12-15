@@ -867,5 +867,32 @@ _(Entwurf Claude, 15.12.2026 – vom Team zu prüfen)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 64 · max. 20 Epochen · Seed 123
 - **Resultat (Val, beste Epoche 20/20):** MAE **1.62** · RMSE 3.71 · sMAPE 13.8 % · R² 0.963 · Bias -0.91 · 5.5 min auf mps
 - **Artefakte:** `experiments/runs/E17_bs64_studio_s123/` (config.yaml, history.csv, val_predictions.csv, plots/)
+## E17_bs16_studio — Faktor Batchgrösse: 16 statt 32
+<!-- run:E17_bs16_studio -->
+- **Datum / Autor:** 2026-12-15 23:28 / Jeremy  (Git 4220eee)
+- **Hypothese / Warum:** Die Batchgrösse ist ein klassischer Trainings-Hyperparameter. Nur die Batchgrösse ändert sich (lr bleibt 3e-4, keine Skalierung), damit es ein Ein-Faktor-Vergleich gegen E00_baseline_cscs ist. Kleinere Batches = doppelt so viele, verrauschtere Gradientenschritte pro Epoche (implizite Regularisierung). Erwartung: Val-MAE gleich oder leicht besser (innerhalb ±0.1 der Seed-Streuung), unruhigere Lernkurve, längere Laufzeit.
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 16 · max. 20 Epochen · Seed 42
+- **Resultat (Val, beste Epoche 15/20):** MAE **1.58** · RMSE 3.91 · sMAPE 14.5 % · R² 0.959 · Bias -0.51 · 7.5 min auf mps
+- **Artefakte:** `experiments/runs/E17_bs16_studio/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
+- **Nächster Schritt:** _(ausfüllen)_
+
+## E17_bs16_studio_s7 — Faktor Batchgrösse: 16 statt 32
+<!-- run:E17_bs16_studio_s7 -->
+- **Datum / Autor:** 2026-12-15 23:36 / Jeremy  (Git 4220eee+dirty)
+- **Hypothese / Warum:** Die Batchgrösse ist ein klassischer Trainings-Hyperparameter. Nur die Batchgrösse ändert sich (lr bleibt 3e-4, keine Skalierung), damit es ein Ein-Faktor-Vergleich gegen E00_baseline_cscs ist. Kleinere Batches = doppelt so viele, verrauschtere Gradientenschritte pro Epoche (implizite Regularisierung). Erwartung: Val-MAE gleich oder leicht besser (innerhalb ±0.1 der Seed-Streuung), unruhigere Lernkurve, längere Laufzeit.
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 16 · max. 20 Epochen · Seed 7
+- **Resultat (Val, beste Epoche 19/20):** MAE **1.53** · RMSE 3.33 · sMAPE 19.2 % · R² 0.970 · Bias -0.97 · 6.9 min auf mps
+- **Artefakte:** `experiments/runs/E17_bs16_studio_s7/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
+- **Nächster Schritt:** _(ausfüllen)_
+
+## E17_bs16_studio_s123 — Faktor Batchgrösse: 16 statt 32
+<!-- run:E17_bs16_studio_s123 -->
+- **Datum / Autor:** 2026-12-15 23:42 / Jeremy  (Git 4220eee+dirty)
+- **Hypothese / Warum:** Die Batchgrösse ist ein klassischer Trainings-Hyperparameter. Nur die Batchgrösse ändert sich (lr bleibt 3e-4, keine Skalierung), damit es ein Ein-Faktor-Vergleich gegen E00_baseline_cscs ist. Kleinere Batches = doppelt so viele, verrauschtere Gradientenschritte pro Epoche (implizite Regularisierung). Erwartung: Val-MAE gleich oder leicht besser (innerhalb ±0.1 der Seed-Streuung), unruhigere Lernkurve, längere Laufzeit.
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 16 · max. 20 Epochen · Seed 123
+- **Resultat (Val, beste Epoche 20/20):** MAE **1.49** · RMSE 3.49 · sMAPE 13.6 % · R² 0.967 · Bias -0.76 · 4.7 min auf mps
+- **Artefakte:** `experiments/runs/E17_bs16_studio_s123/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
 - **Nächster Schritt:** _(ausfüllen)_
