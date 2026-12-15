@@ -21,7 +21,7 @@ Fehleranalyse, Bonus Explainability) – vollständig in `docs/01_auftrag_bewert
 **Das Ziel ist nicht der beste Score**, sondern systematisches Experimentieren: Welche Faktoren beeinflussen das Zählen,
 wie stark, und warum? Jedes Experiment hat eine Hypothese, jedes Resultat steht im Journal, alles ist reproduzierbar.
 
-## Was bereits gemacht und entschieden wurde (Stand 21.10.2026)
+## Was bereits gemacht und entschieden wurde (Stand 08.12.2026)
 
 - **Datensatz-Wechsel:** Erst Makrai (klein, frei), seit 16.10. der vollständige AGAR-Datensatz (31 GB tar) als
   Haupt- und Testdatensatz. Makrai bleibt als externer «Deployment»-Test.
@@ -43,14 +43,22 @@ wie stark, und warum? Jedes Experiment hat eine Hypothese, jedes Resultat steht 
 - **Modell:** vortrainiertes ResNet18 mit Regressionskopf (Baseline), eigenes SmallCNN (VGG-artig, GAP) als Vergleich.
   Ziel `log1p(Zahl)`, Loss L1, label-erhaltende Augmentation (Flips, Drehungen, Farbjitter – **keine Crops**).
   Metriken im Zähl-Raum: MAE (Haupt), RMSE, sMAPE, R², Bias, acc@3, MAE pro Dichteklasse.
-- **Experimentplan E00–E11** in `experiments/JOURNAL.md` (Configs in `configs/experiments/`): Baseline, Paper-Split,
-  Auflösung, Augmentation, Vortraining, Kopf vs. Feintuning, Loss, Zielvariable, eigenes CNN, Lernrate, Subsets.
+- **Experimente E00–E16 gelaufen** (Configs in `configs/experiments/`, Wellen in `configs/queues/`, Training auf
+  CSCS Clariden via `scripts/cscs/` und Colab): Baseline, Paper-Split, Auflösung, Augmentation, Vortraining, Kopf vs.
+  Feintuning, Loss, Zielvariable, eigenes CNN, Lernrate, Subsets, Farbjitter, ResNet34/50, Dichtekarten (E14/E16).
+  Wichtige Läufe mit Seeds 42/7/123 wiederholt.
+- **Finaler Test durchgeführt (einmalig, abgeschlossen):** Modell vorab auf Val gewählt = `E16_density_r50`
+  (Dichtekarte, ResNet50). Test-MAE 0.99 vs. Baseline `E00_baseline_cscs` 1.41 (Bootstrap-KI der Differenz
+  [−0.52, −0.32]). Dateien in `experiments/final_test/`. **Testset danach nicht mehr verwenden.**
+- **Cross-Domain (nur Val):** Spezialisten versagen auf der fremden Kamera (MAE 11–28); gemischtes Training (E11) hilft.
 - **Protokoll:** git-basiert. Config pro Experiment (mit `hypothesis`), `cfu.train` schreibt Run-Ordner, Zeile in
-  `experiments/results.csv` und Journal-Eintrag automatisch; der Mensch ergänzt die Interpretation. W&B optional.
-- **Infrastruktur:** Training in Colab (T4), Daten als ZIP im eigenen Drive oder per Link; Branch-Modell
-  main/dev/exp/feat/sandbox (`CONTRIBUTING.md`); CI-Tests mit synthetischem Mini-AGAR (`tests/`).
-- **Noch offen:** erster echter Lauf E00 in Colab; Projektvorgaben-Dokument (Notebook-Struktur) von Moodle einarbeiten;
-  Gruppenmitglieder im README eintragen; Makrai-ZIP für den externen Test bereitstellen.
+  `experiments/results.csv` und Journal-Eintrag automatisch; der Mensch ergänzt die Interpretation. Smoke-Läufe
+  bleiben in `results.csv`, werden aber von `cfu.analysis.results_table` ausgeblendet.
+- **Infrastruktur:** CSCS (Clariden) und Colab; Branch-Modell main/dev/exp/feat/sandbox (`CONTRIBUTING.md`);
+  CI-Tests mit synthetischem Mini-AGAR (`tests/`).
+- **Noch offen (Abgabe 18.12.2026, 12:00):** Interpretations-Entwürfe im Journal prüfen; Makrai-Test durchführen
+  oder begründet weglassen; `git_commit` fehlt in `results.csv` (Commit-Stand der Wellen im Journal nachtragen);
+  Team im README vervollständigen; Repo öffentlich machen, falls GitHub-Link abgegeben wird.
 
 ## Regeln, die Claude einhalten muss
 
