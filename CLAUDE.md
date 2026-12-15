@@ -56,9 +56,10 @@ wie stark, und warum? Jedes Experiment hat eine Hypothese, jedes Resultat steht 
   bleiben in `results.csv`, werden aber von `cfu.analysis.results_table` ausgeblendet.
 - **Infrastruktur:** CSCS (Clariden) und Colab; Branch-Modell main/dev/exp/feat/sandbox (`CONTRIBUTING.md`);
   CI-Tests mit synthetischem Mini-AGAR (`tests/`).
-- **Noch offen (Abgabe 18.12.2026, 12:00):** Interpretations-Entwürfe im Journal prüfen; Makrai-Test durchführen
-  oder begründet weglassen; `git_commit` fehlt in `results.csv` (Commit-Stand der Wellen im Journal nachtragen);
-  Team im README vervollständigen; Repo öffentlich machen, falls GitHub-Link abgegeben wird.
+- **Nachtrag 15.12.2026:** Makrai-Test mit der Baseline E00 durchgeführt (Hintergrund ist der grösste Faktor, nicht die
+  Spezies); Integrated Gradients mit Sanity Check als zweite Erklärmethode; alle Gruppen-Branches in `abgabe/integration`.
+- **Noch offen (Abgabe 18.12.2026, 12:00):** Batchgrösse (E17); Interpretations-Entwürfe im Journal prüfen;
+  PR `abgabe/integration` → `dev` → `main`; Repo öffentlich machen, falls GitHub-Link abgegeben wird.
 
 ## Regeln, die Claude einhalten muss
 

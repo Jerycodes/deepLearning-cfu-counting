@@ -32,7 +32,9 @@ Projekt im Modul *Deep Learning* · FHNW BSc Business Artificial Intelligence ·
 
 - **Finales Modell:** Dichtekarten-Netz mit ResNet50-Encoder (`E16_density_r50`), vor dem Test nur anhand von Val gewählt.
 - **Einmaliger Test** auf 1'012 ungesehenen Bildern (`experiments/final_test/`). Test liegt auf Val-Niveau → keine Überanpassung an die Modellwahl.
-- **Grenzen:** gilt für die Kamera, auf der trainiert wurde; sehr dichte Platten (> 100 Kolonien) werden unterzählt. Details im Notebook, Teil 12.
+- **Grenzen:** gilt für die Kamera, auf der trainiert wurde; sehr dichte Platten (> 100 Kolonien) werden unterzählt. Auf Handyfotos aus einem
+  anderen Labor (Makrai et al. 2023) steigt der relative Fehler der Baseline von 14 % auf 55 % – vor allem wegen des Hintergrunds, nicht
+  wegen neuer Spezies. Details im Notebook, Teil 12.
 
 <p align="center">
   <img src="experiments/runs/E16_density_r50/plots/pred_vs_true.png" width="420" alt="Vorhersage vs. Wahrheit, E16 (Validierung)">
@@ -77,13 +79,13 @@ E00–E16: Auflösung, Augmentation, Vortraining, Loss, Zielvariable, Lernrate, 
 <td valign="top">
 
 ### 🩺 Fehleranalyse
-Fehler nach Dichte und Spezies, schlechteste Bilder am Bild geprüft, Grad-CAM zur Frage: *Wohin schaut das Netz?*
+Fehler nach Dichte und Spezies, schlechteste Bilder am Bild geprüft, Grad-CAM und Integrated Gradients mit Sanity Check zur Frage: *Wohin schaut das Netz?*
 
 </td>
 <td valign="top">
 
 ### 🌍 Generalisierung
-Einmaliger Test, Cross-Domain zwischen zwei Kameras und gemischtes Training.
+Einmaliger Test, Cross-Domain zwischen zwei Kameras, gemischtes Training und externer Test mit Handyfotos (Makrai).
 
 </td>
 </tr>
@@ -199,5 +201,5 @@ tests/              Smoke-Tests mit synthetischem Mini-AGAR
 ## 📄 Daten und Lizenz
 
 - **AGAR:** CC BY-NC 2.0 (NeuroSYS, https://agar.neurosys.com) – nicht kommerziell. Majchrowska et al., *AGAR: a microbial colony dataset for deep learning detection*, arXiv:2108.01234 (2021).
-- **Makrai et al. 2023** (geplanter externer Test, nicht durchgeführt): figshare 10.6084/m9.figshare.22022540.v3.
+- **Makrai et al. 2023** (externer Test, nur Auswertung; Bilder nicht im Repo): figshare 10.6084/m9.figshare.22022540.v3.
 - **Code:** Lizenz noch festzulegen.

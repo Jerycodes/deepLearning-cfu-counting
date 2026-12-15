@@ -648,3 +648,48 @@ Beim finalen Gruppenmodell E16 liegt der Val-MAE bei B. subtilis bei 2.209 (n=13
 Für sechs Modellvergleiche wurde ein gepaarter Bootstrap mit 2000 Wiederholungen über die 607 Petrischalen-Gruppen der 621 Val-Bilder gerechnet. Negative MAE-Differenz bedeutet Vorteil gegenüber E00_baseline_cscs. Diese Intervalle berücksichtigen die Auswahl der Schalen, nicht die Trainingsseed-Streuung; sie sind explorativ und keine mehrfachtestkorrigierten Signifikanzbelege. Finale Testdaten wurden dafür nicht verwendet.
 
 Eine ausschliesslich auf Train bestimmte konstante Median-Referenz (12 Kolonien) erreicht Val-MAE 14.754. Das SmallCNN hat 2,354,145 Parameter (rund 8.98 MiB FP32-Gewichte), der ResNet18-Regressor 11,177,025 (42.64 MiB). Diese Zahlen enthalten keine Aktivierungen, Optimiererzustände oder gemessenen Geschwindigkeitsvorteile. Pruning oder Distillation wurden damit nicht durchgeführt.
+
+---
+
+## Externer Test — Makrai et al. 2023 mit E00_baseline (nur Auswertung), 15.12.2026
+<!-- external:makrai:E00_baseline -->
+_(Entwurf Claude, 15.12.2026 – vom Team zu prüfen)_
+- **Warum:** Schon zwischen zwei AGAR-Kameras bricht die Leistung ein (Cross-Domain oben). Makrai ist der realistische Einsatzfall: anderes Labor, Handyfotos (Nexus 5X, iPhone 6, Huawei P30 lite), 24 Spezies, 2–747 Kolonien, schwarzer oder weisser Hintergrund. Drei Spezies gibt es auch in AGAR (sp11 *E. coli*, sp18 *P. aeruginosa*, sp21 *S. aureus*), und 146 Platten wurden auf beiden Hintergründen fotografiert. Damit lassen sich «neue Spezies» und «neue Aufnahme» trennen.
+- **Hypothese:** Der Fehler steigt stark. Liegt es an den Spezies, sind die drei bekannten Spezies deutlich besser als die 21 neuen.
+- **Ausführung:** `python -m cfu.evaluate --run E00_baseline --external makrai` (CPU, Code-Stand `02be4f6`). Checkpoint des Colab-Laufs E00_baseline; geprüft: Vorhersagen auf sechs Val-Bildern identisch mit `val_predictions.csv`. Makrai-Bilder wie im Oktober vorbereitet (`makrai_prep`: EXIF-Orientierung, längere Seite 1024 px), danach dieselbe Vorverarbeitung wie AGAR-Val (Letterbox auf Quadrat, 384 px, Normalisierung aus Train). Kein Training, keine Anpassung, alle 369 Bilder als ein Testsatz. Dateien: `experiments/runs/E00_baseline/external_makrai_predictions.csv` (mit Kamera und Platten-Paar), `external_makrai_metrics.json`.
+- **Warum E00 und nicht E16:** Nur der E00-Checkpoint war ausserhalb von Clariden verfügbar. Die Modellwahl vom 08.12. (E16) bleibt unverändert; Makrai beeinflusst keinen Entscheid. Das AGAR-Testset wurde nicht verwendet.
+- **Resultat:** MAE 77.8 · sMAPE 54.5 % · R² 0.29 · Bias −37.1 (gleiches Modell auf AGAR-Val: MAE 1.48, sMAPE 14.2 %).
+  - Zahlbereich des Trainings (≤ 225 Kolonien, n = 278): sMAPE 48.8 %. 101–225 Kolonien: Median vorhergesagt/wahr 1.18; über 225 (n = 91, mehr als jede Trainingsplatte): 0.55.
+  - Spezies (≤ 225): bekannte 48.6 %, neue 48.8 %. Dieselben drei Spezies auf AGAR-Val: 8.1 / 10.8 / 14.4 %.
+  - Hintergrund (≤ 225): schwarz 32.8 %, weiss 68.3 %. **Gepaart, dieselben 146 Platten:** schwarz 37.6 %, weiss 77.0 %, Differenz +39.4 Prozentpunkte [95 %-KI 29.0, 49.8] (Bootstrap über Platten, 5'000 Ziehungen); Median vorhergesagt/wahr 1.02 gegenüber 0.56. Weniger als 20 % der wahren Zahl: 36 Bilder auf Weiss, 3 auf Schwarz.
+  - Koloniegrösse (Boxbreite / Bildbreite, Median pro Bild, gleiche Definition wie `box_median_rel`): Makrai 2.7 %, AGAR lower-res 5.2 %.
+- **Interpretation:**
+  - «Fehler steigt stark» bestätigt. «Die Spezies ist der Grund» **verworfen**: Die bekannten Spezies sind auf Makrai gleich schlecht wie die neuen.
+  - Der stärkste der geprüften Faktoren ist der Hintergrund, gemessen an denselben Platten – also kein Effekt unterschiedlicher Platten. Auf Weiss unterzählt das Modell massiv.
+  - Dazu kommen halb so grosse Kolonien (bei 384 px etwa 10 statt 20 Pixel) und ein Zahlbereich über dem Training. Ein Regressionsnetz extrapoliert nicht über die grösste gesehene Zahl hinaus.
+  - Label-Rauschen erklärt den Fehler nicht: Die 146 unabhängig annotierten Paare unterscheiden sich im Median um 1 Kolonie (Phase 0).
+  - Folgerung wie bei Cross-Domain: Das Modell gilt nur für die AGAR-Aufnahmesituation. Für einen Einsatz bräuchte es Trainingsbilder aus der Zielsituation (z.B. ein Teil der Makrai-Platten im Training, gruppiert nach Platten-Paaren) oder Augmentation von Hintergrund und Massstab.
+- **Grenzen:** Nur die Baseline, ein Seed. E16 (Dichtekarte) und E11 (beide Subsets) nicht getestet, ihre Checkpoints liegen auf Clariden. Makrai wurde nach einem anderen Protokoll annotiert.
+- **Nächster Schritt (optional, nur Auswertung):** `python -m cfu.evaluate --run E16_density_r50 --external makrai` und `--run E11_lowres_dark` auf Clariden.
+
+## Erklärbarkeit — Integrated Gradients gegen Grad-CAM, mit Sanity Check (E00_baseline), 15.12.2026
+<!-- explain:E00_baseline -->
+_(Entwurf Claude, 15.12.2026 – vom Team zu prüfen)_
+- **Warum:** Grad-CAM zeigt Regionen in 12×12 Zellen (32 px pro Zelle bei 384 px); eine Kolonie ist im Median rund 20 px gross. Ob das Netz auf einzelne Kolonien schaut, lässt sich damit kaum beantworten. Integrated Gradients (W07) gibt jedem Pixel einen Beitrag – eine Karte aus Punkten statt einer Heatmap –, und die Beiträge summieren sich zur Ausgabe, wie bei einer Zählung. Entscheid (Jeremy, 15.12.): IG zusätzlich zu Grad-CAM. Nicht gewählt: Saliency/SmoothGrad (keine Summeneigenschaft, unruhiger), LIME (Segmente grösser als Kolonien, stark abhängig von der Segmentierung).
+- **Hypothese:** IG legt deutlich mehr Attribution in die Kolonie-Boxen als Grad-CAM und deutlich mehr als dasselbe Netz mit Zufallsgewichten (Sanity Check nach Adebayo et al. 2018).
+- **Ausführung:** `python scripts/explain_baseline.py --run E00_baseline --images <agar_lowres_1024/images> --n 30 --steps 32` (CPU, rund 15 min). Bilder: vier vorab festgelegte aus der Fehleranalyse (16129, 13358, 15346, 15009) und 30 zufällige Val-Bilder, geschichtet nach Dichteklasse (Seed 42). IG mit stark verwischtem Vergleichsbild (Gauss, Radius 16), 32 Schritte, bei grossem Summenrest 64. Grad-CAM auf `layer4`. Mass: Anteil der positiven Attribution in den AGAR-Boxen im Verhältnis zu deren Flächenanteil (Lift, 1 = Zufall). Zufallsnetz: gleiche Architektur, zufällige Gewichte (Seed 0). Nur Val, kein Test. Dateien: `experiments/explainability/E00_baseline/` (summary.json, explanations_in_boxes.csv, gradcam_vs_ig.png).
+- **Resultat (Median über 34 Bilder):** Boxen bedecken 4.5 % des Bildes. Davon in den Boxen: Grad-CAM 7.0 % (Lift 1.39), IG 42.7 % (Lift 6.7). Zufallsnetz: Grad-CAM 5.0 % (Lift 1.11), IG 5.8 % (Lift 1.23). IG vor Grad-CAM und trainiert vor Zufall bei 34 von 34 Bildern (Wilcoxon p ≈ 1e-10). Rangkorrelation der Karten trainiert gegen Zufall: Grad-CAM 0.20, IG 0.72. IG-Summenrest im Median 2.3 % der Ausgabedifferenz, bei 4 Bildern über 5 % (max. 20 %).
+- **Interpretation:**
+  - Hypothese bestätigt: Die Baseline schaut auf die Kolonien, und das ist gelernt – das Zufallsnetz liegt auf Zufallsniveau.
+  - Grad-CAM ist für diese Aufgabe zu grob: Es zeigt, dass das Netz die Schale nutzt, nicht welche Kolonie.
+  - Der Sanity Check zeigt eine Schwäche von IG: Die Rangfolge der Pixel ist beim Zufallsnetz ähnlich (0.72), weil «Bild minus verwischtes Bild» an allen Kanten gross ist (Schalenrand, Schrift, Kolonien). Eine IG-Karte muss gemessen und mit einem Zufallsnetz verglichen werden, nicht nur angeschaut.
+  - Fehlerfälle: Bei 15009 und 15844 bilden die 47 bzw. 43 AGAR-Boxen 15 bzw. 16 Gruppen sich überlappender Boxen (IoU > 0.1). Das Netz sagt 16 bzw. 17 voraus, und IG markiert die sichtbaren Flecken. Das Netz zählt Flecken, die Annotation Teilkolonien; ob diese echt sind, lässt sich am Bild nicht entscheiden. Bei der dichten Mischkultur 15346 (104 → 74) tragen viele der kleinsten Kolonien kaum Attribution – passend zur Unterzählung dichter Platten.
+- **Grenzen:** Ein Modell, ein Seed, 34 Bilder. Die Boxen sind nur eine Näherung für «richtig hinschauen».
+
+## Integrationsnachtrag 15.12.2026 — Zusammenführung für die Abgabe
+<!-- nachtrag:integration-15-12 -->
+_(Claude, 15.12.2026 – vom Team zu prüfen)_
+- **Branch `abgabe/integration`:** `feat/abgabe-fazit` (Josip, 15.12.) und `feat/abgabe-audit` (Katharina, 14.12.) zusammengeführt, dazu `feat/docs-cleanup` (Josip, 09.12.; war in keinem der beiden enthalten – das Journal verwies schon auf `include_smoke`). Aus `exp/E02_res224` zusätzlich `scripts/compare_resolution.py`, das die Dateien in `experiments/comparisons/E00_vs_E02_res224/` erzeugt hat. Nicht übernommen: `jeremynathan/sandbox` (Mac-Studio-Test).
+- **Notebook:** Katharinas angehängte Abschnitte an die passenden Stellen verschoben (Modellgrösse/Aufwand und Bootstrap über Petrischalen → Teil 9, Colab-Wiederholungen → Teile 9/10, Untergruppen → Teil 11, SmallCNN-Gegenprobe → Teil 13). Neu: absolute Zahlen pro Spezies und Split mit ECDF (Teil 3), externer Test Makrai (Teil 12), IG mit Sanity Check (Teil 13).
+- **Code:** `cfu.evaluate.load_run` setzt beim Laden eines Checkpoints `pretrained = False` (sonst würden vorher die ImageNet-Gewichte heruntergeladen; die geladenen Gewichte sind identisch). Makrai-Vorhersagen enthalten Kamera und Platten-Paar. Neu: `scripts/explain_baseline.py`, `scripts/mac/run_batch_mps.sh`.
+- **Keine** neue Testauswertung, keine Änderung der Modellwahl.

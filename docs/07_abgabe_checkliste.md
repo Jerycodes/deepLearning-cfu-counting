@@ -19,9 +19,10 @@ Die beiden Smoke-Einträge (`baseline_smoke_smoke`, `E00_baseline_smoke`) brauch
 
 ## 2. Entscheide der Gruppe
 
-- [ ] **Makrai:** im Notebook als «nicht durchgeführt» begründet (Teil 0, 12, 15). Wenn doch gewünscht: nur Auswertung,
-      kein Training – `python -m cfu.evaluate --run E16_density_r50 --external makrai` (und `E11_lowres_dark`) auf CSCS,
-      weil dort die Checkpoints liegen; vorher Makrai-Daten bereitstellen. Danach Teil 12/15 und Journal ergänzen.
+- [x] **Makrai** (15.12.): externer Test mit der Baseline `E00_baseline` (Notebook Teil 12, Journal «Externer Test»). Optional, nur
+      Auswertung auf CSCS: `python -m cfu.evaluate --run E16_density_r50 --external makrai` (und `E11_lowres_dark`).
+- [ ] **Batchgrösse (E17_bs16, E17_bs64):** letzter fehlender Faktor der Parameterstudie. Entweder Welle 5 auf Clariden
+      (`configs/queues/wave5.txt`) oder auf einem Mac mit Apple-GPU: `scripts/mac/run_batch_mps.sh` (mit Referenzlauf auf demselben Gerät).
 - [ ] **Optionale Nachläufe (Training, nur gemeinsam auf CSCS):**
       E11 mit 20 statt 15 Epochen (dann ändert E11 nur einen Faktor);
       E10 mit mehr Epochen (beste Epoche war 20/20). Beides ist für die Abgabe nicht zwingend – die Einschränkung
@@ -29,6 +30,9 @@ Die beiden Smoke-Einträge (`baseline_smoke_smoke`, `E00_baseline_smoke`) brauch
 - [ ] Rollen und GitHub-Namen in der Team-Tabelle (`README.md`).
 
 ## 3. Zusammenführen (Reihenfolge)
+
+**Stand 15.12.:** Alle Gruppen-Branches sind in `abgabe/integration` zusammengeführt (Journal «Integrationsnachtrag 15.12.»).
+Statt der einzelnen PRs unten genügt: PR `abgabe/integration` → `dev`, prüfen, dann `dev` → `main`.
 
 1. [ ] PR #1 `JJ/exp-E00-baseline` → `dev` (Läufe, Journal, Notebook)
 2. [ ] PR #2 `feat/docs-cleanup` → `dev` (Doku, `RESULTS.md`)
