@@ -28,6 +28,14 @@ Erklärbarkeit, Fazit) und als Quelle für zwei Hypothesen, die wir an den AGAR-
 - Obergrenze: bis etwa 100 Kolonien zählbar, 100 ist schon knapp. Darüber wird die Platte halbiert oder geviertelt und
   hochgerechnet (×2, ×4) – das ist ungenauer. Ab einer gewissen Dichte ist eine Platte unzählbar.
 
+## Warum ein automatischer Zähler nützlich wäre
+
+- **Zeit:** Das Zählen kostet je nach Versuch einen ganzen oder zwei ganze Arbeitstage.
+- **Platten verändern sich:** Wer nicht fertig wird, stellt die Platten zurück in den Kühlraum. Dort können sie
+  weiterwachsen, die Kolonien werden grösser – das erschwert das Zählen später (mehr verwachsene Kolonien).
+- **Dokumentation:** Ein Foto ist schnell gemacht und hält den Zustand der Platte fest; gezählt werden kann danach am Bild.
+- **Genauigkeit:** weniger Zählfehler als beim Zählen von Hand – wenn das Modell gut genug ist.
+
 ## Warum Zählfehler teuer sind
 
 - Jeder Fehler wird mit dem Verdünnungsfaktor multipliziert. Beispiel 1:1000-Verdünnung: 1 Kolonie entspricht 1'000 KBE,
@@ -50,7 +58,8 @@ Erklärbarkeit, Fazit) und als Quelle für zwei Hypothesen, die wir an den AGAR-
 
 | Aus der Laborpraxis | Im Projekt |
 |---|---|
-| 10–30 min pro Platte mit 10–100 Kolonien, Hunderte Platten | Nutzen: ein Modell zählt eine Platte in Millisekunden |
+| 10–30 min pro Platte mit 10–100 Kolonien, Hunderte Platten, ein bis zwei Arbeitstage | Nutzen: ein Modell zählt eine Platte in Millisekunden |
+| Platten wachsen im Kühlraum weiter | Foto sofort nach der Bebrütung, Zählung am Bild – der Zustand bleibt dokumentiert |
 | Fehler × Verdünnungsfaktor, wenige Kolonien am kritischsten | relative Metriken (sMAPE, ±3 Kolonien bzw. ±10 %) und der Fehler bei 1–10 Kolonien zählen |
 | zwei Kolonien sehen aus wie eine | Hauptfehler der Baseline: sie zählt Klumpen (Teil 11); die Dichtekarte setzt dort an |
 | bewegliche Bakterien verwachsen | *B. subtilis* ist die schwierigste Spezies |
