@@ -63,7 +63,8 @@ def evaluate_table(cfg: dict, model, table: pd.DataFrame, device, label: str) ->
     y_t, y_p, idx, _ = predict(model, loader, device)
     target = cfg["data"].get("target", "log1p")
     tab = table.reset_index(drop=True).iloc[idx]
-    cols = [c for c in ["image_id", "source", "subset", "species", "background", "count_class", "density_bin", "dish_group"] if c in tab.columns]
+    cols = [c for c in ["image_id", "source", "subset", "species", "background", "count_class", "density_bin", "dish_group",
+                        "camera", "pair_id"] if c in tab.columns]  # camera/pair_id nur bei externen Daten (Makrai)
     df = tab[cols].copy()
     df["y_true"] = to_counts(y_t, target)
     df["y_pred"] = to_counts(y_p, target)
@@ -136,7 +137,8 @@ def main(argv=None):
 
 def _write_eval_json(path: Path, m: dict, args, cfg: dict):
     with open(path, "w") as f:
-        json.dump({"run": args.run, "split": args.split, "subsets": args.subsets or cfg["data"].get("subsets"),
+        # Bei externen Daten gibt es keinen AGAR-Split; «subsets» nennt dann die Trainings-Subsets des Modells
+        json.dump({"run": args.run, "split": None if args.external else args.split, "subsets": args.subsets or cfg["data"].get("subsets"),
                    "external": args.external, "date": now_str(), "git_commit": git_commit(), "metrics": m}, f, indent=2)
 
 
