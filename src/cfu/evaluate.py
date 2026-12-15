@@ -27,20 +27,29 @@ from cfu.models import build_model
 from cfu.utils import get_device, git_commit, now_str
 
 
+def find_checkpoint(run: str) -> Path | None:
+    """Checkpoint eines Laufs: erst im Run-Ordner, dann unter checkpoint_root. None, wenn keiner da ist
+    (Checkpoints sind nicht im Git, sie liegen dort, wo trainiert wurde)."""
+    ckpt = repo_root() / "experiments" / "runs" / run / "checkpoints" / "best.pt"
+    if ckpt.exists():
+        return ckpt
+    try:
+        from cfu.paths import get_path
+
+        alt = get_path("checkpoint_root") / run / "best.pt"
+    except Exception:
+        return None
+    return alt if alt.exists() else None
+
+
 def load_run(run: str, device=None):
     run_dir = repo_root() / "experiments" / "runs" / run
     cfg = load_yaml(run_dir / "config.yaml")
     device = device or get_device()
     model = build_model(cfg).to(device)
-    ckpt = run_dir / "checkpoints" / "best.pt"
-    if not ckpt.exists():
-        from cfu.paths import get_path
-
-        alt = get_path("checkpoint_root") / run / "best.pt"
-        if alt.exists():
-            ckpt = alt
-        else:
-            raise FileNotFoundError(f"Kein Checkpoint für {run}: {ckpt} (auch nicht unter checkpoint_root)")
+    ckpt = find_checkpoint(run)
+    if ckpt is None:
+        raise FileNotFoundError(f"Kein Checkpoint für {run}: weder in {run_dir / 'checkpoints'} noch unter checkpoint_root")
     model.load_state_dict(torch.load(ckpt, map_location=device, weights_only=True))
     return cfg, model, run_dir, device
 
