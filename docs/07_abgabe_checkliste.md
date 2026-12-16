@@ -19,8 +19,8 @@ Die beiden Smoke-Einträge (`baseline_smoke_smoke`, `E00_baseline_smoke`) brauch
 
 ## 2. Entscheide der Gruppe
 
-- [x] **Makrai** (15.12.): externer Test mit der Baseline `E00_baseline` (Notebook Teil 12, Journal «Externer Test»). Optional, nur
-      Auswertung auf CSCS: `python -m cfu.evaluate --run E16_density_r50 --external makrai` (und `E11_lowres_dark`).
+- [x] **Makrai** (15.12.): externer Test mit der Baseline `E00_baseline` (Notebook Teil 12, Journal «Externer Test»). Mit dem finalen
+      Modelltyp am 16.12. nachgeholt (siehe unten).
 - [x] **Batchgrösse (E17_bs16, E17_bs64):** erledigt 16.12. (Notebook Teil 10, Journal «E17 Batchgrösse – Auswertung»). Gerechnet auf dem Mac Studio mit je drei
       Seeds und eigener Referenz auf demselben Gerät – drei Aufträge unter Actions > Mac Studio, Branch `abgabe/integration`:
       `bash scripts/mac/seeds.sh E00_baseline E00_baseline_studio`, `… E17_bs16 E17_bs16_studio`, `… E17_bs64 E17_bs64_studio`.
@@ -31,9 +31,10 @@ Die beiden Smoke-Einträge (`baseline_smoke_smoke`, `E00_baseline_smoke`) brauch
       steht bereits ehrlich im Journal.
 - [ ] Rollen und GitHub-Namen in der Team-Tabelle (`README.md`).
 
-- [ ] **Makrai auch mit E16 und E11** (nur Auswertung, Josip auf Clariden, Code-Stand `abgabe/integration`):
-      `python -m cfu.evaluate --run E16_density_r50 --external makrai` und `--run E11_lowres_dark`, mit `CFU_MAKRAI_ROOT`
-      auf den Ordner `makrai_prep`. Seit 16.12. stimmt die wahre Zahl auch für das Dichtekarten-Modell (`cfu.evaluate.true_counts`).
+- [x] **Makrai mit dem finalen Modelltyp** (16.12.): statt auf Clariden auf dem Mac Studio – E16 dort neu trainiert
+      (`E16_density_r50_studio`) und mit den drei Studio-Baselines ausgewertet (`bash scripts/mac/makrai_studio.sh`; Notebook Teil 12,
+      Nachtrag; Journal «Externer Test — Makrai mit E16 (Studio)»). E16 überträgt sich schlechter als die Baseline. E11 nicht ausgewertet
+      (dark-Bilder fehlen auf dem Studio) – für die Abgabe nicht nötig.
 - [ ] **README-Team:** Beiträge bestätigen, Stirlings Beitrag ergänzen, Hinweis «Vorschlag … zu bestätigen» entfernen.
 - [ ] **KI-Nutzung:** Entscheid der Gruppe, ob sie in den Quellen (Notebook Teil 15) steht.
 

@@ -93,13 +93,13 @@ Erklärbarkeit, Fazit) und als Quelle für zwei Hypothesen, die wir an den AGAR-
 |---|---|
 | 10–30 min pro Platte mit 10–100 Kolonien, Hunderte Platten, ein bis zwei Arbeitstage | Nutzen: ein Modell zählt eine Platte in Millisekunden |
 | Platten wachsen im Kühlraum weiter | Foto sofort nach der Bebrütung, Zählung am Bild – der Zustand bleibt dokumentiert |
-| Fehler × Verdünnungsfaktor, wenige Kolonien am kritischsten | relative Metriken (sMAPE, ±3 Kolonien bzw. ±10 %) und der Fehler bei 1–10 Kolonien zählen |
+| Fehler × Verdünnungsfaktor, wenige Kolonien am kritischsten | relative Metriken (sMAPE, ±3 Kolonien bzw. ±10 %) und der Fehler bei 1–10 Kolonien zählen; Makrai: genau dort versagt die Dichtekarte am stärksten, sie meldet auf 10 von 39 dünnen Platten null (Teil 12) |
 | zwei Kolonien sehen aus wie eine | Hauptfehler der Baseline: sie zählt Klumpen (Teil 11); die Dichtekarte setzt dort an |
 | bewegliche Bakterien verwachsen | *B. subtilis* ist die schwierigste Spezies |
 | Nährboden, Aussehen; Hintergrund je nach Kolonie hell oder dunkel – nur der besseren Sicht wegen, zählbar bleibt die Platte | Makrai: Die Annotation derselben Platte ist auf Schwarz und Weiss praktisch gleich, das Modell versagt aber auf Weiss → Grenze des Modells, nicht der Bilder; ein robustes Modell müsste beide Hintergründe können |
 | Luftblase oder Kontamination mitgezählt | geprüft: Platten mit Defekt- oder Kontaminationsboxen werden bei 1–10 Kolonien überzählt (Teil 11) |
 | Kolonien am Rand | geprüft (Näherung): nur die Baseline zeigt auf dünnen Platten einen schwachen Effekt (Teil 11) |
-| sehr kleine Kolonien | Auflösung: 224 px schlechter als 384 px; Makrai-Kolonien halb so gross |
+| sehr kleine Kolonien | Auflösung: 224 px schlechter als 384 px; Makrai-Kolonien halb so gross – erklärt das Unterzählen der Dichtekarte auf Makrai aber nicht (auf AGAR zählt sie auch kleine Kolonien richtig) |
 | über 100 Kolonien: halbieren, vierteln, unzählbar | auch für die Modelle der schwierigste Bereich (>100 stark unterzählt) |
 | Punkt mit dem Stift auf jede gezählte Kolonie | Dichtekarte und Integrated Gradients zeigen ebenfalls Punkte – so liesse sich eine Zählung prüfen |
 | Precision, Recall, F1 | vorhanden für Entscheide (leer? Dichteklasse?); pro Kolonie bräuchte es Punkte → Peaks der Dichtekarte mit den Boxen abgleichen (offen) |

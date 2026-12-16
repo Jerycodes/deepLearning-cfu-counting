@@ -10,6 +10,7 @@ Läufe mit Endung `_s7`/`_s123` sind Seed-Wiederholungen; einzelne gute Seeds si
 
 | run | arch | pretrained | freeze_backbone | input_size | target | loss | augment | lr | batch_size | best_epoch | epochs_run | val_mae | val_rmse | val_smape | val_r2 | minutes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E16_density_r50_studio | resnet50_density | True | False | 384 | density | density | True | 3e-04 | 32 | 20 | 20 | 0.987 | 2.745 | 15.116 | 0.980 | 7.300 |
 | E16_density_r50_s7 | resnet50_density | True | False | 384 | density | density | True | 3e-04 | 32 | 20 | 20 | 0.991 | 2.740 | 11.071 | 0.980 | 1.700 |
 | E16_density_r50 | resnet50_density | True | False | 384 | density | density | True | 3e-04 | 32 | 20 | 20 | 1.015 | 2.691 | 14.889 | 0.980 | 1.800 |
 | E13_resnet50 | resnet50 | True | False | 384 | log1p | l1 | True | 3e-04 | 32 | 20 | 20 | 1.193 | 2.603 | 11.971 | 0.982 | 1.800 |

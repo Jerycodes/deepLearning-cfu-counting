@@ -56,12 +56,16 @@ wie stark, und warum? Jedes Experiment hat eine Hypothese, jedes Resultat steht 
   bleiben in `results.csv`, werden aber von `cfu.analysis.results_table` ausgeblendet.
 - **Infrastruktur:** CSCS (Clariden) und Colab; Branch-Modell main/dev/exp/feat/sandbox (`CONTRIBUTING.md`);
   CI-Tests mit synthetischem Mini-AGAR (`tests/`).
-- **Nachtrag 15.12.2026:** Makrai-Test mit der Baseline E00 durchgeführt (Hintergrund ist der grösste Faktor, nicht die
-  Spezies); Integrated Gradients mit Sanity Check als zweite Erklärmethode; alle Gruppen-Branches in `abgabe/integration`.
+- **Nachtrag 15.12.2026:** Makrai-Test mit der Baseline E00 durchgeführt (Hintergrund ist der grösste Faktor, die Spezies
+  nicht der Hauptgrund); Integrated Gradients mit Sanity Check als zweite Erklärmethode; alle Gruppen-Branches in `abgabe/integration`.
 - **Nachtrag 16.12.2026:** Batchgrösse (E17) auf Mac Studio (3 Seeds) und MacBook gerechnet – im Bereich 16–64 kein messbarer
   Effekt; Läufe heissen `*_studio` / `*_mps`, Vergleich nur mit der Referenz vom selben Gerät.
-- **Noch offen (Abgabe 23.12.2026, 12:00):** Interpretations-Entwürfe im Journal prüfen; Makrai auch mit E16/E11 (Clariden);
-  PR `abgabe/integration` → `dev` → `main`; Repo öffentlich machen, falls GitHub-Link abgegeben wird.
+- **Nachtrag 16.12.2026 (Makrai mit E16):** E16 auf dem Mac Studio neu trainiert (`E16_density_r50_studio`, Val 0.99 wie auf
+  Clariden) und auf Makrai ausgewertet: Die Dichtekarte überträgt sich schlechter als die Baseline (sMAPE 57 % gegenüber 41–48 %,
+  drei Studio-Seeds), vor allem bei 1–10 und über 225 Kolonien. Hintergrund bleibt der robusteste Faktor; der Spezies-Befund vom
+  15.12. gilt nur abgeschwächt (nicht der Hauptgrund). Finale Modellwahl unverändert.
+- **Noch offen (Abgabe 23.12.2026, 12:00):** Interpretations-Entwürfe im Journal prüfen; PR `abgabe/integration` → `dev` → `main`;
+  Repo öffentlich machen, falls GitHub-Link abgegeben wird.
 
 ## Regeln, die Claude einhalten muss
 

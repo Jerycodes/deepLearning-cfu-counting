@@ -33,8 +33,9 @@ Projekt im Modul *Deep Learning* · FHNW BSc Business Artificial Intelligence ·
 - **Finales Modell:** Dichtekarten-Netz mit ResNet50-Encoder (`E16_density_r50`), vor dem Test nur anhand von Val gewählt.
 - **Einmaliger Test** auf 1'012 ungesehenen Bildern (`experiments/final_test/`). Test und Val liegen in ähnlicher Grössenordnung; das allein beweist keine Abwesenheit von Selektionsbias.
 - **Grenzen:** gilt für die Kamera, auf der trainiert wurde; sehr dichte Platten (> 100 Kolonien) werden unterzählt. Auf Handyfotos aus einem
-  anderen Labor (Makrai et al. 2023) steigt der relative Fehler der Baseline von 14 % auf 55 % – vor allem wegen des Hintergrunds, nicht
-  wegen neuer Spezies. Details im Notebook, Teil 12.
+  anderen Labor (Makrai et al. 2023) steigt der relative Fehler der Baseline von 12–15 % auf 41–55 % (vier Läufe) – vor allem wegen des
+  Hintergrunds, nicht in erster Linie wegen neuer Spezies. Das Dichtekarten-Modell überträgt sich dort noch schlechter (57 %) und meldet bei
+  manchen Platten mit wenigen Kolonien null. Details im Notebook, Teil 12.
 
 <p align="center">
   <img src="experiments/runs/E16_density_r50/plots/pred_vs_true.png" width="420" alt="Vorhersage vs. Wahrheit, E16 (Validierung)">
