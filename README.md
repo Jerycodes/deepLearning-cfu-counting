@@ -41,6 +41,15 @@ Projekt im Modul *Deep Learning* · FHNW BSc Business Artificial Intelligence ·
   <img src="experiments/runs/E16_density_r50/plots/learning_curves.png" width="420" alt="Lernkurven E16">
 </p>
 
+### 🔬 Wohin schaut das Netz?
+
+<p align="center"><img src="experiments/gradcam/gradcam_E00_E16.png" width="860" alt="Grad-CAM der Baseline (oben) und Dichtekarte von E16 (unten) auf vier schwierigen Val-Bildern"></p>
+
+**Oben:** Grad-CAM der ResNet18-Baseline – breite Aktivierung über die Schale, dazu ein fester Hotspot oben rechts *ausserhalb*
+der Schale. **Unten:** Die Dichtekarte des finalen Modells – jede Kolonie ein eigener Fleck, Rand und Hintergrund bleiben leer.
+So sieht man, *wo* das Modell zählt, nicht nur *wie viel*. Integrated Gradients zeigt zusätzlich, dass auch die Baseline auf die
+Kolonien schaut – Grad-CAM ist dafür zu grob (Notebook, Teil 13).
+
 ---
 
 ## 🎯 Worum es geht
