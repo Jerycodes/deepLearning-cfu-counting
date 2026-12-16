@@ -31,7 +31,7 @@ Projekt im Modul *Deep Learning* · FHNW BSc Business Artificial Intelligence ·
 </table>
 
 - **Finales Modell:** Dichtekarten-Netz mit ResNet50-Encoder (`E16_density_r50`), vor dem Test nur anhand von Val gewählt.
-- **Einmaliger Test** auf 1'012 ungesehenen Bildern (`experiments/final_test/`). Test liegt auf Val-Niveau → keine Überanpassung an die Modellwahl.
+- **Einmaliger Test** auf 1'012 ungesehenen Bildern (`experiments/final_test/`). Test und Val liegen in ähnlicher Grössenordnung; das allein beweist keine Abwesenheit von Selektionsbias.
 - **Grenzen:** gilt für die Kamera, auf der trainiert wurde; sehr dichte Platten (> 100 Kolonien) werden unterzählt. Auf Handyfotos aus einem
   anderen Labor (Makrai et al. 2023) steigt der relative Fehler der Baseline von 14 % auf 55 % – vor allem wegen des Hintergrunds, nicht
   wegen neuer Spezies. Details im Notebook, Teil 12.
@@ -82,13 +82,13 @@ ResNet18-Baseline, eigenes **SmallCNN** und ein eigenes **Dichtekarten-Netz**, d
 <td valign="top">
 
 ### 🧪 Experimente
-E00–E16: Auflösung, Augmentation, Vortraining, Loss, Zielvariable, Lernrate, Backbone, Subsets – je **ein Faktor**, mehrere Seeds. Batchgrösse (E17) folgt.
+E00–E16: Auflösung, Augmentation, Vortraining, Loss, Zielvariable, Lernrate, Backbone, Subsets – gezielte Faktorvergleiche und gesonderte Modellvergleiche, mehrere Seeds. Batchgrösse (E17) folgt.
 
 </td>
 <td valign="top">
 
 ### 🩺 Fehleranalyse
-Fehler nach Dichte und Spezies, schlechteste Bilder am Bild geprüft, Grad-CAM und Integrated Gradients mit Sanity Check zur Frage: *Wohin schaut das Netz?*
+Fehler nach Dichte und Spezies, geprüfte Fehlerbilder, Hypothesen aus der Laborpraxis, **Grad-CAM, Integrated Gradients (mit Sanity Check) und Occlusion** zur Frage: *Wohin schaut das Netz?*
 
 </td>
 <td valign="top">
@@ -109,6 +109,7 @@ Einmaliger Test, Cross-Domain zwischen zwei Kameras, gemischtes Training und ext
 | 📓 | **Abgabe-Notebook** – Daten → Split → Modelle → Experimente → Fehler → Generalisierung → Fazit | [`notebooks/cfu_counting.ipynb`](notebooks/cfu_counting.ipynb) |
 | 📒 | **Experimentierjournal** – Hypothese, Setup, Resultat und Interpretation pro Lauf | [`experiments/JOURNAL.md`](experiments/JOURNAL.md) |
 | 📈 | **Resultate** – alle Läufe, Seed-Streuung, andere Protokolle | [`experiments/RESULTS.md`](experiments/RESULTS.md) |
+| 🔬 | **Erweiterte Erklärungen** – Methodenvergleich, Untergruppen und Schalen-Bootstrap | [`experiments/extended_bonus/`](experiments/extended_bonus/) |
 | 📁 | **Läufe** – Config, Lernkurven, Vorhersagen, HTML-Report pro Lauf | [`experiments/runs/`](experiments/runs/) |
 | 📚 | **Hintergrund** – Datensatz, Split-Strategie, Protokoll, Infrastruktur | [`docs/`](docs/) |
 
@@ -199,8 +200,8 @@ tests/              Smoke-Tests mit synthetischem Mini-AGAR
 <table>
 <tr>
 <td align="center" width="25%"><a href="https://github.com/Jerycodes"><img src="https://github.com/Jerycodes.png?size=100" width="80" alt=""><br><b>Jeremy Nathan</b></a><br><sub>@Jerycodes</sub></td>
-<td align="center" width="25%"><a href="https://github.com/KatharinaHagen"><img src="https://github.com/KatharinaHagen.png?size=100" width="80" alt=""><br><b>Katharina Hagen</b></a><br><sub>@KatharinaHagen</sub></td>
-<td align="center" width="25%"><a href="https://github.com/st1rl1ng"><img src="https://github.com/st1rl1ng.png?size=100" width="80" alt=""><br><b>Stirling Mullholand</b></a><br><sub>@st1rl1ng</sub></td>
+<td align="center" width="25%"><b>Katharina Hagen</b><br><sub>Colab-Vergleiche und erweiterte Erklärungen</sub></td>
+<td align="center" width="25%"><b>Stirling Mullholand</b></td>
 <td align="center" width="25%"><a href="https://github.com/JJukic"><img src="https://github.com/JJukic.png?size=100" width="80" alt=""><br><b>Josip Jukic</b></a><br><sub>@JJukic</sub></td>
 </tr>
 </table>

@@ -1,0 +1,37 @@
+VERGLEICH UND ZUSAMMENFÜHRUNG DER ABGABEBRANCHES – 15.12.2026
+
+Verglichen:
+- Eigener Prüfstand feat/abgabe-audit: 13cdd1771b5c98219b766cc013a8f5452272e955
+- Josips feat/abgabe-fazit: 4e6e22f (15.12.2026)
+- Gemeinsamer Ausgangsstand: b432b09. Ein grosser Teil der Inhalte war bereits gemeinsam.
+
+JOSIPS NEUE ERGÄNZUNGEN ÜBERNOMMEN
+- Vier neue Commits: ausführliche Imbalancen-Diskussion, Abgleich der internen Doku mit offiziellem PDF,
+  inhaltlich formuliertes Notebook ohne Raster-/Punkteverweise, neu gegliedertes README mit Navigation und Team.
+- Alle Zellen aus seinem Notebook bleiben erhalten.
+- Verteilungsangaben gegen den AGAR-Index geprüft: 4686 nutzbare lower-res-Bilder, Median 11, Maximum 225,
+  21 Bilder mit mehr als 100 Kolonien, B. subtilis 95. Angaben stimmen.
+
+EIGENE ERGÄNZUNGEN ERHALTEN
+- E02_res224 als unabhängiger Colab-Auflösungsvergleich.
+- E08_small_cnn_katharina als unabhängiger Lauf neben E08_small_cnn; CSV-Autorenfelder unverändert
+  (Gruppenlauf: Jeremy, Colab-Zusatzlauf: Katharina). Der Redaktionsbranch gehört Josip.
+- Korrigierte Grad-CAM-Karten, Integrated Gradients mit Baselinevergleich, Occlusion mit zwei Füllwerten,
+  Untergruppenanalyse und Bootstrap über ganze Schalen.
+- Codekorrekturen, technische Prüfungen und reproduzierbare Paket-Erstellung.
+
+DOPPELUNGEN UND WIDERSPRÜCHE BEREINIGT
+- Keine doppelte Hauptstruktur: ein gemeinsamer Hauptteil 0–15, spezifische Zusatzanalysen als Anhang A–D.
+- Rasterabgleich intern in docs, keine Punkte-/Rasterbezüge im Abgabe-Notebook.
+- README-Gestaltung von Josip plus Navigation zu den zusätzlichen Analysen; Katharinas Name korrigiert.
+- Starke Behauptungen zu Selektionsbias und Oversampling vorsichtiger formuliert; unbelegte Ursachen bleiben Hypothesen.
+- Historische offene Arbeitsschritte nicht als aktueller Zustand ausgegeben.
+
+DATENERHALT GEPRÜFT
+- Alle 35 Ergebniszeilen aus Josips Stand vollständig und unverändert vorhanden; dazu zwei unabhängige Colab-Läufe.
+- Gruppen-Run-Artefakte, finale Testergebnisse und Split-Dateien gegenüber seinem Stand unverändert.
+- Keine neue Modelloptimierung und keine erneute Testset-Auswertung.
+
+VOR DER ENDGÜLTIGEN ABGABE
+Gruppenreview und vollständiger Notebook-Neulauf auf der Zielumgebung bleiben erforderlich.
+Ein aktualisiertes gemeinsames Entwurfspaket wird separat erzeugt; der Merge erfolgt auf dem Prüfbranch, nicht direkt auf main.

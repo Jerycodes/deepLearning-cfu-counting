@@ -59,7 +59,7 @@ Abgeglichen am 15.12.2026 mit dem offiziellen PDF (vorher nur aus den Folien Woc
 
 **Ergebnis des Abgleichs:** Gegenüber der bisherigen Liste neu bzw. präziser im PDF: Punktgewichte (Datensatzanalyse und
 eigenes Modell je 15), «Sensitivität, Spezifität» bei den Metriken (abgedeckt), «Umsetzung im Code» bei der Augmentation
-(abgedeckt), «Batchgrösse» bei den Parameterstudien (**offen: E17**), «Trainingskurven» beim Vergleich (abgedeckt).
+(abgedeckt), «Batchgrösse» als Beispiel bei den Parameterstudien (**E17 geplant; weitere Faktorstudien sind bereits durchgeführt**), «Trainingskurven» beim Vergleich (abgedeckt).
 
 ## Anspruch: Note 6 – was über «alles abgedeckt» hinausgeht
 

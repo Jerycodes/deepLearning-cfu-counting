@@ -923,3 +923,6 @@ _(Entwurf Claude, 15.12.2026 – vom Team zu prüfen)_
 - **Artefakte:** `experiments/runs/E17_bs16_studio_s123/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
 - **Nächster Schritt:** _(ausfüllen)_
+
+## Gemeinsamer Abgabestand – 15.12.2026
+Josips neue redaktionelle Änderungen von feat/abgabe-fazit (4e6e22f) mit Katharinas Prüfstand zusammengeführt. Alle Gruppenresultate und beide unabhängigen Zusatzläufe bleiben erhalten. Ein Hauptteil und Anhänge A–D; keine neue Modellwahl und kein erneuter finaler Test. Vergleich und Datenerhalt unter docs/VERGLEICH_ABGABE_BRANCHES_20261215.txt dokumentiert.
