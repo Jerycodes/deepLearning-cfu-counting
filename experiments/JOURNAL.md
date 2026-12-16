@@ -976,3 +976,11 @@ _(Claude, 16.12.2026 – vom Team zu prüfen)_
 - **Frist:** Der Dozent hat die Abgabe auf Mittwoch, 23.12.2026, 12:00 verschoben (vorher 18.12.). Plan: Review bis Fr 18.12., Notebook-Neulauf auf Clariden Mo 21.12., Abgabe Di 22.12.
 - **Code:** `cfu.evaluate.true_counts` – beim Dichtekarten-Ziel kommt die wahre Zahl aus der Tabelle (`n_colonies`). Grund: Die Zielkarte entsteht aus den AGAR-Boxen; für Makrai gibt es keine, ihre Summe wäre 0 gewesen. Für AGAR ändert sich nichts (die Kartensumme ist dort per Konstruktion gleich `n_colonies`). Test in `tests/test_density.py`.
 - **Geplant (nur Auswertung, kein Training):** Makrai auch mit dem finalen Modell `E16_density_r50` und dem gemischt trainierten `E11_lowres_dark` (Checkpoints auf Clariden). Frage: Überträgt sich das lokal zählende bzw. auf zwei Kameras trainierte Modell besser auf Handyfotos als die Baseline?
+
+## Plan 16.12.2026 — Finales Modell auf dem Mac Studio neu trainiert, Makrai mit dem finalen Modelltyp
+<!-- plan:makrai-studio -->
+_(Entwurf Claude, 16.12.2026 – vom Team zu prüfen)_
+- **Warum:** Der externe Test lief bisher nur mit der Baseline. Die Checkpoints des finalen Modells E16 liegen auf Clariden; damit niemand zusätzlich etwas tun muss, trainiert der Mac Studio den finalen Modelltyp einmal neu (`E16_density_r50_studio`, Seed 42, gleiche Config) und wertet Makrai mit diesem Modell und den drei Studio-Baselines aus – alles vom selben Gerät (`scripts/mac/makrai_studio.sh`).
+- **Hypothesen:** (1) Replikation: Auch auf dem Studio liegt die Dichtekarte auf Val deutlich unter der Studio-Baseline (Clariden: 1.02 gegenüber 1.50). (2) Makrai: Das lokal zählende Modell überträgt sich etwas besser (wie im Cross-Domain-Test, E16 auf dark 23.1 statt 27.9), der Hintergrund-Effekt bleibt aber, weil auch E16 nur AGAR-Aufnahmen gesehen hat.
+- **Regeln:** Kein AGAR-Testset, keine neue Modellwahl; das finale Modell bleibt `E16_density_r50` (Clariden). E11 wird nicht ausgewertet (dark-Bilder fehlen auf dem Studio).
+- **Daten-Aufbereitung Makrai:** `scripts/prepare_makrai.py` (Oktober, bisher nur lokal) ist jetzt im Repo.
