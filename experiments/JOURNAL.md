@@ -984,3 +984,13 @@ _(Entwurf Claude, 16.12.2026 – vom Team zu prüfen)_
 - **Hypothesen:** (1) Replikation: Auch auf dem Studio liegt die Dichtekarte auf Val deutlich unter der Studio-Baseline (Clariden: 1.02 gegenüber 1.50). (2) Makrai: Das lokal zählende Modell überträgt sich etwas besser (wie im Cross-Domain-Test, E16 auf dark 23.1 statt 27.9), der Hintergrund-Effekt bleibt aber, weil auch E16 nur AGAR-Aufnahmen gesehen hat.
 - **Regeln:** Kein AGAR-Testset, keine neue Modellwahl; das finale Modell bleibt `E16_density_r50` (Clariden). E11 wird nicht ausgewertet (dark-Bilder fehlen auf dem Studio).
 - **Daten-Aufbereitung Makrai:** `scripts/prepare_makrai.py` (Oktober, bisher nur lokal) ist jetzt im Repo.
+
+## E16_density_r50_studio — Dichtekarte mit ResNet50-Encoder (Kombination der zwei stärksten Befunde)
+<!-- run:E16_density_r50_studio -->
+- **Datum / Autor:** 2026-12-16 12:21 / Jeremy  (Git 6acfd44)
+- **Hypothese / Warum:** Welle 2: Dichtekarte (E14, 3 Seeds 1.20/1.20/1.21) und ResNet50 (E13, 1.19, ein Seed) senken den Val-MAE je um ~0.3 gegenüber der Baseline (1.50). Beide greifen das Kernproblem dichter/verschmolzener Platten an, aber auf verschiedene Art (Ziel vs. Kapazität). Erwartung: Kombination mindestens so gut wie das bessere der beiden; ob sich die Effekte addieren, ist offen. Kandidat für das finale Modell.
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet50_density (pretrained=True, freeze=False) · 384 px · Ziel density · Loss density · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
+- **Resultat (Val, beste Epoche 20/20):** MAE **0.99** · RMSE 2.75 · sMAPE 15.1 % · R² 0.980 · Bias -0.21 · 7.3 min auf mps
+- **Artefakte:** `experiments/runs/E16_density_r50_studio/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
+- **Nächster Schritt:** _(ausfüllen)_

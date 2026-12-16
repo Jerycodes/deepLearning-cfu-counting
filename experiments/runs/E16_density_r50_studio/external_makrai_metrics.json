@@ -1,0 +1,27 @@
+{
+  "run": "E16_density_r50_studio",
+  "split": null,
+  "subsets": [
+    "lowres"
+  ],
+  "external": "makrai",
+  "date": "2026-12-16 12:22",
+  "git_commit": "6acfd44+dirty",
+  "metrics": {
+    "mae": 82.93371458711017,
+    "rmse": 151.40179713961703,
+    "smape": 57.00056060942548,
+    "mape": 39.04371101906671,
+    "r2": 0.10027630227671724,
+    "bias": -82.66317320217286,
+    "median_ae": 18.4542236328125,
+    "acc_within_3_or_10pct": 25.203252032520325,
+    "n": 369,
+    "empty_sensitivity": NaN,
+    "empty_specificity": 0.962059620596206,
+    "empty_precision": 0.0,
+    "countable_sensitivity": 0.9259259259259259,
+    "countable_specificity": 0.5228758169934641,
+    "countable_precision": 0.7326007326007326
+  }
+}
