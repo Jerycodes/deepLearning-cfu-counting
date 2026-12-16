@@ -21,7 +21,7 @@ Die beiden Smoke-Einträge (`baseline_smoke_smoke`, `E00_baseline_smoke`) brauch
 
 - [x] **Makrai** (15.12.): externer Test mit der Baseline `E00_baseline` (Notebook Teil 12, Journal «Externer Test»). Optional, nur
       Auswertung auf CSCS: `python -m cfu.evaluate --run E16_density_r50 --external makrai` (und `E11_lowres_dark`).
-- [ ] **Batchgrösse (E17_bs16, E17_bs64):** letzter fehlender Faktor der Parameterstudie. Stand 15.12.: auf dem Mac Studio mit je drei
+- [x] **Batchgrösse (E17_bs16, E17_bs64):** erledigt 16.12. (Notebook Teil 10, Journal «E17 Batchgrösse – Auswertung»). Gerechnet auf dem Mac Studio mit je drei
       Seeds und eigener Referenz auf demselben Gerät – drei Aufträge unter Actions > Mac Studio, Branch `abgabe/integration`:
       `bash scripts/mac/seeds.sh E00_baseline E00_baseline_studio`, `… E17_bs16 E17_bs16_studio`, `… E17_bs64 E17_bs64_studio`.
       Zusätzlich läuft auf Jeremys MacBook je ein Seed (`scripts/mac/run_batch_mps.sh`, Namen `*_mps`) – zweites Gerät als Wiederholung.

@@ -9,6 +9,8 @@ Drei Tabellen, damit nur Vergleichbares nebeneinandersteht:
     python scripts/results_table.py
 """
 import re
+
+import pandas as pd
 import sys
 from pathlib import Path
 
@@ -31,7 +33,7 @@ def experiment_name(run: str) -> str:
 
 def main():
     cols = ["run", "split_file", "subsets", "arch", "pretrained", "freeze_backbone", "input_size", "target", "loss",
-            "augment", "lr", "best_epoch", "epochs_run", "val_mae", "val_rmse", "val_smape", "val_r2", "minutes"]
+            "augment", "lr", "batch_size", "best_epoch", "epochs_run", "val_mae", "val_rmse", "val_smape", "val_r2", "minutes"]
     df = results_table(columns=cols)
     df = df[~df["run"].str.contains("smoke", case=False)].reset_index(drop=True)
     out = repo_root() / "experiments" / "RESULTS.md"
@@ -40,6 +42,8 @@ def main():
         print("keine Resultate")
         return
 
+    # Lernrate lesbar statt auf drei Nachkommastellen gerundet (3e-4 wurde sonst zu 0.000)
+    df["lr"] = df["lr"].map(lambda v: f"{v:.0e}" if pd.notna(v) else "")
     is_main = (df["split_file"] == MAIN_SPLIT) & (df["subsets"] == MAIN_SUBSETS)
     main_df = df[is_main].drop(columns=["split_file", "subsets"]).reset_index(drop=True)
     other_df = df[~is_main].reset_index(drop=True)

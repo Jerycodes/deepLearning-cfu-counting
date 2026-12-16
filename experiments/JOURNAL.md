@@ -612,12 +612,14 @@ _(Claude, 09.12.2026 – vom Team zu prüfen)_
 - **Hypothese / Warum:** Die Batchgrösse ist ein klassischer Trainings-Hyperparameter. Nur die Batchgrösse ändert sich (lr bleibt 3e-4, keine Skalierung), damit es ein Ein-Faktor-Vergleich gegen E00_baseline_cscs ist. Kleinere Batches = doppelt so viele, verrauschtere Gradientenschritte pro Epoche (implizite Regularisierung). Erwartung: Val-MAE gleich oder leicht besser (innerhalb ±0.1 der Seed-Streuung), unruhigere Lernkurve, längere Laufzeit.
 - **Abweichung von `E00_baseline`:** train.batch_size=16
 - **Resultat / Interpretation:** _(folgt nach dem Lauf – cfu.train ersetzt diesen Eintrag automatisch)_
+- **Nachtrag 16.12.2026:** Nicht auf Clariden gerechnet, sondern auf Apple-GPUs: `E17_bs16_studio` (+ `_s7`, `_s123`, Mac Studio) und `E17_bs16_mps` (MacBook), je mit eigener Referenz vom selben Gerät. Resultat im Eintrag «E17 Batchgrösse – Auswertung» weiter unten.
 
 ## E17_bs64 — Faktor Batchgrösse: 64 statt 32
 - **Status:** geplant (2026-12-09, Josip)
 - **Hypothese / Warum:** Die Batchgrösse ist ein klassischer Trainings-Hyperparameter. Nur die Batchgrösse ändert sich (lr bleibt 3e-4, keine Skalierung), damit es ein Ein-Faktor-Vergleich gegen E00_baseline_cscs ist. Grössere Batches = halb so viele Optimierungsschritte in 20 Epochen bei gleicher Lernrate. Erwartung: glattere Lernkurve, aber Val-MAE leicht schlechter (Netz nach 20 Epochen weniger weit trainiert, ähnlich E09_lr_1e-4).
 - **Abweichung von `E00_baseline`:** train.batch_size=64
 - **Resultat / Interpretation:** _(folgt nach dem Lauf – cfu.train ersetzt diesen Eintrag automatisch)_
+- **Nachtrag 16.12.2026:** Nicht auf Clariden gerechnet, sondern auf Apple-GPUs: `E17_bs64_studio` (+ `_s7`, `_s123`, Mac Studio) und `E17_bs64_mps` (MacBook), je mit eigener Referenz vom selben Gerät. Resultat im Eintrag «E17 Batchgrösse – Auswertung» weiter unten.
 
 
 ## Integrationsnachtrag 13.12.2026 – Katharinas unabhängige Colab-Läufe
@@ -820,8 +822,8 @@ _(Entwurf Claude, 15.12.2026 – vom Team zu prüfen)_
 - **Setup:** basiert auf `-` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
 - **Resultat (Val, beste Epoche 20/20):** MAE **1.49** · RMSE 3.54 · sMAPE 11.9 % · R² 0.966 · Bias -0.61 · 18.2 min auf mps
 - **Artefakte:** `experiments/runs/E00_baseline_mps/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 16.12.2026 – vom Team zu prüfen)_ Geräte-Referenz für E17 auf Jeremys MacBook (Apple-GPU, fp32, ein Seed). Val-MAE 1.49 liegt auf dem Niveau der Baseline auf Clariden (1.50) und Colab (1.48); beste Epoche 20/20 – wie bei den anderen Baseline-Läufen noch nicht ganz ausgelernt. Auswertung im Eintrag «E17 Batchgrösse – Auswertung» weiter unten.
+- **Nächster Schritt:** Keiner; dient nur als Referenz für E17_bs16_mps und E17_bs64_mps.
 
 ## E17_bs16_mps — Faktor Batchgrösse: 16 statt 32
 <!-- run:E17_bs16_mps -->
@@ -830,8 +832,8 @@ _(Entwurf Claude, 15.12.2026 – vom Team zu prüfen)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 16 · max. 20 Epochen · Seed 42
 - **Resultat (Val, beste Epoche 19/20):** MAE **1.54** · RMSE 3.52 · sMAPE 18.3 % · R² 0.967 · Bias -1.03 · 16.8 min auf mps
 - **Artefakte:** `experiments/runs/E17_bs16_mps/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 16.12.2026 – vom Team zu prüfen)_ Gegenüber der Referenz auf demselben Gerät (E00_baseline_mps, 1.49) +0.05 – im Rauschen (95 %-KI −0.11 bis +0.18). Val-Kurve unruhiger, Laufzeit nicht länger (50 statt 54 s pro Epoche). Auswertung im Eintrag «E17 Batchgrösse – Auswertung» weiter unten.
+- **Nächster Schritt:** Keiner; Batch 32 bleibt.
 
 ## E17_bs64_mps — Faktor Batchgrösse: 64 statt 32
 <!-- run:E17_bs64_mps -->
@@ -840,6 +842,9 @@ _(Entwurf Claude, 15.12.2026 – vom Team zu prüfen)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 64 · max. 20 Epochen · Seed 42
 - **Resultat (Val, beste Epoche 17/20):** MAE **1.47** · RMSE 3.19 · sMAPE 20.7 % · R² 0.973 · Bias -0.21 · 18.6 min auf mps
 - **Artefakte:** `experiments/runs/E17_bs64_mps/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(Entwurf Claude, 16.12.2026 – vom Team zu prüfen)_ Gegenüber E00_baseline_mps −0.03 – im Rauschen (95 %-KI −0.14 bis +0.07). Auswertung im Eintrag «E17 Batchgrösse – Auswertung» weiter unten.
+- **Nächster Schritt:** Keiner; Batch 32 bleibt.
+
 ## E00_baseline_studio — Baseline: ResNet18 (ImageNet) feingetunt, lower-res, 384 px, log1p-Ziel, L1-Loss, Augmentation
 <!-- run:E00_baseline_studio -->
 - **Datum / Autor:** 2026-12-15 23:27 / Jeremy  (Git 4220eee)
@@ -847,8 +852,8 @@ _(Entwurf Claude, 15.12.2026 – vom Team zu prüfen)_
 - **Setup:** basiert auf `-` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
 - **Resultat (Val, beste Epoche 20/20):** MAE **1.45** · RMSE 3.33 · sMAPE 13.9 % · R² 0.970 · Bias -0.42 · 6.3 min auf mps
 - **Artefakte:** `experiments/runs/E00_baseline_studio/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 16.12.2026 – vom Team zu prüfen)_ Geräte-Referenz für E17 auf dem Mac Studio, Seed 42. Die drei Seeds liegen bei 1.45 / 1.54 / 1.51 (Mittel 1.50, SD 0.05): gleiches Niveau wie auf Clariden (Mittel 1.50), aber zehnmal mehr Streuung als dort (SD 0.005). Auswertung im Eintrag «E17 Batchgrösse – Auswertung» weiter unten.
+- **Nächster Schritt:** Keiner; Referenz für E17_bs16_studio und E17_bs64_studio.
 
 ## E00_baseline_studio_s7 — Baseline: ResNet18 (ImageNet) feingetunt, lower-res, 384 px, log1p-Ziel, L1-Loss, Augmentation
 <!-- run:E00_baseline_studio_s7 -->
@@ -857,8 +862,8 @@ _(Entwurf Claude, 15.12.2026 – vom Team zu prüfen)_
 - **Setup:** basiert auf `-` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 7
 - **Resultat (Val, beste Epoche 19/20):** MAE **1.54** · RMSE 3.30 · sMAPE 14.7 % · R² 0.971 · Bias -0.76 · 5.7 min auf mps
 - **Artefakte:** `experiments/runs/E00_baseline_studio_s7/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 16.12.2026 – vom Team zu prüfen)_ Geräte-Referenz Mac Studio, Seed 7 (1.54). Auswertung im Eintrag «E17 Batchgrösse – Auswertung» weiter unten.
+- **Nächster Schritt:** Keiner.
 
 ## E00_baseline_studio_s123 — Baseline: ResNet18 (ImageNet) feingetunt, lower-res, 384 px, log1p-Ziel, L1-Loss, Augmentation
 <!-- run:E00_baseline_studio_s123 -->
@@ -867,6 +872,9 @@ _(Entwurf Claude, 15.12.2026 – vom Team zu prüfen)_
 - **Setup:** basiert auf `-` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 123
 - **Resultat (Val, beste Epoche 17/20):** MAE **1.51** · RMSE 3.36 · sMAPE 12.4 % · R² 0.970 · Bias -0.26 · 6.1 min auf mps
 - **Artefakte:** `experiments/runs/E00_baseline_studio_s123/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(Entwurf Claude, 16.12.2026 – vom Team zu prüfen)_ Geräte-Referenz Mac Studio, Seed 123 (1.51). Auswertung im Eintrag «E17 Batchgrösse – Auswertung» weiter unten.
+- **Nächster Schritt:** Keiner.
+
 ## E17_bs64_studio — Faktor Batchgrösse: 64 statt 32
 <!-- run:E17_bs64_studio -->
 - **Datum / Autor:** 2026-12-15 23:27 / Jeremy  (Git 4220eee)
@@ -874,8 +882,8 @@ _(Entwurf Claude, 15.12.2026 – vom Team zu prüfen)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 64 · max. 20 Epochen · Seed 42
 - **Resultat (Val, beste Epoche 17/20):** MAE **1.49** · RMSE 3.20 · sMAPE 21.1 % · R² 0.973 · Bias -0.27 · 6.0 min auf mps
 - **Artefakte:** `experiments/runs/E17_bs64_studio/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 16.12.2026 – vom Team zu prüfen)_ Seed 42: 1.49 gegenüber 1.45 mit Batch 32 (+0.04). Über drei Seeds gemittelt +0.03 (95 %-KI −0.03 bis +0.08). Auswertung im Eintrag «E17 Batchgrösse – Auswertung» weiter unten.
+- **Nächster Schritt:** Keiner; Batch 32 bleibt.
 
 ## E17_bs64_studio_s7 — Faktor Batchgrösse: 64 statt 32
 <!-- run:E17_bs64_studio_s7 -->
@@ -884,8 +892,8 @@ _(Entwurf Claude, 15.12.2026 – vom Team zu prüfen)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 64 · max. 20 Epochen · Seed 7
 - **Resultat (Val, beste Epoche 19/20):** MAE **1.48** · RMSE 3.12 · sMAPE 17.8 % · R² 0.974 · Bias -0.46 · 5.3 min auf mps
 - **Artefakte:** `experiments/runs/E17_bs64_studio_s7/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 16.12.2026 – vom Team zu prüfen)_ Seed 7: 1.48 gegenüber 1.54 mit Batch 32 (−0.06). Auswertung im Eintrag «E17 Batchgrösse – Auswertung» weiter unten.
+- **Nächster Schritt:** Keiner.
 
 ## E17_bs64_studio_s123 — Faktor Batchgrösse: 64 statt 32
 <!-- run:E17_bs64_studio_s123 -->
@@ -894,6 +902,9 @@ _(Entwurf Claude, 15.12.2026 – vom Team zu prüfen)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 64 · max. 20 Epochen · Seed 123
 - **Resultat (Val, beste Epoche 20/20):** MAE **1.62** · RMSE 3.71 · sMAPE 13.8 % · R² 0.963 · Bias -0.91 · 5.5 min auf mps
 - **Artefakte:** `experiments/runs/E17_bs64_studio_s123/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(Entwurf Claude, 16.12.2026 – vom Team zu prüfen)_ Seed 123: 1.62 gegenüber 1.51 mit Batch 32 (+0.11). Auswertung im Eintrag «E17 Batchgrösse – Auswertung» weiter unten.
+- **Nächster Schritt:** Keiner.
+
 ## E17_bs16_studio — Faktor Batchgrösse: 16 statt 32
 <!-- run:E17_bs16_studio -->
 - **Datum / Autor:** 2026-12-15 23:28 / Jeremy  (Git 4220eee)
@@ -901,8 +912,8 @@ _(Entwurf Claude, 15.12.2026 – vom Team zu prüfen)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 16 · max. 20 Epochen · Seed 42
 - **Resultat (Val, beste Epoche 15/20):** MAE **1.58** · RMSE 3.91 · sMAPE 14.5 % · R² 0.959 · Bias -0.51 · 7.5 min auf mps
 - **Artefakte:** `experiments/runs/E17_bs16_studio/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 16.12.2026 – vom Team zu prüfen)_ Seed 42: 1.58 gegenüber 1.45 mit Batch 32 (+0.13). Über drei Seeds gemittelt nur +0.04 (95 %-KI −0.03 bis +0.11) – dieser Seed ist der Ausreisser. Auswertung im Eintrag «E17 Batchgrösse – Auswertung» weiter unten.
+- **Nächster Schritt:** Keiner; Batch 32 bleibt.
 
 ## E17_bs16_studio_s7 — Faktor Batchgrösse: 16 statt 32
 <!-- run:E17_bs16_studio_s7 -->
@@ -911,8 +922,8 @@ _(Entwurf Claude, 15.12.2026 – vom Team zu prüfen)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 16 · max. 20 Epochen · Seed 7
 - **Resultat (Val, beste Epoche 19/20):** MAE **1.53** · RMSE 3.33 · sMAPE 19.2 % · R² 0.970 · Bias -0.97 · 6.9 min auf mps
 - **Artefakte:** `experiments/runs/E17_bs16_studio_s7/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 16.12.2026 – vom Team zu prüfen)_ Seed 7: 1.53 gegenüber 1.54 mit Batch 32 (−0.01). Auswertung im Eintrag «E17 Batchgrösse – Auswertung» weiter unten.
+- **Nächster Schritt:** Keiner.
 
 ## E17_bs16_studio_s123 — Faktor Batchgrösse: 16 statt 32
 <!-- run:E17_bs16_studio_s123 -->
@@ -921,8 +932,40 @@ _(Entwurf Claude, 15.12.2026 – vom Team zu prüfen)_
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 16 · max. 20 Epochen · Seed 123
 - **Resultat (Val, beste Epoche 20/20):** MAE **1.49** · RMSE 3.49 · sMAPE 13.6 % · R² 0.967 · Bias -0.76 · 4.7 min auf mps
 - **Artefakte:** `experiments/runs/E17_bs16_studio_s123/` (config.yaml, history.csv, val_predictions.csv, plots/)
-- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
-- **Nächster Schritt:** _(ausfüllen)_
+- **Interpretation:** _(Entwurf Claude, 16.12.2026 – vom Team zu prüfen)_ Seed 123: 1.49 gegenüber 1.51 mit Batch 32 (−0.01). Auswertung im Eintrag «E17 Batchgrösse – Auswertung» weiter unten.
+- **Nächster Schritt:** Keiner.
 
 ## Gemeinsamer Abgabestand – 15.12.2026
 Josips neue redaktionelle Änderungen von feat/abgabe-fazit (4e6e22f) mit Katharinas Prüfstand zusammengeführt. Alle Gruppenresultate und beide unabhängigen Zusatzläufe bleiben erhalten. Ein Hauptteil und Anhänge A–D; keine neue Modellwahl und kein erneuter finaler Test. Vergleich und Datenerhalt unter docs/VERGLEICH_ABGABE_BRANCHES_20261215.txt dokumentiert.
+
+---
+
+## E17 Batchgrösse – Auswertung (Val), 16.12.2026
+<!-- auswertung:E17 -->
+_(Entwurf Claude, 16.12.2026 – vom Team zu prüfen)_
+- **Frage:** Ändert die Batchgrösse (16 / 32 / 64) bei gleicher Lernrate (3e-4) den Val-MAE? Hypothesen siehe Configs E17_bs16 und E17_bs64.
+- **Ausführung:** Mac Studio (Apple M5 Ultra, mps, fp32) über den GitHub-Runner, je drei Seeds (42, 7, 123) mit `scripts/mac/seeds.sh`, drei Aufträge parallel (je ~5–8 min pro Lauf); zusätzlich Jeremys MacBook (M3 Pro, mps) mit je einem Seed (`scripts/mac/run_batch_mps.sh`, nacheinander, ~17–19 min pro Lauf). Jedes Gerät mit eigener Referenz Batch 32. Vergleich nur innerhalb eines Geräts auf denselben 621 Val-Bildern; Intervall aus einem Bootstrap über die 607 Petrischalen mit dem über die Seeds gemittelten Fehler pro Bild (5'000 Ziehungen). Code im Notebook Teil 10.
+- **Resultat:**
+
+| Gerät | Batch 16 | Batch 32 (Referenz) | Batch 64 |
+|---|---|---|---|
+| Mac Studio, Mittel ± SD über 3 Seeds | 1.537 ± 0.046 | 1.500 ± 0.047 | 1.529 ± 0.077 |
+| Δ zu Batch 32 [95 %-KI] | +0.04 [−0.03, +0.11] | – | +0.03 [−0.03, +0.08] |
+| MacBook, 1 Seed | 1.539 | 1.493 | 1.468 |
+| Δ zu Batch 32 [95 %-KI] | +0.05 [−0.11, +0.18] | – | −0.03 [−0.14, +0.07] |
+
+  Zum Vergleich Batch 32 auf Clariden: 1.504 ± 0.005 (E00_baseline_cscs, _s7, _s123). Trainings-Loss in Epoche 20 (Studio): 0.115 / 0.131 / 0.143. Mittlere Val-MAE-Sprünge ab Epoche 10: 0.33 / 0.22 / 0.20. MacBook pro Epoche: 50 / 54 / 56 s.
+- **Interpretation:**
+  - Kein messbarer Effekt der Batchgrösse im Bereich 16–64 bei fester Lernrate: Alle Intervalle schliessen 0 ein, die Unterschiede sind kleiner als die Seed-Streuung.
+  - Hypothese Batch 16 «gleich oder leicht besser»: gleich. Unruhigere Lernkurve bestätigt; tieferer Trainings-Loss ohne Val-Gewinn; «längere Laufzeit» auf der Apple-GPU nicht beobachtet.
+  - Hypothese Batch 64 «leicht schlechter, weil weniger Schritte»: nicht bestätigt; 48 Schritte pro Epoche reichen bei dieser Lernrate.
+  - Gerät: Mittelwerte gleich (Clariden 1.50, Mac Studio 1.50, MacBook 1.49), aber auf dem Mac zehnmal grössere Seed-Streuung. Ursache nicht untersucht (Mixed Precision auf CUDA gegenüber fp32, nicht deterministische GPU-Operationen) – darum nur gleiche Geräte vergleichen.
+- **Grenzen:** Lernrate nicht mit der Batchgrösse skaliert (lineare Skalierung nicht geprüft); MacBook nur ein Seed; die Studio-Laufzeiten sind wegen paralleler Läufe nicht vergleichbar.
+- **Entscheid:** Batch 32 bleibt. Keine neue Modellwahl, kein Testset.
+
+## Integrationsnachtrag 16.12.2026
+<!-- nachtrag:integration-16-12 -->
+_(Claude, 16.12.2026 – vom Team zu prüfen)_
+- **Neu zusammengeführt:** `feat/abgabe-fazit` 5a43397 (Josip, 15.12. 21:20: Grad-CAM-Abbildung im Repo, `find_checkpoint`, Ersatzanzeige ohne Checkpoints) und `feat/abgabe-audit` 6af583d (Katharina, 15.12. 21:42: vorsichtigere Formulierungen, Grad-CAM-Diagnose, Vergleichsdokument). Notebook-Konflikte zentral gelöst; Katharinas Gliederung in Anhänge A–D ist im integrierten Notebook bereits in die Teile 9, 10, 11 und 13 eingeordnet (Inhalt erhalten, siehe ihr Eintrag «Gemeinsamer Abgabestand» oben).
+- **Union-Merge des Journals:** Beim Zusammenführen der Studio- und MacBook-Läufe gingen in drei automatischen Einträgen die Platzhalterzeilen und Leerzeilen verloren (E17_bs64_mps, E00_baseline_studio_s123, E17_bs64_studio_s123); ergänzt beim Ausfüllen der Interpretationen. Keine Resultatzeile betroffen (`results.csv` vollständig, 49 Läufe).
+- **Git-Stand der Läufe:** «4220eee+dirty» bei allen Läufen nach dem ersten eines Auftrags heisst nur, dass der vorherige Lauf `results.csv` und das Journal schon ergänzt hatte; der Code war unverändert (4220eee).

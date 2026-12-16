@@ -58,7 +58,9 @@ wie stark, und warum? Jedes Experiment hat eine Hypothese, jedes Resultat steht 
   CI-Tests mit synthetischem Mini-AGAR (`tests/`).
 - **Nachtrag 15.12.2026:** Makrai-Test mit der Baseline E00 durchgeführt (Hintergrund ist der grösste Faktor, nicht die
   Spezies); Integrated Gradients mit Sanity Check als zweite Erklärmethode; alle Gruppen-Branches in `abgabe/integration`.
-- **Noch offen (Abgabe 18.12.2026, 12:00):** Batchgrösse (E17); Interpretations-Entwürfe im Journal prüfen;
+- **Nachtrag 16.12.2026:** Batchgrösse (E17) auf Mac Studio (3 Seeds) und MacBook gerechnet – im Bereich 16–64 kein messbarer
+  Effekt; Läufe heissen `*_studio` / `*_mps`, Vergleich nur mit der Referenz vom selben Gerät.
+- **Noch offen (Abgabe 18.12.2026, 12:00):** Interpretations-Entwürfe im Journal prüfen;
   PR `abgabe/integration` → `dev` → `main`; Repo öffentlich machen, falls GitHub-Link abgegeben wird.
 
 ## Regeln, die Claude einhalten muss

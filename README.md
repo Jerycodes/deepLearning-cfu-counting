@@ -82,7 +82,7 @@ ResNet18-Baseline, eigenes **SmallCNN** und ein eigenes **Dichtekarten-Netz**, d
 <td valign="top">
 
 ### 🧪 Experimente
-E00–E16: Auflösung, Augmentation, Vortraining, Loss, Zielvariable, Lernrate, Backbone, Subsets – gezielte Faktorvergleiche und gesonderte Modellvergleiche, mehrere Seeds. Batchgrösse (E17) folgt.
+E00–E16: Auflösung, Augmentation, Vortraining, Loss, Zielvariable, Lernrate, Backbone, Subsets – gezielte Faktorvergleiche und gesonderte Modellvergleiche, mehrere Seeds. Batchgrösse (E17) auf zwei Apple-GPUs mit eigener Referenz.
 
 </td>
 <td valign="top">

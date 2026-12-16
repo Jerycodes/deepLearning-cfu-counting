@@ -53,13 +53,13 @@ Abgeglichen am 15.12.2026 mit dem offiziellen PDF (vorher nur aus den Folien Woc
 | 6 | Modellwahl / Baseline-Netzwerk: Wahl und Begründung eines bestehenden Modells (ResNet, etc.) | 10 | Teil 7: ResNet18 (ImageNet); Varianten E04 (scratch), E05 (nur Kopf), E13 (ResNet34/50) |
 | 7 | Eigenes Modell-Design: Aufbau & Begründung eines eigenen Netzwerks | 15 | Teil 7: SmallCNN (E08) und Dichtekarten-Netz (E14/E16, aus der Fehleranalyse abgeleitet) |
 | 8 | Performanceanalyse & Vergleich: quantitativer Vergleich, Trainingskurven, Interpretation | 10 | Teil 9, `RESULTS.md`: gepaarter Bootstrap, Seed-Streuung, Lernkurven, Interpretation |
-| 9 | Parameterstudien & Experimente: Variation von Parametern (LR, Batchgrösse, etc.), Analyse der Effekte | 10 | Teil 10: Auflösung, Augmentation, Loss, Ziel, Lernrate (E09), Backbone, Subsets. **Batchgrösse (E17, Welle 5): angelegt, noch nicht trainiert** |
+| 9 | Parameterstudien & Experimente: Variation von Parametern (LR, Batchgrösse, etc.), Analyse der Effekte | 10 | Teil 10: Auflösung, Augmentation, Loss, Ziel, Lernrate (E09), Backbone, Subsets. **Batchgrösse (E17): 16 / 32 / 64 am 15./16.12. auf Mac Studio (3 Seeds) und MacBook gerechnet – kein messbarer Effekt (Teil 10)** |
 | 10 | Fehleranalyse: Beispiele von Fehlklassifikationen, Diskussion möglicher Ursachen | 5 | Teil 11: schlechteste Bilder, Fehler nach Dichte/Spezies, Ursache am Bild geprüft, Konfusionsmatrix der Dichteklassen |
 | 11 | Bonus: Explainability / Visualisierung (optional, z.B. Grad-CAM) | 5 | Teil 13: Grad-CAM der Baseline, Dichtekarten von E16 |
 
 **Ergebnis des Abgleichs:** Gegenüber der bisherigen Liste neu bzw. präziser im PDF: Punktgewichte (Datensatzanalyse und
 eigenes Modell je 15), «Sensitivität, Spezifität» bei den Metriken (abgedeckt), «Umsetzung im Code» bei der Augmentation
-(abgedeckt), «Batchgrösse» als Beispiel bei den Parameterstudien (**E17 geplant; weitere Faktorstudien sind bereits durchgeführt**), «Trainingskurven» beim Vergleich (abgedeckt).
+(abgedeckt), «Batchgrösse» als Beispiel bei den Parameterstudien (**E17 durchgeführt am 15./16.12.; weitere Faktorstudien sind bereits durchgeführt**), «Trainingskurven» beim Vergleich (abgedeckt).
 
 ## Anspruch: Note 6 – was über «alles abgedeckt» hinausgeht
 
