@@ -969,3 +969,10 @@ _(Claude, 16.12.2026 – vom Team zu prüfen)_
 - **Neu zusammengeführt:** `feat/abgabe-fazit` 5a43397 (Josip, 15.12. 21:20: Grad-CAM-Abbildung im Repo, `find_checkpoint`, Ersatzanzeige ohne Checkpoints) und `feat/abgabe-audit` 6af583d (Katharina, 15.12. 21:42: vorsichtigere Formulierungen, Grad-CAM-Diagnose, Vergleichsdokument). Notebook-Konflikte zentral gelöst; Katharinas Gliederung in Anhänge A–D ist im integrierten Notebook bereits in die Teile 9, 10, 11 und 13 eingeordnet (Inhalt erhalten, siehe ihr Eintrag «Gemeinsamer Abgabestand» oben).
 - **Union-Merge des Journals:** Beim Zusammenführen der Studio- und MacBook-Läufe gingen in drei automatischen Einträgen die Platzhalterzeilen und Leerzeilen verloren (E17_bs64_mps, E00_baseline_studio_s123, E17_bs64_studio_s123); ergänzt beim Ausfüllen der Interpretationen. Keine Resultatzeile betroffen (`results.csv` vollständig, 49 Läufe).
 - **Git-Stand der Läufe:** «4220eee+dirty» bei allen Läufen nach dem ersten eines Auftrags heisst nur, dass der vorherige Lauf `results.csv` und das Journal schon ergänzt hatte; der Code war unverändert (4220eee).
+
+## Nachtrag 16.12.2026 — Frist verschoben, Makrai für das Dichtekarten-Modell vorbereitet
+<!-- nachtrag:frist-16-12 -->
+_(Claude, 16.12.2026 – vom Team zu prüfen)_
+- **Frist:** Der Dozent hat die Abgabe auf Mittwoch, 23.12.2026, 12:00 verschoben (vorher 18.12.). Plan: Review bis Fr 18.12., Notebook-Neulauf auf Clariden Mo 21.12., Abgabe Di 22.12.
+- **Code:** `cfu.evaluate.true_counts` – beim Dichtekarten-Ziel kommt die wahre Zahl aus der Tabelle (`n_colonies`). Grund: Die Zielkarte entsteht aus den AGAR-Boxen; für Makrai gibt es keine, ihre Summe wäre 0 gewesen. Für AGAR ändert sich nichts (die Kartensumme ist dort per Konstruktion gleich `n_colonies`). Test in `tests/test_density.py`.
+- **Geplant (nur Auswertung, kein Training):** Makrai auch mit dem finalen Modell `E16_density_r50` und dem gemischt trainierten `E11_lowres_dark` (Checkpoints auf Clariden). Frage: Überträgt sich das lokal zählende bzw. auf zwei Kameras trainierte Modell besser auf Handyfotos als die Baseline?

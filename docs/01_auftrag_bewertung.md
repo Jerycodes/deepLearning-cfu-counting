@@ -16,7 +16,7 @@ sobald es vorliegt, Struktur des Notebooks damit abgleichen.
 - Eigener Datensatz (AGAR ist nicht auf der Vorschlagsliste) nur nach Rücksprache mit dem Dozenten (Y. Suter) –
   Peer-Feedback Projektmethoden am 21.10.2026.
 
-## Abgabe (18.12.2026, 12:00, Moodle)
+## Abgabe (23.12.2026, 12:00, Moodle – vom Dozenten vom ursprünglich 18.12.2026 verschoben)
 
 - Jupyter/Colab-Notebook «mit vorgegebener Struktur», Outputs stehen lassen (oder Plots in ein Dokument).
 - **Experimentierjournal** direkt im Notebook (bei uns: `experiments/JOURNAL.md`, wird im Notebook angezeigt).

@@ -15,6 +15,7 @@ import argparse
 import json
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import torch
 
@@ -67,6 +68,17 @@ def load_run(run: str, device=None):
     return cfg, model, run_dir, device
 
 
+def true_counts(tab: pd.DataFrame, y_t: np.ndarray, target: str) -> np.ndarray:
+    """Wahre Koloniezahl pro Bild.
+
+    Beim Dichtekarten-Ziel kommt sie aus der Tabelle (n_colonies): Die Zielkarte entsteht aus den AGAR-Boxen, und für
+    externe Daten ohne diese Boxen (Makrai) wäre ihre Summe 0. Für AGAR ist n_colonies gleich der Kartensumme.
+    """
+    if target == "density" and "n_colonies" in tab.columns:
+        return tab["n_colonies"].to_numpy(dtype=float)
+    return to_counts(y_t, target)
+
+
 def evaluate_table(cfg: dict, model, table: pd.DataFrame, device, label: str) -> tuple[dict, pd.DataFrame]:
     loader = build_eval_loader(cfg, table)
     y_t, y_p, idx, _ = predict(model, loader, device)
@@ -75,7 +87,7 @@ def evaluate_table(cfg: dict, model, table: pd.DataFrame, device, label: str) ->
     cols = [c for c in ["image_id", "source", "subset", "species", "background", "count_class", "density_bin", "dish_group",
                         "camera", "pair_id"] if c in tab.columns]  # camera/pair_id nur bei externen Daten (Makrai)
     df = tab[cols].copy()
-    df["y_true"] = to_counts(y_t, target)
+    df["y_true"] = true_counts(tab, y_t, target)
     df["y_pred"] = to_counts(y_p, target)
     df["abs_error"] = (df["y_pred"] - df["y_true"]).abs()
     m = regression_metrics(df["y_true"], df["y_pred"])

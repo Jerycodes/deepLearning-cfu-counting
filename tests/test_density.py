@@ -34,3 +34,15 @@ def test_density_net_shape(arch):
         y = m(torch.randn(2, 3, 96, 96))
     assert y.shape == (2, 1, 12, 12)
     assert density_to_counts(y.numpy()).shape == (2,)
+
+
+def test_true_counts_external_density():
+    """Externe Daten (Makrai) haben keine AGAR-Boxen: Die Zielkarte wäre leer, die wahre Zahl muss aus der Tabelle kommen."""
+    import pandas as pd
+    from cfu.evaluate import true_counts
+
+    tab = pd.DataFrame({"n_colonies": [5, 0, 12]})
+    empty_maps = np.zeros((3, 1, 48, 48), np.float32)
+    assert true_counts(tab, empty_maps, "density").tolist() == [5.0, 0.0, 12.0]
+    log_targets = np.log1p(np.array([5.0, 0.0, 12.0]))
+    assert np.allclose(true_counts(tab, log_targets, "log1p"), [5.0, 0.0, 12.0])

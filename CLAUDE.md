@@ -13,7 +13,7 @@ Aufgabe: **Koloniezählung (CFU) auf Agarplatten** – ein CNN schätzt aus dem 
 (**Bildregression**: Bild → Zahl). Datensatz **AGAR** (Majchrowska et al. 2021, 18'000 Fotos, 5 Spezies, Boxen pro
 Kolonie). Externer Generalisierungstest ganz am Schluss: **Makrai et al. 2023** (369 Smartphone-Fotos, 24 Spezies).
 
-Abgabe **18.12.2026, 12:00** auf Moodle: Colab/Jupyter-Notebook mit vorgegebener Struktur und **Experimentierjournal**;
+Abgabe **23.12.2026, 12:00** (vom Dozenten vom 18.12. verschoben) auf Moodle: Colab/Jupyter-Notebook mit vorgegebener Struktur und **Experimentierjournal**;
 GitHub-Link erlaubt, Repo muss dann öffentlich sein. Bewertet wird nach einem 11-Punkte-Raster (Datensatzanalyse,
 Splitting, Metriken, Augmentation, Loss, Baseline-Modell, eigenes Modell, Performance-Vergleich, Parameterstudien,
 Fehleranalyse, Bonus Explainability) – vollständig in `docs/01_auftrag_bewertung.md`.
@@ -60,7 +60,7 @@ wie stark, und warum? Jedes Experiment hat eine Hypothese, jedes Resultat steht 
   Spezies); Integrated Gradients mit Sanity Check als zweite Erklärmethode; alle Gruppen-Branches in `abgabe/integration`.
 - **Nachtrag 16.12.2026:** Batchgrösse (E17) auf Mac Studio (3 Seeds) und MacBook gerechnet – im Bereich 16–64 kein messbarer
   Effekt; Läufe heissen `*_studio` / `*_mps`, Vergleich nur mit der Referenz vom selben Gerät.
-- **Noch offen (Abgabe 18.12.2026, 12:00):** Interpretations-Entwürfe im Journal prüfen;
+- **Noch offen (Abgabe 23.12.2026, 12:00):** Interpretations-Entwürfe im Journal prüfen; Makrai auch mit E16/E11 (Clariden);
   PR `abgabe/integration` → `dev` → `main`; Repo öffentlich machen, falls GitHub-Link abgegeben wird.
 
 ## Regeln, die Claude einhalten muss

@@ -199,12 +199,14 @@ tests/              Smoke-Tests mit synthetischem Mini-AGAR
 
 <table>
 <tr>
-<td align="center" width="25%"><a href="https://github.com/Jerycodes"><img src="https://github.com/Jerycodes.png?size=100" width="80" alt=""><br><b>Jeremy Nathan</b></a><br><sub>@Jerycodes</sub></td>
+<td align="center" width="25%"><a href="https://github.com/Jerycodes"><img src="https://github.com/Jerycodes.png?size=100" width="80" alt=""><br><b>Jeremy Nathan</b></a><br><sub>@Jerycodes<br>Daten, Leakage-Fund und Split, Repo und Protokoll, Baseline, Laborpraxis, Makrai, Batchgrösse, Zusammenführung</sub></td>
 <td align="center" width="25%"><b>Katharina Hagen</b><br><sub>Colab-Vergleiche und erweiterte Erklärungen</sub></td>
-<td align="center" width="25%"><b>Stirling Mullholand</b></td>
-<td align="center" width="25%"><a href="https://github.com/JJukic"><img src="https://github.com/JJukic.png?size=100" width="80" alt=""><br><b>Josip Jukic</b></a><br><sub>@JJukic</sub></td>
+<td align="center" width="25%"><b>Stirling Mullholand</b><br><sub>(Beitrag bitte ergänzen)</sub></td>
+<td align="center" width="25%"><a href="https://github.com/JJukic"><img src="https://github.com/JJukic.png?size=100" width="80" alt=""><br><b>Josip Jukic</b></a><br><sub>@JJukic<br>Experimente auf Clariden (E00–E16, Seeds), Dichtekarten-Modell, finaler Test, Cross-Domain, Notebook-Redaktion</sub></td>
 </tr>
 </table>
+
+_Beiträge: Vorschlag aus dem Git-Verlauf (Stand 16.12.2026), von der Gruppe zu bestätigen._
 
 ---
 

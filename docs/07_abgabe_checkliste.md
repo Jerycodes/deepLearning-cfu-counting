@@ -1,4 +1,4 @@
-# Abgabe-Checkliste (Stand 09.12.2026, Abgabe 18.12.2026, 12:00)
+# Abgabe-Checkliste (Stand 16.12.2026, Abgabe 23.12.2026, 12:00 – vom Dozenten vom 18.12. verschoben)
 
 Was bis zur Abgabe noch zu tun ist, wer es tun muss und in welcher Reihenfolge. Häkchen setzen, wenn erledigt.
 
@@ -30,6 +30,12 @@ Die beiden Smoke-Einträge (`baseline_smoke_smoke`, `E00_baseline_smoke`) brauch
       E10 mit mehr Epochen (beste Epoche war 20/20). Beides ist für die Abgabe nicht zwingend – die Einschränkung
       steht bereits ehrlich im Journal.
 - [ ] Rollen und GitHub-Namen in der Team-Tabelle (`README.md`).
+
+- [ ] **Makrai auch mit E16 und E11** (nur Auswertung, Josip auf Clariden, Code-Stand `abgabe/integration`):
+      `python -m cfu.evaluate --run E16_density_r50 --external makrai` und `--run E11_lowres_dark`, mit `CFU_MAKRAI_ROOT`
+      auf den Ordner `makrai_prep`. Seit 16.12. stimmt die wahre Zahl auch für das Dichtekarten-Modell (`cfu.evaluate.true_counts`).
+- [ ] **README-Team:** Beiträge bestätigen, Stirlings Beitrag ergänzen, Hinweis «Vorschlag … zu bestätigen» entfernen.
+- [ ] **KI-Nutzung:** Entscheid der Gruppe, ob sie in den Quellen (Notebook Teil 15) steht.
 
 ## 3. Zusammenführen (Reihenfolge)
 
