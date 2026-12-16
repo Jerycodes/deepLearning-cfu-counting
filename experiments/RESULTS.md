@@ -23,14 +23,17 @@ Läufe mit Endung `_s7`/`_s123` sind Seed-Wiederholungen; einzelne gute Seeds si
 | E15_mse_res512 | resnet18 | True | False | 512 | log1p | mse | True | 0.000 | 17 | 20 | 1.431 | 3.339 | 17.213 | 0.970 | 2.000 |
 | E13_resnet50_s7 | resnet50 | True | False | 384 | log1p | l1 | True | 0.000 | 17 | 20 | 1.451 | 3.064 | 13.293 | 0.975 | 1.800 |
 | E06_loss_mse_s7 | resnet18 | True | False | 384 | log1p | mse | True | 0.000 | 19 | 20 | 1.461 | 3.064 | 17.335 | 0.975 | 1.500 |
+| E17_bs64_mps | resnet18 | True | False | 384 | log1p | l1 | True | 0.000 | 17 | 20 | 1.468 | 3.192 | 20.657 | 0.973 | 18.600 |
 | E12_jitter04 | resnet18 | True | False | 384 | log1p | l1 | True | 0.000 | 18 | 20 | 1.474 | 3.344 | 13.825 | 0.970 | 1.400 |
 | E16_density_r50_s123 | resnet50_density | True | False | 384 | density | density | True | 0.000 | 7 | 13 | 1.481 | 3.485 | 17.117 | 0.967 | 1.100 |
 | E00_baseline | resnet18 | True | False | 384 | log1p | l1 | True | 0.000 | 17 | 20 | 1.482 | 3.290 | 14.193 | 0.971 | 23.300 |
 | E06_loss_mse_s123 | resnet18 | True | False | 384 | log1p | mse | True | 0.000 | 20 | 20 | 1.484 | 3.089 | 16.681 | 0.974 | 1.500 |
+| E00_baseline_mps | resnet18 | True | False | 384 | log1p | l1 | True | 0.000 | 20 | 20 | 1.492 | 3.536 | 11.932 | 0.966 | 18.200 |
 | E02_res512 | resnet18 | True | False | 512 | log1p | l1 | True | 0.000 | 18 | 20 | 1.496 | 3.474 | 19.820 | 0.968 | 2.000 |
 | E00_baseline_s7 | resnet18 | True | False | 384 | log1p | l1 | True | 0.000 | 18 | 20 | 1.499 | 3.626 | 20.226 | 0.965 | 1.500 |
 | E00_baseline_cscs | resnet18 | True | False | 384 | log1p | l1 | True | 0.000 | 20 | 20 | 1.505 | 3.553 | 13.875 | 0.966 | 1.500 |
 | E00_baseline_s123 | resnet18 | True | False | 384 | log1p | l1 | True | 0.000 | 17 | 20 | 1.508 | 3.273 | 16.816 | 0.971 | 1.500 |
+| E17_bs16_mps | resnet18 | True | False | 384 | log1p | l1 | True | 0.000 | 19 | 20 | 1.539 | 3.517 | 18.260 | 0.967 | 16.800 |
 | E09_lr_1e-3 | resnet18 | True | False | 384 | log1p | l1 | True | 0.001 | 20 | 20 | 1.628 | 3.906 | 16.291 | 0.959 | 1.400 |
 | E02_res224 | resnet18 | True | False | 224 | log1p | l1 | True | 0.000 | 19 | 20 | 1.647 | 3.865 | 19.246 | 0.960 | 18.800 |
 | E09_lr_1e-4 | resnet18 | True | False | 384 | log1p | l1 | True | 0.000 | 18 | 20 | 1.661 | 3.697 | 15.593 | 0.963 | 1.400 |

@@ -812,3 +812,33 @@ _(Entwurf Claude, 15.12.2026 – vom Team zu prüfen)_
 - **Resultat:** Weiss minus Schwarz: Median 0 Kolonien, mittlere absolute Abweichung 4.9, relativ im Median 0.7 %, kein systematischer Unterschied (Wilcoxon p = 0.08). Die Kolonien sind auf beiden Fotos sichtbar. Laut Makrai et al. (Tabelle 1) sind die meisten Platten Blutagar (rot); die weissen Fotos sind zudem dunkler (Median-RGB der Plattenmitte 105/26/18 gegenüber 146/55/47 auf Schwarz).
 - **Interpretation:** Für Menschen sind die Platten auf Weiss genauso zählbar. Das Versagen ist eine Grenze des Modells (Domänenwechsel: Hintergrund, Nährboden, Belichtung), nicht der Bilder. Die frühere Formulierung im Notebook, die den Hintergrundwechsel im Labor als Erklärung nahm, ist korrigiert.
 - **Hinweis Lizenz:** Makrai-Bilder werden nicht ins Repo übernommen (Lizenz der figshare-Daten nicht geprüft); nur Zahlen und Vorhersagen.
+
+## E00_baseline_mps — Baseline: ResNet18 (ImageNet) feingetunt, lower-res, 384 px, log1p-Ziel, L1-Loss, Augmentation
+<!-- run:E00_baseline_mps -->
+- **Datum / Autor:** 2026-12-15 23:08 / Jeremy  (Git f8e0075)
+- **Hypothese / Warum:** Ein vortrainiertes ResNet18 mit Regressionskopf lernt die Koloniezahl aus dem Gesamtbild, wenn die Kolonien gross genug bleiben (lower-res: Median-Kolonie ~4 % der Bildbreite = ~16 px bei 384 px). Erwartung: Val-MAE deutlich unter dem trivialen Modell «immer Median» (~12 Kolonien) und sMAPE unter 30 %. Das log1p-Ziel soll die rechtsschiefe Verteilung (Median 13, max 225) entschärfen; L1 ist robust gegen Ausreisser.
+- **Setup:** basiert auf `-` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
+- **Resultat (Val, beste Epoche 20/20):** MAE **1.49** · RMSE 3.54 · sMAPE 11.9 % · R² 0.966 · Bias -0.61 · 18.2 min auf mps
+- **Artefakte:** `experiments/runs/E00_baseline_mps/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
+- **Nächster Schritt:** _(ausfüllen)_
+
+## E17_bs16_mps — Faktor Batchgrösse: 16 statt 32
+<!-- run:E17_bs16_mps -->
+- **Datum / Autor:** 2026-12-15 23:25 / Jeremy  (Git 4220eee+dirty)
+- **Hypothese / Warum:** Die Batchgrösse ist ein klassischer Trainings-Hyperparameter. Nur die Batchgrösse ändert sich (lr bleibt 3e-4, keine Skalierung), damit es ein Ein-Faktor-Vergleich gegen E00_baseline_cscs ist. Kleinere Batches = doppelt so viele, verrauschtere Gradientenschritte pro Epoche (implizite Regularisierung). Erwartung: Val-MAE gleich oder leicht besser (innerhalb ±0.1 der Seed-Streuung), unruhigere Lernkurve, längere Laufzeit.
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 16 · max. 20 Epochen · Seed 42
+- **Resultat (Val, beste Epoche 19/20):** MAE **1.54** · RMSE 3.52 · sMAPE 18.3 % · R² 0.967 · Bias -1.03 · 16.8 min auf mps
+- **Artefakte:** `experiments/runs/E17_bs16_mps/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
+- **Nächster Schritt:** _(ausfüllen)_
+
+## E17_bs64_mps — Faktor Batchgrösse: 64 statt 32
+<!-- run:E17_bs64_mps -->
+- **Datum / Autor:** 2026-12-15 23:44 / Jeremy  (Git 4220eee+dirty)
+- **Hypothese / Warum:** Die Batchgrösse ist ein klassischer Trainings-Hyperparameter. Nur die Batchgrösse ändert sich (lr bleibt 3e-4, keine Skalierung), damit es ein Ein-Faktor-Vergleich gegen E00_baseline_cscs ist. Grössere Batches = halb so viele Optimierungsschritte in 20 Epochen bei gleicher Lernrate. Erwartung: glattere Lernkurve, aber Val-MAE leicht schlechter (Netz nach 20 Epochen weniger weit trainiert, ähnlich E09_lr_1e-4).
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 64 · max. 20 Epochen · Seed 42
+- **Resultat (Val, beste Epoche 17/20):** MAE **1.47** · RMSE 3.19 · sMAPE 20.7 % · R² 0.973 · Bias -0.21 · 18.6 min auf mps
+- **Artefakte:** `experiments/runs/E17_bs64_mps/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
+- **Nächster Schritt:** _(ausfüllen)_
