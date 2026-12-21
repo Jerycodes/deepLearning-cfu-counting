@@ -87,7 +87,7 @@ Erklärbarkeit, Fazit) und als Quelle für zwei Hypothesen, die wir an den AGAR-
   damit man weiss, dass es für diesen Zweck gut funktioniert.
 - Andere Laborfachleute hätten eventuell weitere Anforderungen.
 
-## Was das für unser Projekt heisst (Claude, vom Team zu prüfen)
+## Was das für unser Projekt heisst
 
 | Aus der Laborpraxis | Im Projekt |
 |---|---|
