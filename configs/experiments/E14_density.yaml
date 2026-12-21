@@ -1,0 +1,18 @@
+name: E14_density
+description: 'Eigenes Modell: Dichtekarte statt einer Zahl (ResNet18-Encoder + Decoder)'
+author: Josip
+created: '2026-12-08'
+based_on: E00_baseline
+hypothesis: 'Fehleranalyse E00: Das Regressionsmodell zählt verschmolzene Kolonien
+  als einen Klumpen (15009: 47 Kolonien, 15 Klumpen, Vorhersage 16; Bias -2.7 bei
+  >40 % verschmolzenen Kolonien). Eine Dichtekarte aus den Kolonie-Mittelpunkten gibt
+  dem Netz pro Ort eine Rückmeldung, wie viele Kolonien dort liegen. Erwartung: deutlich
+  kleinere Unterzählung bei dichten/verschmolzenen Platten und tieferer Gesamt-MAE
+  als E00. Nicht strikt ein Faktor (Ziel, Kopf und Loss ändern zusammen) – es ist
+  ein anderer Modelltyp und wird als solcher verglichen.'
+model:
+  arch: resnet18_density
+data:
+  target: density
+train:
+  loss: density

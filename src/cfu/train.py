@@ -21,14 +21,14 @@ import pandas as pd
 import torch
 
 from cfu import repo_root
-from cfu.config import load_config, parse_value, set_by_dotted
+from cfu.config import dump_config, load_config, parse_value, set_by_dotted
 from cfu.data.dataset import build_loaders, to_counts
 from cfu.engine import build_loss, predict, train_one_epoch
 from cfu.metrics import format_metrics, regression_metrics
 from cfu.models import build_model, model_summary
 from cfu.paths import get_path
 from cfu.tracking import RunTracker
-from cfu.utils import Timer, get_device, git_commit, now_str, set_seed
+from cfu.utils import Timer, file_lock, get_device, git_commit, now_str, set_seed
 
 
 def build_optimizer(model, tr: dict):
@@ -66,9 +66,10 @@ def run(cfg: dict, smoke: bool = False) -> dict:
 
     tracker = RunTracker(cfg)
     loaders = build_loaders(cfg)
+    dump_config(cfg, tracker.run_dir / "config.yaml")
     model = build_model(cfg).to(device)
     print(model_summary(model))
-    loss_fn = build_loss(tr.get("loss", "l1"))
+    loss_fn = build_loss(tr.get("loss", "l1"), float(tr.get("count_weight", 1.0)))
     optimizer = build_optimizer(model, tr)
     scheduler = build_scheduler(optimizer, tr)
     use_amp = bool(tr.get("amp", True)) and device.type == "cuda"
@@ -138,8 +139,9 @@ def run(cfg: dict, smoke: bool = False) -> dict:
         "minutes": round(timer.minutes(), 1), "checkpoint": str(ckpt), "smoke": smoke,
         "normalize_values": data.get("normalize_values"),
     }
-    tracker.finish(summary)
-    append_journal_entry(cfg, summary)
+    with file_lock(repo_root() / "experiments" / ".write.lock"):  # parallele Läufe
+        tracker.finish(summary)
+        append_journal_entry(cfg, summary)
     try:
         from cfu.report import build_report
 

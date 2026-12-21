@@ -1,0 +1,22 @@
+{
+  "run": "E02_res512_s7",
+  "finished": "2026-12-08 21:44",
+  "git_commit": "",
+  "device": "cuda",
+  "n_train": 3053,
+  "n_val": 621,
+  "epochs_run": 20,
+  "best_epoch": 19,
+  "train_loss_best": 0.12635,
+  "val_loss_best": 0.08665,
+  "val_mae": 1.3565,
+  "val_rmse": 2.9147,
+  "val_smape": 16.097,
+  "val_r2": 0.9772,
+  "val_bias": -0.2927,
+  "val_acc_within_3_or_10pct": 92.59,
+  "minutes": 2.0,
+  "checkpoint": "/users/jjukic/deepLearning-cfu-counting/experiments/runs/E02_res512_s7/checkpoints/best.pt",
+  "smoke": false,
+  "normalize_values": null
+}

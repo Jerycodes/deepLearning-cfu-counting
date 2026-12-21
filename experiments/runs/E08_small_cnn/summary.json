@@ -1,0 +1,33 @@
+{
+  "run": "E08_small_cnn",
+  "finished": "2026-12-08 20:21",
+  "git_commit": "",
+  "device": "cuda",
+  "n_train": 3053,
+  "n_val": 621,
+  "epochs_run": 15,
+  "best_epoch": 7,
+  "train_loss_best": 0.27539,
+  "val_loss_best": 0.2074,
+  "val_mae": 3.3372,
+  "val_rmse": 6.8614,
+  "val_smape": 30.185,
+  "val_r2": 0.8735,
+  "val_bias": -2.2468,
+  "val_acc_within_3_or_10pct": 71.5,
+  "minutes": 1.5,
+  "checkpoint": "/users/jjukic/deepLearning-cfu-counting/experiments/runs/E08_small_cnn/checkpoints/best.pt",
+  "smoke": false,
+  "normalize_values": {
+    "mean": [
+      0.2565,
+      0.227,
+      0.149
+    ],
+    "std": [
+      0.1328,
+      0.1221,
+      0.0952
+    ]
+  }
+}

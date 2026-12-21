@@ -1,0 +1,254 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><title>Erweiterter CFU-Bonus</title><style>body{font:16px/1.6 system-ui;max-width:1200px;margin:40px auto;padding:0 24px;color:#182638}img{max-width:100%}table{font-size:13px;border-collapse:collapse;width:100%}td,th{padding:7px;border-bottom:1px solid #ddd;text-align:right}pre{white-space:pre-wrap;font:inherit}h1,h2{color:#174667}</style><h1>Erweiterter Folien-Bonus</h1><pre>## Erweiterter Folien-Bonus: Grad-CAM, Integrated Gradients und Occlusion
+
+Die W07-Methoden wurden auf drei vorab festgelegten Validierungsbeispielen des unveränderten SmallCNN verglichen: Einzelkolonie 16129, dichte Mischkultur 15346 und Beleuchtungs-Ausreisser 13358. Keine neuen Trainingsläufe, keine neue Testauswertung und keine Änderung der bereits final festgelegten Gruppen-Modellwahl.
+
+**Methode:** Alle Erklärungen beziehen sich auf die log1p-Ausgabe, nicht auf eine Klassenwahrscheinlichkeit. IG verwendet 64 Trapezschritte mit schwarzer und verschwommener Baseline (GaussianBlur-Radius 16 vor der Eingabeskalierung). Die signierten RGB-Attributionen werden summiert; ihre Summe wird gegen f(Input)-f(Baseline) geprüft. Occlusion verwendet 96×96-Patches bei Schrittweite 48 (49 Positionen) und vergleicht Trainings-Mittelfarbe mit Schwarz. Positive Occlusion-Werte bedeuten sinkende Ausgabe nach Maskierung, negative bedeuten steigende Ausgabe.
+
+**Interpretation:**
+- 16129: Grad-CAM und IG betonen die einzelne Kolonie. Die Occlusion mit Mittelfarbe senkt die Vorhersage beim Abdecken dieser Region. Schwarze Patches verändern auch Hintergrundbereiche und können die Ausgabe erhöhen. Der Füllwert beeinflusst die Erklärung sichtbar.
+- 15346: IG hebt lokale Koloniestrukturen hervor, Grad-CAM zeigt breite Bereiche, Occlusion grosse Regionen. Das Modell unterschätzt dennoch stark (104 → 46.1). Eine plausible Erklärungskarte beweist keine korrekte Zählung; die Methoden haben unterschiedliche räumliche Auflösung.
+- 13358: Grad-CAM zeigt positive Beiträge überwiegend an Rand/Umgebung. Occlusion im Inneren kann die Ausgabe erhöhen; IG zeigt dort auch negative Beiträge. Dies ist mit einer Fehlreaktion auf diese Bildkonstellation vereinbar. Es beweist weder eine isolierte Farbursache noch einen systematischen Effekt für die gesamte Spezies.
+
+**Numerische Prüfung:** Der grösste absolute IG-Completeness-Rest beträgt rund 0.0093 log1p-Einheiten. Nahezu vollständige numerische Attribution ist kein Nachweis einer kausalen Erklärung. Rohdaten und Restfehler liegen in integrated_gradients_completeness.csv und den NPZ-Dateien.
+
+**Visualisierung und Grenzen:** IG-Farbskalen sind pro Karte symmetrisch am 99.5-Perzentil des absoluten Werts abgeschnitten; gesättigte Extremwerte sind mit Pfeilen an der Farbskala gekennzeichnet. Die unveränderten Rohattributionen bleiben gespeichert. Farben zwischen Methoden/Bildern sind wegen unterschiedlicher Einheiten und Skalen nicht absolut vergleichbar. Schwarze Baseline, Blur und maskierte Bilder können ausserhalb der Trainingsverteilung liegen; ein verdecktes Bild hat zudem keine unveränderte echte Koloniezahl. Drei ausgewählte Beispiele sind kein repräsentativer Robustheitsnachweis. Übervertrauen in überzeugende Heatmaps vermeiden (W07).
+
+### Untergruppen und Fairness-Einordnung
+AGAR enthält keine Menschen und keine geschützten demografischen Merkmale. Demographic Parity oder Equalized Odds werden deshalb nicht als erfüllte soziale Fairnesskriterien behauptet. Stattdessen werden Fehler nach Spezies/Dichte, die Häufigkeit des Zählbereichs 25–250 sowie Vorhersagerate, TPR, FPR und PPV ausgewiesen. Wahrheitslabels werden für kategoriale Entscheidungen zur Vermeidung numerischer log1p-Rücktransformationsfehler auf ganze Zahlen gerundet.
+
+Beim finalen Gruppenmodell E16 liegt der Val-MAE bei B. subtilis bei 2.209 (n=13), bei Mischkulturen bei 1.644 (n=203). Die Häufigkeit des Bereichs 25–250 unterscheidet sich stark; gleiche Vorhersageraten pro Spezies wären daher kein sinnvolles pauschales Ziel. Ein TPR von 1 bei nur elf positiven B.-subtilis-Beispielen beweist keine perfekte Robustheit. Fehlende Nenner werden als NaN statt als perfekte Werte ausgegeben. Dies ist eine Leistungs-/Verteilungsanalyse, kein demografischer Fairnessnachweis.
+
+### Unsicherheit und Referenzen
+Für sechs Modellvergleiche wurde ein gepaarter Bootstrap mit 2000 Wiederholungen über die 607 Petrischalen-Gruppen der 621 Val-Bilder gerechnet. Negative MAE-Differenz bedeutet Vorteil gegenüber E00_baseline_cscs. Diese Intervalle berücksichtigen die Auswahl der Schalen, nicht die Trainingsseed-Streuung; sie sind explorativ und keine mehrfachtestkorrigierten Signifikanzbelege. Finale Testdaten wurden dafür nicht verwendet.
+
+Eine ausschliesslich auf Train bestimmte konstante Median-Referenz (12 Kolonien) erreicht Val-MAE 14.754. Das SmallCNN hat 2,354,145 Parameter (rund 8.98 MiB FP32-Gewichte), der ResNet18-Regressor 11,177,025 (42.64 MiB). Diese Zahlen enthalten keine Aktivierungen, Optimiererzustände oder gemessenen Geschwindigkeitsvorteile. Pruning oder Distillation wurden damit nicht durchgeführt.
+</pre><h2>Methodenvergleich 16129</h2><img src="16129_method_comparison.png"><h2>Methodenvergleich 15346</h2><img src="15346_method_comparison.png"><h2>Methodenvergleich 13358</h2><img src="13358_method_comparison.png"><h2>Integrated Gradients: Completeness</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>image_id</th>
+      <th>baseline</th>
+      <th>output_difference</th>
+      <th>attribution_sum</th>
+      <th>completeness_residual</th>
+      <th>steps</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>16129</td>
+      <td>blur</td>
+      <td>0.181427</td>
+      <td>0.179297</td>
+      <td>-0.002129</td>
+      <td>64</td>
+    </tr>
+    <tr>
+      <td>16129</td>
+      <td>black</td>
+      <td>-0.845513</td>
+      <td>-0.847128</td>
+      <td>-0.001615</td>
+      <td>64</td>
+    </tr>
+    <tr>
+      <td>15346</td>
+      <td>blur</td>
+      <td>3.111243</td>
+      <td>3.102036</td>
+      <td>-0.009208</td>
+      <td>64</td>
+    </tr>
+    <tr>
+      <td>15346</td>
+      <td>black</td>
+      <td>2.322462</td>
+      <td>2.320148</td>
+      <td>-0.002313</td>
+      <td>64</td>
+    </tr>
+    <tr>
+      <td>13358</td>
+      <td>blur</td>
+      <td>0.472639</td>
+      <td>0.473190</td>
+      <td>0.000551</td>
+      <td>64</td>
+    </tr>
+    <tr>
+      <td>13358</td>
+      <td>black</td>
+      <td>-1.023465</td>
+      <td>-1.024005</td>
+      <td>-0.000540</td>
+      <td>64</td>
+    </tr>
+  </tbody>
+</table><h2>Gepaarter Schalen-Bootstrap auf Val</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>run</th>
+      <th>reference</th>
+      <th>n_images</th>
+      <th>n_dish_groups</th>
+      <th>delta_mae</th>
+      <th>ci95_low</th>
+      <th>ci95_high</th>
+      <th>bootstrap_repetitions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>E03_no_augment</td>
+      <td>E00_baseline_cscs</td>
+      <td>621</td>
+      <td>607</td>
+      <td>0.6889</td>
+      <td>0.4996</td>
+      <td>0.8977</td>
+      <td>2000</td>
+    </tr>
+    <tr>
+      <td>E06_loss_mse</td>
+      <td>E00_baseline_cscs</td>
+      <td>621</td>
+      <td>607</td>
+      <td>-0.0835</td>
+      <td>-0.2245</td>
+      <td>0.0257</td>
+      <td>2000</td>
+    </tr>
+    <tr>
+      <td>E02_res512</td>
+      <td>E00_baseline_cscs</td>
+      <td>621</td>
+      <td>607</td>
+      <td>-0.0094</td>
+      <td>-0.1120</td>
+      <td>0.0903</td>
+      <td>2000</td>
+    </tr>
+    <tr>
+      <td>E16_density_r50</td>
+      <td>E00_baseline_cscs</td>
+      <td>621</td>
+      <td>607</td>
+      <td>-0.4901</td>
+      <td>-0.6557</td>
+      <td>-0.3558</td>
+      <td>2000</td>
+    </tr>
+    <tr>
+      <td>E08_small_cnn</td>
+      <td>E00_baseline_cscs</td>
+      <td>621</td>
+      <td>607</td>
+      <td>1.8320</td>
+      <td>1.5260</td>
+      <td>2.1521</td>
+      <td>2000</td>
+    </tr>
+    <tr>
+      <td>E08_small_cnn_katharina</td>
+      <td>E00_baseline_cscs</td>
+      <td>621</td>
+      <td>607</td>
+      <td>1.7957</td>
+      <td>1.5197</td>
+      <td>2.0920</td>
+      <td>2000</td>
+    </tr>
+  </tbody>
+</table><h2>Finales Modell: Speziesgruppen auf Val</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>run</th>
+      <th>group</th>
+      <th>n</th>
+      <th>mae</th>
+      <th>prevalence_countable</th>
+      <th>predicted_positive_rate</th>
+      <th>countable_sensitivity</th>
+      <th>false_positive_rate</th>
+      <th>countable_precision</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>E16_density_r50</td>
+      <td>B.subtilis</td>
+      <td>13</td>
+      <td>2.209</td>
+      <td>0.846</td>
+      <td>0.846</td>
+      <td>1.000</td>
+      <td>0.000</td>
+      <td>1.000</td>
+    </tr>
+    <tr>
+      <td>E16_density_r50</td>
+      <td>C.albicans</td>
+      <td>94</td>
+      <td>0.766</td>
+      <td>0.213</td>
+      <td>0.191</td>
+      <td>0.900</td>
+      <td>0.000</td>
+      <td>1.000</td>
+    </tr>
+    <tr>
+      <td>E16_density_r50</td>
+      <td>E.coli</td>
+      <td>99</td>
+      <td>0.718</td>
+      <td>0.354</td>
+      <td>0.354</td>
+      <td>1.000</td>
+      <td>0.000</td>
+      <td>1.000</td>
+    </tr>
+    <tr>
+      <td>E16_density_r50</td>
+      <td>P.aeruginosa</td>
+      <td>106</td>
+      <td>0.606</td>
+      <td>0.264</td>
+      <td>0.264</td>
+      <td>1.000</td>
+      <td>0.000</td>
+      <td>1.000</td>
+    </tr>
+    <tr>
+      <td>E16_density_r50</td>
+      <td>S.aureus</td>
+      <td>77</td>
+      <td>0.746</td>
+      <td>0.377</td>
+      <td>0.377</td>
+      <td>1.000</td>
+      <td>0.000</td>
+      <td>1.000</td>
+    </tr>
+    <tr>
+      <td>E16_density_r50</td>
+      <td>mixed</td>
+      <td>203</td>
+      <td>1.644</td>
+      <td>0.310</td>
+      <td>0.300</td>
+      <td>0.905</td>
+      <td>0.029</td>
+      <td>0.934</td>
+    </tr>
+    <tr>
+      <td>E16_density_r50</td>
+      <td>none</td>
+      <td>29</td>
+      <td>0.107</td>
+      <td>0.000</td>
+      <td>0.000</td>
+      <td>NaN</td>
+      <td>0.000</td>
+      <td>NaN</td>
+    </tr>
+  </tbody>
+</table></html>

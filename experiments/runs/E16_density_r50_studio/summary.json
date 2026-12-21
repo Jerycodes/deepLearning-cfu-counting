@@ -1,0 +1,22 @@
+{
+  "run": "E16_density_r50_studio",
+  "finished": "2026-12-16 12:21",
+  "git_commit": "6acfd44",
+  "device": "mps",
+  "n_train": 3053,
+  "n_val": 621,
+  "epochs_run": 20,
+  "best_epoch": 20,
+  "train_loss_best": 0.83201,
+  "val_loss_best": 1.00767,
+  "val_mae": 0.9869,
+  "val_rmse": 2.7454,
+  "val_smape": 15.116,
+  "val_r2": 0.9797,
+  "val_bias": -0.2143,
+  "val_acc_within_3_or_10pct": 96.94,
+  "minutes": 7.3,
+  "checkpoint": "/Users/_dlrunner/runner-4/_work/deepLearning-cfu-counting/deepLearning-cfu-counting/experiments/runs/E16_density_r50_studio/checkpoints/best.pt",
+  "smoke": false,
+  "normalize_values": null
+}

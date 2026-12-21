@@ -1,0 +1,19 @@
+# Welle 2 – Seeds für die Kandidaten, Fehler-getriebene Experimente, Dichtekarten-Modell.
+# Format: <run_name> <config> [KEY=VALUE ...]   ·   Start (Clariden): sbatch scripts/cscs/queue.sbatch configs/queues/wave2.txt
+# Referenz: E00_baseline_cscs (+ s7, s123) aus Welle 1, gleiche Hardware.
+#
+# Seeds: sind E06 (MSE) und E02_res512 wirklich besser/gleich gut wie die Baseline?
+E06_loss_mse_s7        E06_loss_mse      train.seed=7    author=Josip
+E06_loss_mse_s123      E06_loss_mse      train.seed=123  author=Josip
+E02_res512_s7          E02_res512        train.seed=7    train.batch_size=32  author=Josip
+E02_res512_s123        E02_res512        train.seed=123  train.batch_size=32  author=Josip
+# Aus der Fehleranalyse abgeleitet
+E12_jitter04           E12_jitter04                      # kontrastarme Kolonien (13358)
+E13_resnet34           E13_resnet34                      # Modellgrösse
+E13_resnet50           E13_resnet50
+# Eigenes Modell: Dichtekarte (verschmolzene Kolonien), mit 3 Seeds wie die Baseline
+E14_density            E14_density
+E14_density_s7         E14_density       train.seed=7    author=Josip
+E14_density_s123       E14_density       train.seed=123  author=Josip
+# Kandidat bestes Modell (Kombination, kein Ein-Faktor-Experiment)
+E15_mse_res512         E15_mse_res512

@@ -1,0 +1,27 @@
+{
+  "run": "E00_baseline",
+  "split": null,
+  "subsets": [
+    "lowres"
+  ],
+  "external": "makrai",
+  "date": "2026-12-15 21:10",
+  "git_commit": "02be4f6",
+  "metrics": {
+    "mae": 77.79404108274758,
+    "rmse": 134.25386101983364,
+    "smape": 54.49738127936019,
+    "mape": 45.52869371004492,
+    "r2": 0.2925420071467235,
+    "bias": -37.12161882875896,
+    "median_ae": 27.305023193359375,
+    "acc_within_3_or_10pct": 21.951219512195124,
+    "n": 369,
+    "empty_sensitivity": NaN,
+    "empty_specificity": 0.981029810298103,
+    "empty_precision": 0.0,
+    "countable_sensitivity": 0.7370892018779343,
+    "countable_specificity": 0.6602564102564102,
+    "countable_precision": 0.7476190476190476
+  }
+}

@@ -1,0 +1,52 @@
+data:
+  prepared: agar_lowres_1024
+  split_file: data/splits/grouped_v1.csv
+  subsets:
+  - lowres
+  include_empty: true
+  input_size: 512
+  target: log1p
+  normalize: imagenet
+  augment: true
+  augment_params:
+    hflip: true
+    vflip: true
+    rot90: true
+    rotate_deg: 0
+    color_jitter: 0.2
+  max_train_images: null
+  max_val_images: null
+model:
+  arch: resnet18
+  pretrained: true
+  freeze_backbone: false
+  dropout: 0.2
+  head_hidden: 0
+train:
+  epochs: 20
+  batch_size: 32
+  eval_batch_size: 64
+  lr: 0.0003
+  weight_decay: 0.0001
+  optimizer: adamw
+  scheduler: cosine
+  loss: mse
+  early_stopping_patience: 6
+  select_metric: val_mae
+  seed: 42
+  num_workers: 16
+  amp: true
+tracking:
+  wandb: false
+  wandb_project: cfu-counting
+  wandb_entity: null
+name: E15_mse_res512
+description: 'Kandidat bestes Modell: MSE-Loss + 512 px'
+author: Josip
+created: '2026-12-08'
+hypothesis: Kombination der zwei Faktoren, die in Welle 1 nicht schlechter als die
+  Baseline waren (E06 MSE 1.42, E02_res512 1.50). Kein Ein-Faktor-Experiment, sondern
+  Kandidat für das finale Modell; Entscheid erst nach den Seed-Wiederholungen von
+  E06/E02_res512.
+based_on: E00_baseline
+config_path: /users/jjukic/deepLearning-cfu-counting/configs/experiments/E15_mse_res512.yaml

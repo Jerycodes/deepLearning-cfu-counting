@@ -1,0 +1,7 @@
+# Welle 3 – Finalisten absichern: ResNet50 mit Seeds, Dichtekarte mit ResNet50-Encoder (3 Seeds).
+# Start (Clariden, debug-Partition): sbatch -p debug -t 00:30:00 scripts/cscs/queue.sbatch configs/queues/wave3.txt
+E13_resnet50_s7        E13_resnet50      train.seed=7    author=Josip
+E13_resnet50_s123      E13_resnet50      train.seed=123  author=Josip
+E16_density_r50        E16_density_r50
+E16_density_r50_s7     E16_density_r50   train.seed=7    author=Josip
+E16_density_r50_s123   E16_density_r50   train.seed=123  author=Josip

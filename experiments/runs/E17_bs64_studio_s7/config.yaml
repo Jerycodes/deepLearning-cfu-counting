@@ -1,0 +1,53 @@
+data:
+  prepared: agar_lowres_1024
+  split_file: data/splits/grouped_v1.csv
+  subsets:
+  - lowres
+  include_empty: true
+  input_size: 384
+  target: log1p
+  normalize: imagenet
+  augment: true
+  augment_params:
+    hflip: true
+    vflip: true
+    rot90: true
+    rotate_deg: 0
+    color_jitter: 0.2
+  max_train_images: null
+  max_val_images: null
+model:
+  arch: resnet18
+  pretrained: true
+  freeze_backbone: false
+  dropout: 0.2
+  head_hidden: 0
+train:
+  epochs: 20
+  batch_size: 64
+  eval_batch_size: 64
+  lr: 0.0003
+  weight_decay: 0.0001
+  optimizer: adamw
+  scheduler: cosine
+  loss: l1
+  early_stopping_patience: 6
+  select_metric: val_mae
+  seed: 7
+  num_workers: 6
+  amp: true
+tracking:
+  wandb: false
+  wandb_project: cfu-counting
+  wandb_entity: null
+name: E17_bs64_studio_s7
+description: 'Faktor Batchgrösse: 64 statt 32'
+author: Jeremy
+created: '2026-12-09'
+hypothesis: 'Die Batchgrösse ist ein klassischer Trainings-Hyperparameter. Nur die
+  Batchgrösse ändert sich (lr bleibt 3e-4, keine Skalierung), damit es ein Ein-Faktor-Vergleich
+  gegen E00_baseline_cscs ist. Grössere Batches = halb so viele Optimierungsschritte
+  in 20 Epochen bei gleicher Lernrate. Erwartung: glattere Lernkurve, aber Val-MAE
+  leicht schlechter (Netz nach 20 Epochen weniger weit trainiert, ähnlich E09_lr_1e-4).'
+based_on: E00_baseline
+config_path: /Users/_dlrunner/runner-2/_work/deepLearning-cfu-counting/deepLearning-cfu-counting/configs/experiments/E17_bs64.yaml

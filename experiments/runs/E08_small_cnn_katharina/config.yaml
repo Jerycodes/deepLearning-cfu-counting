@@ -1,0 +1,58 @@
+data:
+  prepared: agar_lowres_1024
+  split_file: data/splits/grouped_v1.csv
+  subsets:
+  - lowres
+  include_empty: true
+  input_size: 384
+  target: log1p
+  normalize: train_stats
+  augment: true
+  augment_params:
+    hflip: true
+    vflip: true
+    rot90: true
+    rotate_deg: 0
+    color_jitter: 0.2
+  max_train_images: null
+  max_val_images: null
+model:
+  arch: small_cnn
+  pretrained: false
+  freeze_backbone: false
+  dropout: 0.3
+  head_hidden: 0
+train:
+  epochs: 30
+  batch_size: 32
+  eval_batch_size: 64
+  lr: 0.001
+  weight_decay: 0.0001
+  optimizer: adamw
+  scheduler: cosine
+  loss: l1
+  early_stopping_patience: 8
+  select_metric: val_mae
+  seed: 42
+  num_workers: 2
+  amp: true
+tracking:
+  wandb: false
+  wandb_project: cfu-counting
+  wandb_entity: null
+name: E08_small_cnn
+description: 'Eigenes Modell: kleines VGG-artiges CNN (2.4 Mio. Parameter) von Grund
+  auf'
+author: Katharina
+created: '2026-10-21'
+hypothesis: 'Bewertungsraster Punkt 7. Ein kleines CNN mit Global Average Pooling
+  kann lokale Kolonie-Muster
+
+  summieren. Erwartung: schlechter als das vortrainierte ResNet18, aber deutlich besser
+  als der
+
+  triviale Median-Schätzer; braucht mehr Epochen und Train-Statistik zur Normalisierung.
+
+  '
+based_on: E00_baseline
+config_path: /content/deepLearning-cfu-counting/configs/experiments/E08_small_cnn.yaml

@@ -1,0 +1,34 @@
+{
+  "run": "E08_small_cnn_katharina",
+  "finished": "2026-12-09 13:05",
+  "git_commit": "",
+  "device": "cuda",
+  "n_train": 3053,
+  "n_val": 621,
+  "epochs_run": 14,
+  "best_epoch": 6,
+  "train_loss_best": 0.27516,
+  "val_loss_best": 0.23404,
+  "val_mae": 3.3009,
+  "val_rmse": 6.4279,
+  "val_smape": 35.256,
+  "val_r2": 0.8889,
+  "val_bias": -1.5999,
+  "val_acc_within_3_or_10pct": 68.76,
+  "minutes": 20.8,
+  "checkpoint": "/content/deepLearning-cfu-counting/experiments/runs/E08_small_cnn/checkpoints/best.pt",
+  "smoke": false,
+  "normalize_values": {
+    "mean": [
+      0.2565,
+      0.227,
+      0.149
+    ],
+    "std": [
+      0.1328,
+      0.1221,
+      0.0952
+    ]
+  },
+  "original_run": "E08_small_cnn"
+}

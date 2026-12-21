@@ -1,0 +1,7 @@
+{
+  "source_branch": "exp/E02_res224",
+  "source_commit": "eca7efdcf027a08016646a0d4952a69b48db7e71",
+  "original_run": "E02_res224",
+  "imported_run": "E02_res224",
+  "reason": "Import from separate experiment branch."
+}

@@ -1,0 +1,10 @@
+name: E13_resnet50
+description: 'Tieferes Backbone: ResNet50'
+author: Josip
+created: '2026-12-08'
+based_on: E00_baseline
+hypothesis: Wie E13_resnet34, eine Stufe grösser (25 Mio. Parameter, Bottleneck-Blöcke).
+  Zusammen mit E00/E13_resnet34 zeigt das den Effekt der Modellgrösse als Kurve statt
+  als Einzelpunkt.
+model:
+  arch: resnet50

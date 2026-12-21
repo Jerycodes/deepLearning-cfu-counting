@@ -7,7 +7,7 @@
 # Roh-AGAR: der Ordner, der "dataset/" und "training_lists/" enthält (31 GB, nur wer die Rohdaten hat)
 agar_root: /Users/<name>/deeplearning/AGAR_dataset
 
-# Makrai et al. 2023, vorbereitet mit prepare_makrai.py (Ordner mit images/ und labels.csv)
+# Makrai et al. 2023, vorbereitet mit scripts/prepare_makrai.py (Ordner mit images/ und labels.csv)
 makrai_root: /Users/<name>/Documents/01_studium/module_material/27_deep_learning/project/makrai_prep
 
 # Vorbereitete (verkleinerte) Bilder fürs Training: enthält z.B. agar_lowres_1024/

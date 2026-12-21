@@ -15,6 +15,7 @@ import argparse
 import json
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import torch
 
@@ -27,22 +28,55 @@ from cfu.models import build_model
 from cfu.utils import get_device, git_commit, now_str
 
 
-def load_run(run: str, device=None):
-    run_dir = repo_root() / "experiments" / "runs" / run
-    cfg = load_yaml(run_dir / "config.yaml")
-    device = device or get_device()
-    model = build_model(cfg).to(device)
-    ckpt = run_dir / "checkpoints" / "best.pt"
-    if not ckpt.exists():
+def find_checkpoint(run: str) -> Path | None:
+    """Checkpoint eines Laufs: erst im Run-Ordner, dann unter checkpoint_root. None, wenn keiner da ist
+    (Checkpoints sind nicht im Git, sie liegen dort, wo trainiert wurde)."""
+    ckpt = repo_root() / "experiments" / "runs" / run / "checkpoints" / "best.pt"
+    if ckpt.exists():
+        return ckpt
+    try:
         from cfu.paths import get_path
 
         alt = get_path("checkpoint_root") / run / "best.pt"
-        if alt.exists():
-            ckpt = alt
-        else:
-            raise FileNotFoundError(f"Kein Checkpoint für {run}: {ckpt} (auch nicht unter checkpoint_root)")
+    except Exception:
+        return None
+    return alt if alt.exists() else None
+
+
+def load_run(run: str, device=None):
+    run_dir = repo_root() / "experiments" / "runs" / run
+    cfg = load_yaml(run_dir / "config.yaml")
+    # Frühere train_stats-Läufe haben die Statistiken nur in summary.json.
+    if cfg["data"].get("normalize") == "train_stats" and not cfg["data"].get("normalize_values"):
+        summary_path = run_dir / "summary.json"
+        summary = json.loads(summary_path.read_text(encoding="utf-8")) if summary_path.exists() else {}
+        values = summary.get("normalize_values")
+        if not values or not values.get("mean") or not values.get("std"):
+            raise ValueError(f"Trainingsnormalisierung fehlt für {run}; Auswertung abgebrochen.")
+        cfg["data"]["normalize_values"] = values
+    device = device or get_device()
+    # Die Gewichte kommen vollständig aus dem Checkpoint: ImageNet-Gewichte nicht erst herunterladen
+    # (spart Zeit und funktioniert auch ohne Internet). cfg selbst bleibt unverändert.
+    build_cfg = json.loads(json.dumps(cfg))
+    if isinstance(build_cfg.get("model"), dict):
+        build_cfg["model"]["pretrained"] = False
+    model = build_model(build_cfg).to(device)
+    ckpt = find_checkpoint(run)
+    if ckpt is None:
+        raise FileNotFoundError(f"Kein Checkpoint für {run}: weder in {run_dir / 'checkpoints'} noch unter checkpoint_root")
     model.load_state_dict(torch.load(ckpt, map_location=device, weights_only=True))
     return cfg, model, run_dir, device
+
+
+def true_counts(tab: pd.DataFrame, y_t: np.ndarray, target: str) -> np.ndarray:
+    """Wahre Koloniezahl pro Bild.
+
+    Beim Dichtekarten-Ziel kommt sie aus der Tabelle (n_colonies): Die Zielkarte entsteht aus den AGAR-Boxen, und für
+    externe Daten ohne diese Boxen (Makrai) wäre ihre Summe 0. Für AGAR ist n_colonies gleich der Kartensumme.
+    """
+    if target == "density" and "n_colonies" in tab.columns:
+        return tab["n_colonies"].to_numpy(dtype=float)
+    return to_counts(y_t, target)
 
 
 def evaluate_table(cfg: dict, model, table: pd.DataFrame, device, label: str) -> tuple[dict, pd.DataFrame]:
@@ -50,9 +84,10 @@ def evaluate_table(cfg: dict, model, table: pd.DataFrame, device, label: str) ->
     y_t, y_p, idx, _ = predict(model, loader, device)
     target = cfg["data"].get("target", "log1p")
     tab = table.reset_index(drop=True).iloc[idx]
-    cols = [c for c in ["image_id", "source", "subset", "species", "background", "count_class", "density_bin", "dish_group"] if c in tab.columns]
+    cols = [c for c in ["image_id", "source", "subset", "species", "background", "count_class", "density_bin", "dish_group",
+                        "camera", "pair_id"] if c in tab.columns]  # camera/pair_id nur bei externen Daten (Makrai)
     df = tab[cols].copy()
-    df["y_true"] = to_counts(y_t, target)
+    df["y_true"] = true_counts(tab, y_t, target)
     df["y_pred"] = to_counts(y_p, target)
     df["abs_error"] = (df["y_pred"] - df["y_true"]).abs()
     m = regression_metrics(df["y_true"], df["y_pred"])
@@ -123,7 +158,8 @@ def main(argv=None):
 
 def _write_eval_json(path: Path, m: dict, args, cfg: dict):
     with open(path, "w") as f:
-        json.dump({"run": args.run, "split": args.split, "subsets": args.subsets or cfg["data"].get("subsets"),
+        # Bei externen Daten gibt es keinen AGAR-Split; «subsets» nennt dann die Trainings-Subsets des Modells
+        json.dump({"run": args.run, "split": None if args.external else args.split, "subsets": args.subsets or cfg["data"].get("subsets"),
                    "external": args.external, "date": now_str(), "git_commit": git_commit(), "metrics": m}, f, indent=2)
 
 

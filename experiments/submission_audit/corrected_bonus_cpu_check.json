@@ -1,0 +1,56 @@
+[
+  {
+    "image_id": "14665",
+    "saved_prediction": 48.418358,
+    "cpu_prediction": 48.4183349609375,
+    "heat_shape": [
+      384,
+      384
+    ]
+  },
+  {
+    "image_id": "15346",
+    "saved_prediction": 46.135117,
+    "cpu_prediction": 46.13510513305664,
+    "heat_shape": [
+      384,
+      384
+    ]
+  },
+  {
+    "image_id": "13358",
+    "saved_prediction": 0.6604546,
+    "cpu_prediction": 0.6604544520378113,
+    "heat_shape": [
+      384,
+      384
+    ]
+  },
+  {
+    "image_id": "16129",
+    "saved_prediction": 0.98385817,
+    "cpu_prediction": 0.9838581681251526,
+    "heat_shape": [
+      384,
+      384
+    ]
+  },
+  {
+    "image_id": "13155",
+    "saved_prediction": 0.9918806,
+    "cpu_prediction": 0.9918808341026306,
+    "heat_shape": [
+      384,
+      384
+    ]
+  },
+  {
+    "image_id": "14816",
+    "saved_prediction": 0.99559945,
+    "cpu_prediction": 0.9955992102622986,
+    "heat_shape": [
+      384,
+      384
+    ]
+  }
+]

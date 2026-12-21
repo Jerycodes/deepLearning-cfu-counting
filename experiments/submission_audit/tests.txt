@@ -1,0 +1,8 @@
+pytest -q
+10 passed in 40.22s
+CPU, lokale isolierte Testumgebung, Windows.
+Notebook-Schema und Python-Zellsyntax geprüft.
+Sechs Bonusvorhersagen mit echtem Checkpoint auf CPU nachgerechnet.
+Kein erneutes Training auf echten Daten, keine neue Testset-Auswertung.
+
+Erweiterter Folien-Bonus: 13 passed in 33.51s, inklusive numerischer IG-Completeness und Occlusion-Rand-/Füllwerttests. Neue Erklärungen auf drei Val-Bildern tatsächlich lokal ausgeführt. Kein neuer finaler Test.

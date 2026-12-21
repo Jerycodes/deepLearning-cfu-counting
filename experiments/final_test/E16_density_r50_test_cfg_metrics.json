@@ -1,0 +1,27 @@
+{
+  "run": "E16_density_r50",
+  "split": "test",
+  "subsets": [
+    "lowres"
+  ],
+  "external": null,
+  "date": "2026-12-08 22:19",
+  "git_commit": "",
+  "metrics": {
+    "mae": 0.9861664369654255,
+    "rmse": 2.708001455257877,
+    "smape": 13.670934265744997,
+    "mape": 8.791699164066474,
+    "r2": 0.9822751240572304,
+    "bias": -0.22222502817081843,
+    "median_ae": 0.4344104528427124,
+    "acc_within_3_or_10pct": 96.73913043478261,
+    "n": 1012,
+    "empty_sensitivity": 0.9696969696969697,
+    "empty_specificity": 0.9968287526427061,
+    "empty_precision": 0.9552238805970149,
+    "countable_sensitivity": 0.9781818181818182,
+    "countable_specificity": 0.9959294436906377,
+    "countable_precision": 0.9889705882352942
+  }
+}

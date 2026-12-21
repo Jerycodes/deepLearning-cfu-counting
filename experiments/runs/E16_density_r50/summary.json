@@ -1,0 +1,22 @@
+{
+  "run": "E16_density_r50",
+  "finished": "2026-12-08 21:59",
+  "git_commit": "",
+  "device": "cuda",
+  "n_train": 3053,
+  "n_val": 621,
+  "epochs_run": 20,
+  "best_epoch": 20,
+  "train_loss_best": 0.84639,
+  "val_loss_best": 1.03989,
+  "val_mae": 1.0151,
+  "val_rmse": 2.6906,
+  "val_smape": 14.889,
+  "val_r2": 0.9805,
+  "val_bias": -0.2152,
+  "val_acc_within_3_or_10pct": 95.81,
+  "minutes": 1.8,
+  "checkpoint": "/users/jjukic/deepLearning-cfu-counting/experiments/runs/E16_density_r50/checkpoints/best.pt",
+  "smoke": false,
+  "normalize_values": null
+}

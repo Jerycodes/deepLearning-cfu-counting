@@ -1,4 +1,4 @@
-"""Fehleranalyse und Vergleich von Läufen (Bewertungsraster Punkte 8–10).
+"""Fehleranalyse und Vergleich von Läufen.
 
 Alle Funktionen arbeiten mit den im Repo gespeicherten Artefakten (results.csv, history.csv, val_predictions.csv),
 brauchen also weder GPU noch Rohdaten – jedes Gruppenmitglied kann sie im Notebook ausführen.
@@ -17,10 +17,15 @@ from cfu.tracking import load_results
 RUNS = repo_root() / "experiments" / "runs"
 
 
-def results_table(sort_by: str = "val_mae", columns: list[str] | None = None) -> pd.DataFrame:
+def results_table(sort_by: str = "val_mae", columns: list[str] | None = None,
+                  include_smoke: bool = False) -> pd.DataFrame:
+    """Übersicht aller Läufe. Smoke-Läufe (Name enthält «smoke», nur Pipeline-Test mit 1–2 Epochen) werden
+    standardmässig ausgeblendet; sie bleiben in results.csv stehen (nichts löschen)."""
     df = load_results()
     if df.empty:
         return df
+    if not include_smoke:
+        df = df[~df["run"].astype(str).str.contains("smoke", case=False)]
     cols = columns or ["run", "arch", "pretrained", "freeze_backbone", "input_size", "target", "loss", "augment",
                        "lr", "batch_size", "best_epoch", "epochs_run", "val_mae", "val_rmse", "val_smape", "val_r2", "minutes"]
     return df.sort_values(sort_by)[[c for c in cols if c in df.columns]].reset_index(drop=True)

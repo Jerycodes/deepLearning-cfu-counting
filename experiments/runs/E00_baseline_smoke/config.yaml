@@ -1,0 +1,65 @@
+data:
+  prepared: agar_lowres_1024
+  split_file: data/splits/grouped_v1.csv
+  subsets:
+  - lowres
+  include_empty: true
+  input_size: 384
+  target: log1p
+  normalize: imagenet
+  augment: true
+  augment_params:
+    hflip: true
+    vflip: true
+    rot90: true
+    rotate_deg: 0
+    color_jitter: 0.2
+  max_train_images: null
+  max_val_images: null
+model:
+  arch: resnet18
+  pretrained: true
+  freeze_backbone: false
+  dropout: 0.2
+  head_hidden: 0
+train:
+  epochs: 20
+  batch_size: 32
+  eval_batch_size: 64
+  lr: 0.0003
+  weight_decay: 0.0001
+  optimizer: adamw
+  scheduler: cosine
+  loss: l1
+  early_stopping_patience: 6
+  select_metric: val_mae
+  seed: 42
+  num_workers: 2
+  amp: true
+tracking:
+  wandb: false
+  wandb_project: cfu-counting
+  wandb_entity: null
+name: E00_baseline_smoke
+description: 'Baseline: ResNet18 (ImageNet) feingetunt, lower-res, 384 px, log1p-Ziel,
+  L1-Loss, Augmentation'
+author: Jeremy
+created: '2026-10-21'
+hypothesis: 'Ein vortrainiertes ResNet18 mit Regressionskopf lernt die Koloniezahl
+  aus dem Gesamtbild, wenn die
+
+  Kolonien gross genug bleiben (lower-res: Median-Kolonie ~4 % der Bildbreite = ~16
+  px bei 384 px).
+
+  Erwartung: Val-MAE deutlich unter dem trivialen Modell «immer Median» (~12 Kolonien)
+  und sMAPE unter
+
+  30 %. Das log1p-Ziel soll die rechtsschiefe Verteilung (Median 13, max 225) entschärfen;
+  L1 ist
+
+  robust gegen Ausreisser.
+
+  '
+based_on: null
+config_path: /users/jjukic/deepLearning-cfu-counting/configs/experiments/E00_baseline.yaml
+overwrite: true

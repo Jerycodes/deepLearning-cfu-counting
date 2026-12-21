@@ -1,0 +1,22 @@
+{
+  "run": "E00_baseline_studio",
+  "finished": "2026-12-15 23:27",
+  "git_commit": "4220eee",
+  "device": "mps",
+  "n_train": 3053,
+  "n_val": 621,
+  "epochs_run": 20,
+  "best_epoch": 20,
+  "train_loss_best": 0.12564,
+  "val_loss_best": 0.08506,
+  "val_mae": 1.4508,
+  "val_rmse": 3.3304,
+  "val_smape": 13.923,
+  "val_r2": 0.9702,
+  "val_bias": -0.4163,
+  "val_acc_within_3_or_10pct": 93.56,
+  "minutes": 6.3,
+  "checkpoint": "/Users/_dlrunner/runner-3/_work/deepLearning-cfu-counting/deepLearning-cfu-counting/experiments/runs/E00_baseline_studio/checkpoints/best.pt",
+  "smoke": false,
+  "normalize_values": null
+}

@@ -1,0 +1,13 @@
+name: E12_jitter04
+description: Stärkerer Farb-/Kontrast-Jitter (0.4 statt 0.2)
+author: Josip
+created: '2026-12-08'
+based_on: E00_baseline
+hypothesis: 'Fehleranalyse E00 (Bild 13358): kontrastarme B. subtilis auf dunklem
+  Grund werden stark unterzählt. Mehr Helligkeits-/Kontrastvariation im Training soll
+  das Netz robuster gegen schwachen Kontrast machen. Erwartung: kleinerer Fehler bei
+  B. subtilis, Gesamt-MAE gleich oder besser; Risiko: zu starker Jitter verwischt
+  schwache Kolonien.'
+data:
+  augment_params:
+    color_jitter: 0.4
