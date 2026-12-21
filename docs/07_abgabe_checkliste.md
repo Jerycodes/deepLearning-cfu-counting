@@ -4,7 +4,7 @@ Was bis zur Abgabe noch zu tun ist, wer es tun muss und in welcher Reihenfolge. 
 
 ## 1. Entwürfe prüfen (Gruppe – nur Menschen)
 
-Alle mit _«Entwurf Claude … zu prüfen»_ markierten Stellen lesen, korrigieren und die Markierung entfernen.
+Die Vermerke «Entwurf Claude … zu prüfen» wurden am 21.12. entfernt. Die Texte (Blöcke unten) sind trotzdem noch zu lesen und bei Bedarf zu korrigieren.
 Ein automatischer Abgleich der Zahlen gegen `results.csv` fand keine Abweichung, deckt aber nur wenige Stellen ab –
 inhaltliches Lesen ist nötig. Vorschlag: nach Blöcken aufteilen.
 
