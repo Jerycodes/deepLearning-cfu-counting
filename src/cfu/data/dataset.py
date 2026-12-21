@@ -142,6 +142,9 @@ class CFUDataset(Dataset):
 
 def to_counts(pred: np.ndarray, target: str) -> np.ndarray:
     """Modell-Output zurück in den Zähl-Raum (für Metriken immer in Kolonien, nie in log)."""
+    if target == "density":  # Dichtekarten [N,1,h,w] -> Summe = Zahl
+        from cfu.data.density import density_to_counts
+        return np.clip(density_to_counts(pred), 0, None)
     out = np.expm1(pred) if target == "log1p" else pred
     return np.clip(out, 0, None)
 
@@ -179,8 +182,14 @@ def build_loaders(cfg: dict, verbose: bool = True) -> dict:
     if data.get("normalize") == "train_stats":
         mean, std = compute_train_mean_std(train_tab)
         cfg["data"]["normalize_values"] = {"mean": mean, "std": std}
-    train_ds = CFUDataset(train_tab, build_transforms(cfg, True, mean, std), data.get("target", "log1p"))
-    val_ds = CFUDataset(val_tab, build_transforms(cfg, False, mean, std), data.get("target", "log1p"))
+    if data.get("target") == "density":
+        from cfu.data.density import DensityDataset, load_colony_points
+        pts = load_colony_points(data.get("boxes_file"))
+        train_ds = DensityDataset(train_tab, cfg, True, mean, std, pts)
+        val_ds = DensityDataset(val_tab, cfg, False, mean, std, pts)
+    else:
+        train_ds = CFUDataset(train_tab, build_transforms(cfg, True, mean, std), data.get("target", "log1p"))
+        val_ds = CFUDataset(val_tab, build_transforms(cfg, False, mean, std), data.get("target", "log1p"))
     nw = int(tr.get("num_workers", 2))
     pin = torch.cuda.is_available()
     train_loader = DataLoader(train_ds, batch_size=int(tr["batch_size"]), shuffle=True, num_workers=nw,
@@ -197,6 +206,10 @@ def build_loaders(cfg: dict, verbose: bool = True) -> dict:
 def build_eval_loader(cfg: dict, table: pd.DataFrame, batch_size: int | None = None) -> DataLoader:
     """Loader ohne Augmentation für Val/Test/extern (gleiche Normalisierung wie im Training)."""
     nv = cfg["data"].get("normalize_values") or {}
-    ds = CFUDataset(table, build_transforms(cfg, False, nv.get("mean"), nv.get("std")), cfg["data"].get("target", "log1p"))
+    if cfg["data"].get("target") == "density":
+        from cfu.data.density import DensityDataset
+        ds = DensityDataset(table, cfg, False, nv.get("mean"), nv.get("std"))
+    else:
+        ds = CFUDataset(table, build_transforms(cfg, False, nv.get("mean"), nv.get("std")), cfg["data"].get("target", "log1p"))
     bs = batch_size or int(cfg["train"].get("eval_batch_size", cfg["train"]["batch_size"] * 2))
     return DataLoader(ds, batch_size=bs, shuffle=False, num_workers=int(cfg["train"].get("num_workers", 2)))

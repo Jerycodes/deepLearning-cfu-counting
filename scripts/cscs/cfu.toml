@@ -1,0 +1,21 @@
+# Container-Umgebung (EDF) für CSCS Clariden – NGC-PyTorch-Image, läuft nativ auf GH200 (aarch64).
+# Doku: https://docs.cscs.ch/software/ml/pytorch/  ·  https://docs.cscs.ch/software/container-engine/run/
+# Verwendung: srun --environment=$HOME/deepLearning-cfu-counting/scripts/cscs/cfu.toml ...
+image = "nvcr.io#nvidia/pytorch:25.06-py3"
+
+# Nur das Repo und die Lustre-Dateisysteme einbinden (nicht ganz /users, siehe CSCS-Doku)
+mounts = [
+    "/capstor",
+    "/iopsstor",
+    "${HOME}/deepLearning-cfu-counting:${HOME}/deepLearning-cfu-counting",
+]
+workdir = "${HOME}/deepLearning-cfu-counting"
+
+[env]
+CUDA_CACHE_DISABLE = "1"
+PYTHONUNBUFFERED = "1"
+MPLBACKEND = "Agg"
+# Repo gehört dem Host-User -> git im Container sonst «dubious ownership», Journal-Feld «Git» bliebe leer
+GIT_CONFIG_COUNT = "1"
+GIT_CONFIG_KEY_0 = "safe.directory"
+GIT_CONFIG_VALUE_0 = "*"

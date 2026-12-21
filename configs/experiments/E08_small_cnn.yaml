@@ -4,7 +4,7 @@ author: Jeremy
 created: '2026-10-21'
 based_on: E00_baseline
 hypothesis: |
-  Bewertungsraster Punkt 7. Ein kleines CNN mit Global Average Pooling kann lokale Kolonie-Muster
+  Eigenes Netz-Design. Ein kleines CNN mit Global Average Pooling kann lokale Kolonie-Muster
   summieren. Erwartung: schlechter als das vortrainierte ResNet18, aber deutlich besser als der
   triviale Median-Schätzer; braucht mehr Epochen und Train-Statistik zur Normalisierung.
 model:

@@ -1,0 +1,20 @@
+# Welle 1 – zentrale Faktoren, je ein Faktor gegen die Baseline.
+# Format: <run_name> <config> [KEY=VALUE ...]   ·   Start: sbatch scripts/cscs/queue.sbatch configs/queues/wave1.txt
+# Läuft mit 4 GPUs parallel (Zeile i geht an GPU i mod 4).
+#
+# Referenz auf GH200: E00 (T4, Colab) und E02_res224 wurden auf anderer Hardware trainiert. GPU-Typ und
+# Datenladen ändern die Zufallsreihenfolge -> Vergleiche nur innerhalb der Cluster-Läufe ziehen.
+E00_baseline_cscs     E00_baseline      train.seed=42      # Baseline neu auf GH200 (Referenz für alle Vergleiche)
+E00_baseline_s7       E00_baseline      train.seed=7       # Seed-Schwankung der Baseline
+E00_baseline_s123     E00_baseline      train.seed=123
+E03_no_augment        E03_no_augment                       # Augmentation
+E06_loss_mse          E06_loss_mse                         # Loss
+E08_small_cnn         E08_small_cnn                        # eigenes Netz
+E02_res512            E02_res512        train.batch_size=32  # Auflösung; Batch 32 wie E00 (genug Speicher) -> reiner Ein-Faktor-Vergleich
+E02_res224_cscs       E02_res224                           # Auflösung 224 auf derselben Hardware wie res512
+E07_target_count      E07_target_count                     # Zielvariable
+E05_head_only         E05_head_only                        # Kopf vs. Feintuning
+E04_scratch           E04_scratch                          # Vortraining
+E09_lr_1e-3           E09_lr_1e-3                          # Lernrate
+E09_lr_1e-4           E09_lr_1e-4
+E01_paper_split       E01_paper_split                      # Leakage-Effekt

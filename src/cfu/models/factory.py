@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from torch import nn
 
+from cfu.models.density_net import DensityNet
 from cfu.models.resnet_reg import ResNetRegressor
 from cfu.models.small_cnn import SmallCNN
 
@@ -9,6 +10,9 @@ from cfu.models.small_cnn import SmallCNN
 def build_model(cfg: dict) -> nn.Module:
     m = cfg["model"]
     arch = m.get("arch", "resnet18")
+    if arch.endswith("_density"):  # z.B. resnet18_density: Dichtekarten-Netz (data.target: density)
+        return DensityNet(arch=arch.removesuffix("_density"), pretrained=bool(m.get("pretrained", True)),
+                          width=int(m.get("decoder_width", 128)))
     if arch.startswith("resnet"):
         return ResNetRegressor(arch=arch, pretrained=bool(m.get("pretrained", True)),
                                freeze_backbone=bool(m.get("freeze_backbone", False)),

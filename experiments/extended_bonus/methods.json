@@ -1,0 +1,98 @@
+[
+  {
+    "image_id": "16129",
+    "true_count": 1.0,
+    "prediction_count": 0.9838581588163209,
+    "target": "log1p(Koloniezahl)",
+    "patch": 96,
+    "stride": 48,
+    "normalization": {
+      "mean": [
+        0.2565,
+        0.227,
+        0.149
+      ],
+      "std": [
+        0.1328,
+        0.1221,
+        0.0952
+      ]
+    },
+    "ig_blur": {
+      "output_difference": 0.18142664432525635,
+      "attribution_sum": 0.17929735779762268,
+      "completeness_residual": -0.002129286527633667,
+      "steps": 64
+    },
+    "ig_black": {
+      "output_difference": -0.8455128073692322,
+      "attribution_sum": -0.8471277356147766,
+      "completeness_residual": -0.0016149282455444336,
+      "steps": 64
+    }
+  },
+  {
+    "image_id": "15346",
+    "true_count": 103.999985,
+    "prediction_count": 46.13510466702731,
+    "target": "log1p(Koloniezahl)",
+    "patch": 96,
+    "stride": 48,
+    "normalization": {
+      "mean": [
+        0.2565,
+        0.227,
+        0.149
+      ],
+      "std": [
+        0.1328,
+        0.1221,
+        0.0952
+      ]
+    },
+    "ig_blur": {
+      "output_difference": 3.111243486404419,
+      "attribution_sum": 3.1020355224609375,
+      "completeness_residual": -0.009207963943481445,
+      "steps": 64
+    },
+    "ig_black": {
+      "output_difference": 2.3224616050720215,
+      "attribution_sum": 2.320148229598999,
+      "completeness_residual": -0.002313375473022461,
+      "steps": 64
+    }
+  },
+  {
+    "image_id": "13358",
+    "true_count": 54.000004,
+    "prediction_count": 0.6604544723181449,
+    "target": "log1p(Koloniezahl)",
+    "patch": 96,
+    "stride": 48,
+    "normalization": {
+      "mean": [
+        0.2565,
+        0.227,
+        0.149
+      ],
+      "std": [
+        0.1328,
+        0.1221,
+        0.0952
+      ]
+    },
+    "ig_blur": {
+      "output_difference": 0.4726390838623047,
+      "attribution_sum": 0.4731897711753845,
+      "completeness_residual": 0.000550687313079834,
+      "steps": 64
+    },
+    "ig_black": {
+      "output_difference": -1.0234649181365967,
+      "attribution_sum": -1.0240050554275513,
+      "completeness_residual": -0.0005401372909545898,
+      "steps": 64
+    }
+  }
+]

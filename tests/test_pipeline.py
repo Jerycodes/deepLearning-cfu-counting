@@ -72,24 +72,25 @@ def test_train_and_evaluate(synthetic, tmp_path):
     labels = pd.read_csv(prepared / "agar_lowres_1024" / "labels.csv", dtype={"image_id": str})
     if len(set(split["image_id"]) & set(labels["image_id"])) < 20:
         pytest.skip("Split im Repo gehört zu den echten Daten, nicht zum synthetischen Klon")
-    cmd = [sys.executable, "-m", "cfu.train", "--config", "E08_small_cnn", "--smoke", "--name", "pytest_run",
-           "--set", "data.input_size=64", "--set", "train.num_workers=0", "--set", "train.batch_size=8"]
-    r = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True)
-    assert r.returncode == 0, r.stderr[-2000:]
-    run_dir = ROOT / "experiments" / "runs" / "pytest_run_smoke"
-    assert (run_dir / "summary.json").exists() and (run_dir / "val_predictions.csv").exists()
-    r = subprocess.run([sys.executable, "-m", "cfu.evaluate", "--run", "pytest_run_smoke"], cwd=ROOT, env=env, capture_output=True, text=True)
-    assert r.returncode == 0, r.stderr[-2000:]
-    # aufräumen (Testlauf soll nicht im Repo landen)
+    # results.csv und JOURNAL.md byte-genau sichern und am Ende wiederherstellen: cfu.train hängt dort an,
+    # der Testlauf soll aber keine Spur hinterlassen (Regel 3 – Resultate nie umschreiben, auch nicht das Format).
     import shutil
-    shutil.rmtree(run_dir, ignore_errors=True)
-    res = ROOT / "experiments" / "results.csv"
-    df = pd.read_csv(res)
-    df[df["run"] != "pytest_run_smoke"].to_csv(res, index=False)
-    journal = ROOT / "experiments" / "JOURNAL.md"
-    text = journal.read_text(encoding="utf-8")
-    marker = "<!-- run:pytest_run_smoke -->"
-    if marker in text:
-        start = text.rfind("\n## ", 0, text.index(marker))
-        nxt = text.find("\n## ", text.index(marker))
-        journal.write_text(text[:start] + (text[nxt:] if nxt >= 0 else "\n"), encoding="utf-8")
+    protected = [ROOT / "experiments" / "results.csv", ROOT / "experiments" / "JOURNAL.md"]
+    backup = {f: f.read_bytes() for f in protected if f.exists()}
+    run_dir = ROOT / "experiments" / "runs" / "pytest_run_smoke"
+    try:
+        cmd = [sys.executable, "-m", "cfu.train", "--config", "E08_small_cnn", "--smoke", "--name", "pytest_run",
+               "--set", "data.input_size=64", "--set", "train.num_workers=0", "--set", "train.batch_size=8"]
+        r = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr[-2000:]
+        assert (run_dir / "summary.json").exists() and (run_dir / "val_predictions.csv").exists()
+        r = subprocess.run([sys.executable, "-m", "cfu.evaluate", "--run", "pytest_run_smoke"], cwd=ROOT, env=env,
+                           capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr[-2000:]
+    finally:
+        shutil.rmtree(run_dir, ignore_errors=True)
+        for f in protected:
+            if f in backup:
+                f.write_bytes(backup[f])
+            elif f.exists():
+                f.unlink()

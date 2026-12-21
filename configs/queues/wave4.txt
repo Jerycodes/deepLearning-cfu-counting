@@ -1,0 +1,6 @@
+# Welle 4 – die letzten Experimente aus dem Plan vom Oktober (JOURNAL.md): Subset dark und Kombination.
+# Daten: EIN vorbereiteter Ordner agar_lowres_dark_1024 (lower-res + dark) für beide Läufe – spart eine
+# zweite Kopie der dark-Bilder; E10 nutzt daraus nur das Subset dark (data.subsets bleibt [dark]).
+# Start (Clariden): sbatch -p debug -t 00:30:00 scripts/cscs/queue.sbatch configs/queues/wave4.txt
+E10_dark            E10_dark          data.prepared=agar_lowres_dark_1024  author=Josip
+E11_lowres_dark     E11_lowres_dark   author=Josip

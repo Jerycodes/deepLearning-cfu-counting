@@ -1,15 +1,19 @@
+# Mindestversionen. Getestet mit: Mac (Python 3.12, torch 2.14.1, torchvision 0.29.1, numpy 2.5.4, pandas 3.0.6)
+# und CSCS Clariden (Container nvcr.io/nvidia/pytorch:25.06-py3, siehe scripts/cscs/cfu.toml).
+# Genauer Stand der Cluster-Läufe: requirements-lock.txt (pip freeze im Clariden-Container), sobald erzeugt.
+
 # Minimal für Datenskripte (Index, Duplikate, Splits, Bildvorbereitung)
-numpy
-pandas
-pyyaml
-pillow
-matplotlib
+numpy>=1.26
+pandas>=2.0
+pyyaml>=6.0
+pillow>=10.0
+matplotlib>=3.8
 
 # Training / Notebook (in Colab bereits vorhanden)
-torch
-torchvision
-tqdm
-scipy
+torch>=2.6          # ältere Versionen ungetestet (get_device nutzt torch.accelerator, sonst cuda/mps)
+torchvision>=0.21   # transforms.v2
+tqdm>=4.66
+scipy>=1.11
 
 # Optional
 # wandb

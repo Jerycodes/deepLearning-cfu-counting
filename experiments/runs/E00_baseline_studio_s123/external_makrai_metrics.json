@@ -1,0 +1,27 @@
+{
+  "run": "E00_baseline_studio_s123",
+  "split": null,
+  "subsets": [
+    "lowres"
+  ],
+  "external": "makrai",
+  "date": "2026-12-16 12:23",
+  "git_commit": "6acfd44+dirty",
+  "metrics": {
+    "mae": 75.84127703599813,
+    "rmse": 143.3869873689992,
+    "smape": 48.02164746085745,
+    "mape": 36.507664602277515,
+    "r2": 0.19301294338389463,
+    "bias": -62.32377724280848,
+    "median_ae": 19.103145599365234,
+    "acc_within_3_or_10pct": 28.72628726287263,
+    "n": 369,
+    "empty_sensitivity": NaN,
+    "empty_specificity": 0.989159891598916,
+    "empty_precision": 0.0,
+    "countable_sensitivity": 0.9154929577464789,
+    "countable_specificity": 0.5576923076923077,
+    "countable_precision": 0.7386363636363636
+  }
+}

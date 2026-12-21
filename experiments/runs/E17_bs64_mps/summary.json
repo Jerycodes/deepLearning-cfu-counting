@@ -1,0 +1,22 @@
+{
+  "run": "E17_bs64_mps",
+  "finished": "2026-12-15 23:44",
+  "git_commit": "4220eee+dirty",
+  "device": "mps",
+  "n_train": 3053,
+  "n_val": 621,
+  "epochs_run": 20,
+  "best_epoch": 17,
+  "train_loss_best": 0.1451,
+  "val_loss_best": 0.09063,
+  "val_mae": 1.4678,
+  "val_rmse": 3.1924,
+  "val_smape": 20.657,
+  "val_r2": 0.9726,
+  "val_bias": -0.2143,
+  "val_acc_within_3_or_10pct": 90.98,
+  "minutes": 18.6,
+  "checkpoint": "/Users/jeremynathan/deeplearning/deepLearning-cfu-counting/experiments/runs/E17_bs64_mps/checkpoints/best.pt",
+  "smoke": false,
+  "normalize_values": null
+}

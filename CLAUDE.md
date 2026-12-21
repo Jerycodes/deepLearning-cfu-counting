@@ -13,7 +13,7 @@ Aufgabe: **Koloniezählung (CFU) auf Agarplatten** – ein CNN schätzt aus dem 
 (**Bildregression**: Bild → Zahl). Datensatz **AGAR** (Majchrowska et al. 2021, 18'000 Fotos, 5 Spezies, Boxen pro
 Kolonie). Externer Generalisierungstest ganz am Schluss: **Makrai et al. 2023** (369 Smartphone-Fotos, 24 Spezies).
 
-Abgabe **18.12.2026, 12:00** auf Moodle: Colab/Jupyter-Notebook mit vorgegebener Struktur und **Experimentierjournal**;
+Abgabe **23.12.2026, 12:00** (vom Dozenten vom 18.12. verschoben) auf Moodle: Colab/Jupyter-Notebook mit vorgegebener Struktur und **Experimentierjournal**;
 GitHub-Link erlaubt, Repo muss dann öffentlich sein. Bewertet wird nach einem 11-Punkte-Raster (Datensatzanalyse,
 Splitting, Metriken, Augmentation, Loss, Baseline-Modell, eigenes Modell, Performance-Vergleich, Parameterstudien,
 Fehleranalyse, Bonus Explainability) – vollständig in `docs/01_auftrag_bewertung.md`.
@@ -21,7 +21,7 @@ Fehleranalyse, Bonus Explainability) – vollständig in `docs/01_auftrag_bewert
 **Das Ziel ist nicht der beste Score**, sondern systematisches Experimentieren: Welche Faktoren beeinflussen das Zählen,
 wie stark, und warum? Jedes Experiment hat eine Hypothese, jedes Resultat steht im Journal, alles ist reproduzierbar.
 
-## Was bereits gemacht und entschieden wurde (Stand 21.10.2026)
+## Was bereits gemacht und entschieden wurde (Stand 08.12.2026)
 
 - **Datensatz-Wechsel:** Erst Makrai (klein, frei), seit 16.10. der vollständige AGAR-Datensatz (31 GB tar) als
   Haupt- und Testdatensatz. Makrai bleibt als externer «Deployment»-Test.
@@ -43,14 +43,29 @@ wie stark, und warum? Jedes Experiment hat eine Hypothese, jedes Resultat steht 
 - **Modell:** vortrainiertes ResNet18 mit Regressionskopf (Baseline), eigenes SmallCNN (VGG-artig, GAP) als Vergleich.
   Ziel `log1p(Zahl)`, Loss L1, label-erhaltende Augmentation (Flips, Drehungen, Farbjitter – **keine Crops**).
   Metriken im Zähl-Raum: MAE (Haupt), RMSE, sMAPE, R², Bias, acc@3, MAE pro Dichteklasse.
-- **Experimentplan E00–E11** in `experiments/JOURNAL.md` (Configs in `configs/experiments/`): Baseline, Paper-Split,
-  Auflösung, Augmentation, Vortraining, Kopf vs. Feintuning, Loss, Zielvariable, eigenes CNN, Lernrate, Subsets.
+- **Experimente E00–E16 gelaufen** (Configs in `configs/experiments/`, Wellen in `configs/queues/`, Training auf
+  CSCS Clariden via `scripts/cscs/` und Colab): Baseline, Paper-Split, Auflösung, Augmentation, Vortraining, Kopf vs.
+  Feintuning, Loss, Zielvariable, eigenes CNN, Lernrate, Subsets, Farbjitter, ResNet34/50, Dichtekarten (E14/E16).
+  Wichtige Läufe mit Seeds 42/7/123 wiederholt.
+- **Finaler Test durchgeführt (einmalig, abgeschlossen):** Modell vorab auf Val gewählt = `E16_density_r50`
+  (Dichtekarte, ResNet50). Test-MAE 0.99 vs. Baseline `E00_baseline_cscs` 1.41 (Bootstrap-KI der Differenz
+  [−0.52, −0.32]). Dateien in `experiments/final_test/`. **Testset danach nicht mehr verwenden.**
+- **Cross-Domain (nur Val):** Spezialisten versagen auf der fremden Kamera (MAE 11–28); gemischtes Training (E11) hilft.
 - **Protokoll:** git-basiert. Config pro Experiment (mit `hypothesis`), `cfu.train` schreibt Run-Ordner, Zeile in
-  `experiments/results.csv` und Journal-Eintrag automatisch; der Mensch ergänzt die Interpretation. W&B optional.
-- **Infrastruktur:** Training in Colab (T4), Daten als ZIP im eigenen Drive oder per Link; Branch-Modell
-  main/dev/exp/feat/sandbox (`CONTRIBUTING.md`); CI-Tests mit synthetischem Mini-AGAR (`tests/`).
-- **Noch offen:** erster echter Lauf E00 in Colab; Projektvorgaben-Dokument (Notebook-Struktur) von Moodle einarbeiten;
-  Gruppenmitglieder im README eintragen; Makrai-ZIP für den externen Test bereitstellen.
+  `experiments/results.csv` und Journal-Eintrag automatisch; der Mensch ergänzt die Interpretation. Smoke-Läufe
+  bleiben in `results.csv`, werden aber von `cfu.analysis.results_table` ausgeblendet.
+- **Infrastruktur:** CSCS (Clariden) und Colab; Branch-Modell main/dev/exp/feat/sandbox (`CONTRIBUTING.md`);
+  CI-Tests mit synthetischem Mini-AGAR (`tests/`).
+- **Nachtrag 15.12.2026:** Makrai-Test mit der Baseline E00 durchgeführt (Hintergrund ist der grösste Faktor, die Spezies
+  nicht der Hauptgrund); Integrated Gradients mit Sanity Check als zweite Erklärmethode; alle Gruppen-Branches in `abgabe/integration`.
+- **Nachtrag 16.12.2026:** Batchgrösse (E17) auf Mac Studio (3 Seeds) und MacBook gerechnet – im Bereich 16–64 kein messbarer
+  Effekt; Läufe heissen `*_studio` / `*_mps`, Vergleich nur mit der Referenz vom selben Gerät.
+- **Nachtrag 16.12.2026 (Makrai mit E16):** E16 auf dem Mac Studio neu trainiert (`E16_density_r50_studio`, Val 0.99 wie auf
+  Clariden) und auf Makrai ausgewertet: Die Dichtekarte überträgt sich schlechter als die Baseline (sMAPE 57 % gegenüber 41–48 %,
+  drei Studio-Seeds), vor allem bei 1–10 und über 225 Kolonien. Hintergrund bleibt der robusteste Faktor; der Spezies-Befund vom
+  15.12. gilt nur abgeschwächt (nicht der Hauptgrund). Finale Modellwahl unverändert.
+- **Noch offen (Abgabe 23.12.2026, 12:00):** Interpretations-Entwürfe im Journal prüfen; PR `abgabe/integration` → `dev` → `main`;
+  Repo öffentlich machen, falls GitHub-Link abgegeben wird.
 
 ## Regeln, die Claude einhalten muss
 
@@ -68,6 +83,10 @@ wie stark, und warum? Jedes Experiment hat eine Hypothese, jedes Resultat steht 
    label-erhaltend, Normalisierung nur aus Train, bestes Checkpoint nach Val-Metrik, Early Stopping, Seeds.
 8. **Branches:** nichts direkt auf `main`; Experimente auf `exp/<NAME>`, Code auf `feat/...`, PR nach `dev`.
 9. Sprache im Repo: Deutsch (Code-Kommentare und Doku), Variablen/Funktionen Englisch.
+10. **Das Notebook ist die Abgabe: kein Bezug auf das Bewertungsraster** (keine «Raster N», «Bewertungsraster»,
+    Punkte oder Note) – weder im Markdown noch in Ausgaben (eingebettetes Journal, Config-Hypothesen). Das Notebook
+    begründet inhaltlich. Das Raster steht nur intern in `docs/01_auftrag_bewertung.md`. Vor der Abgabe prüfen:
+    `grep -c -E 'Raster|Bewertung' notebooks/cfu_counting.ipynb` muss 0 ergeben.
 
 ## Wo was liegt
 

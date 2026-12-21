@@ -11,12 +11,15 @@ import torch
 from torch import nn
 
 
-def build_loss(name: str) -> nn.Module:
+def build_loss(name: str, count_weight: float = 1.0) -> nn.Module:
     name = (name or "l1").lower()
     if name in ("l1", "mae"):
         return nn.L1Loss()
     if name in ("mse", "l2"):
         return nn.MSELoss()
+    if name == "density":  # Dichtekarten-Modell: Pixel-MSE + Zählterm (cfu.data.density)
+        from cfu.data.density import DensityLoss
+        return DensityLoss(count_weight)
     if name in ("huber", "smooth_l1"):
         return nn.HuberLoss(delta=1.0)
     raise ValueError(f"Unbekannte Loss-Funktion: {name}")

@@ -9,6 +9,7 @@ dem Lauf interpretiert – und jede/r in der Gruppe kann jedes Resultat nachvoll
 |---|---|---|
 | Plan | `configs/experiments/<NAME>.yaml` | alle Parameter (nur Abweichungen vom Basis-Experiment), `hypothesis`, `author`, `created`, `based_on` |
 | Aufzeichnung | `experiments/runs/<NAME>/` + `results.csv` | aufgelöste Config, pro Epoche Loss/Metriken, beste Epoche, Val-Vorhersagen pro Bild, Lernkurven, Git-Commit, Gerät, Dauer |
+| Anschauen | `experiments/runs/<NAME>/report.html` | ein HTML-Report pro Lauf (automatisch): Kennzahlen, Lernkurven, Fehler nach Dichte/Spezies, Konfusionsmatrix, Precision/Recall, Beispielbilder, sortierbare Tabelle aller Vorhersagen, Journal-Eintrag – im Browser öffnen, keine Daten nötig |
 | Erkenntnis | `experiments/JOURNAL.md` | automatischer Faktenblock + menschliche Interpretation + nächster Schritt |
 
 ## Ablauf
@@ -21,7 +22,9 @@ python scripts/new_experiment.py --name E03_no_augment --base E00_baseline --set
 # 2) Training (Colab GPU). Schreibt runs/E03_no_augment/, results.csv und ersetzt den Journal-Eintrag durch die Fakten
 python -m cfu.train --config E03_no_augment
 
-# 3) Interpretation ins Journal (Hypothese bestätigt? Lernkurven? Fehler wo?), Tabelle aktualisieren, committen
+# 3) Report anschauen (experiments/runs/E03_no_augment/report.html im Browser), Interpretation ins Journal
+#    (Hypothese bestätigt? Lernkurven? Fehler wo?), Report und Tabelle aktualisieren, committen
+python scripts/run_report.py --run E03_no_augment
 python scripts/results_table.py
 git add configs experiments && git commit -m "E03: ohne Augmentation – MAE 3.8 (Baseline 3.1)" && git push
 ```
@@ -32,7 +35,7 @@ Pipeline prüfen ohne GPU-Zeit: `python -m cfu.train --config E00_baseline --smo
 ## Was ein Experiment vollständig macht («Definition of Done»)
 
 1. Config mit Hypothese im Repo.
-2. Run-Ordner mit `history.csv`, `summary.json`, `val_predictions.csv`, `plots/` im Repo (Checkpoint auf Drive).
+2. Run-Ordner mit `history.csv`, `summary.json`, `val_predictions.csv`, `plots/`, `report.html` im Repo (Checkpoint auf Drive).
 3. Zeile in `results.csv`.
 4. Journal-Eintrag mit Interpretation **und** nächstem Schritt.
 5. Vergleich mit der Baseline in einem Satz (besser/schlechter, um wie viel, bei welchen Dichten).

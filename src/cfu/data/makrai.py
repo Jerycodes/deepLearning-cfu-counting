@@ -1,6 +1,6 @@
 """Makrai et al. 2023 (figshare 22022540) als externer Generalisierungstest.
 
-Erwartet den Ordner `makrai_prep/` aus dem früheren Projektstand (prepare_makrai.py):
+Erwartet den Ordner `makrai_prep/`, erzeugt mit `scripts/prepare_makrai.py` (aus den figshare-Originalen):
     images/<name>.jpg, labels.csv mit Spalten image (Dateiname), count, species, background, camera, pair_id, split
 
 Alle 369 Bilder werden als EIN externer Testsatz behandelt (split = 'external'): Das Modell wird auf AGAR
@@ -45,4 +45,11 @@ def makrai_index(makrai_root: str | Path) -> pd.DataFrame:
     df.loc[df["dish_group"] == "", "dish_group"] = "single_" + df.loc[df["dish_group"] == "", "image_id"]
     df["density_bin"] = df["n_colonies"].apply(density_bin)
     df["split"] = "external"
-    return df[INDEX_COLUMNS + ["density_bin", "split"]]
+    # Zusatzspalten für die Fehleranalyse (nicht Teil des AGAR-Index): Handy-Modell und Platten-Paar
+    # (dieselbe Platte einmal auf schwarzem, einmal auf weissem Hintergrund fotografiert)
+    extra = []
+    for col in ("camera", "pair_id"):
+        if col in lab.columns:
+            df[col] = lab[col].fillna("").astype(str)
+            extra.append(col)
+    return df[INDEX_COLUMNS + ["density_bin", "split"] + extra]

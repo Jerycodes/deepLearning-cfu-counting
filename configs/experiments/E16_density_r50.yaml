@@ -1,0 +1,16 @@
+name: E16_density_r50
+description: Dichtekarte mit ResNet50-Encoder (Kombination der zwei stärksten Befunde)
+author: Josip
+created: '2026-12-08'
+based_on: E00_baseline
+hypothesis: 'Welle 2: Dichtekarte (E14, 3 Seeds 1.20/1.20/1.21) und ResNet50 (E13,
+  1.19, ein Seed) senken den Val-MAE je um ~0.3 gegenüber der Baseline (1.50). Beide
+  greifen das Kernproblem dichter/verschmolzener Platten an, aber auf verschiedene
+  Art (Ziel vs. Kapazität). Erwartung: Kombination mindestens so gut wie das bessere
+  der beiden; ob sich die Effekte addieren, ist offen. Kandidat für das finale Modell.'
+model:
+  arch: resnet50_density
+data:
+  target: density
+train:
+  loss: density

@@ -1,0 +1,24 @@
+{
+  "run": "E00_baseline",
+  "n_images": 34,
+  "steps": 32,
+  "ig_baseline": "GaussianBlur radius 16",
+  "median_box_area_fraction": 0.04534573025173611,
+  "median_gradcam_in_boxes": 0.06952771544456482,
+  "median_ig_pos_in_boxes": 0.42727695405483246,
+  "median_gradcam_random_in_boxes": 0.05039352551102638,
+  "median_ig_pos_random_in_boxes": 0.05836879275739193,
+  "median_lift_gradcam": 1.3916650012826541,
+  "median_lift_ig": 6.734286583756643,
+  "median_lift_ig_random": 1.2314516048894786,
+  "share_images_ig_better_than_gradcam": 1.0,
+  "median_sanity_rho_gradcam": 0.1998904684644971,
+  "median_sanity_rho_ig": 0.7171933152559034,
+  "max_abs_completeness_residual": 0.10573267936706543,
+  "showcase": [
+    "16129",
+    "13358",
+    "15346",
+    "15009"
+  ]
+}
