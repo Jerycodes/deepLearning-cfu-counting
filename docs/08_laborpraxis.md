@@ -87,6 +87,14 @@ Erklärbarkeit, Fazit) und als Quelle für zwei Hypothesen, die wir an den AGAR-
   damit man weiss, dass es für diesen Zweck gut funktioniert.
 - Andere Laborfachleute hätten eventuell weitere Anforderungen.
 
+## Idee: nach Spezies zählen (22.12.2026)
+
+- Mischplatten nach Bakterium getrennt zählen, also pro Platte ein Etikett je Spezies: eine Zahl für die eine Art, eine für
+  die andere. Dann gäbe es ein Modell, das auch bei einer Kontamination nur zählt, was gewünscht ist.
+- Als Versuch: ein Modell nur auf Platten mit einer Spezies trainieren (z.B. *E. coli*) und prüfen, ob es auf Mischplatten
+  mit *E. coli* auch nur die *E. coli* zählt.
+- Beides im Projekt als Experiment E18 geprüft (Notebook Teil 11, Journal).
+
 ## Was das für unser Projekt heisst
 
 | Aus der Laborpraxis | Im Projekt |
@@ -104,4 +112,4 @@ Erklärbarkeit, Fazit) und als Quelle für zwei Hypothesen, die wir an den AGAR-
 | Punkt mit dem Stift auf jede gezählte Kolonie | Dichtekarte und Integrated Gradients zeigen ebenfalls Punkte – so liesse sich eine Zählung prüfen |
 | Precision, Recall, F1 | vorhanden für Entscheide (leer? Dichteklasse?); pro Kolonie bräuchte es Punkte → Peaks der Dichtekarte mit den Boxen abgleichen (offen) |
 | Resultate für verschiedene Szenarien | Fehler nach Dichte, Spezies, Defekt/Kontamination, Rand, Kamera (Cross-Domain), Labor und Hintergrund (Makrai) |
-| was gezählt wird, hängt vom Zweck ab | AGAR zählt alle Spezies einer Mischkultur; 15009/15844: Label folgt dem AGAR-Protokoll |
+| was gezählt wird, hängt vom Zweck ab | AGAR zählt alle Spezies einer Mischkultur; 15009/15844: Label folgt dem AGAR-Protokoll; E18: nach Spezies zählen geprüft (Teil 11) |
