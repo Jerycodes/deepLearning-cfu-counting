@@ -1012,3 +1012,33 @@ Josips neue redaktionelle Änderungen von feat/abgabe-fazit (4e6e22f) mit Kathar
 <!-- nachtrag:vermerke-21-12 -->
 - Die Vermerke «Entwurf Claude … zu prüfen» wurden auf Wunsch von Josip aus dem Journal und aus dem Notebook-Fazit entfernt. Inhalt und Zahlen der Einträge sind unverändert.
 - Herkunft: Die so markierten Interpretationen wurden mit Claude (KI) entworfen.
+
+## E18_ecoli_rein_studio — Idee aus der Laborpraxis: nur E.-coli-Reinkulturen im Training – zählt das Modell dann nur E. coli?
+<!-- run:E18_ecoli_rein_studio -->
+- **Datum / Autor:** 2026-12-22 12:21 / Jeremy  (Git db66565)
+- **Hypothese / Warum:** Idee aus der Laborpraxis (Jeremy, 22.12.2026): Ein Modell nur auf Platten mit einer Spezies trainieren (hier E. coli, dazu leere Platten wie in der Baseline) und prüfen, ob es auf Mischplatten mit E. coli nur die E.-coli-Kolonien zählt. Erwartung: Das Modell lernt «Kolonie», nicht «E. coli». Auf E.-coli-Reinkulturen zählt es etwa so gut wie die Baseline; auf Reinkulturen anderer Spezies zählt es deren Kolonien zu einem grossen Teil mit, auf Mischplatten liegt es zwischen der E.-coli-Zahl und der Gesamtzahl. Ausgewertet zusätzlich auf allen Val-Platten (cfu.evaluate --all-species), kein Testset.
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
+- **Resultat (Val, beste Epoche 6/12):** MAE **1.35** · RMSE 2.41 · sMAPE 34.5 % · R² 0.986 · Bias -0.05 · 0.6 min auf mps
+- **Artefakte:** `experiments/runs/E18_ecoli_rein_studio/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
+- **Nächster Schritt:** _(ausfüllen)_
+
+## E18_ecoli_rein_studio_s7 — Idee aus der Laborpraxis: nur E.-coli-Reinkulturen im Training – zählt das Modell dann nur E. coli?
+<!-- run:E18_ecoli_rein_studio_s7 -->
+- **Datum / Autor:** 2026-12-22 12:23 / Jeremy  (Git db66565+dirty)
+- **Hypothese / Warum:** Idee aus der Laborpraxis (Jeremy, 22.12.2026): Ein Modell nur auf Platten mit einer Spezies trainieren (hier E. coli, dazu leere Platten wie in der Baseline) und prüfen, ob es auf Mischplatten mit E. coli nur die E.-coli-Kolonien zählt. Erwartung: Das Modell lernt «Kolonie», nicht «E. coli». Auf E.-coli-Reinkulturen zählt es etwa so gut wie die Baseline; auf Reinkulturen anderer Spezies zählt es deren Kolonien zu einem grossen Teil mit, auf Mischplatten liegt es zwischen der E.-coli-Zahl und der Gesamtzahl. Ausgewertet zusätzlich auf allen Val-Platten (cfu.evaluate --all-species), kein Testset.
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 7
+- **Resultat (Val, beste Epoche 18/20):** MAE **1.08** · RMSE 1.99 · sMAPE 54.4 % · R² 0.990 · Bias -0.23 · 1.3 min auf mps
+- **Artefakte:** `experiments/runs/E18_ecoli_rein_studio_s7/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
+- **Nächster Schritt:** _(ausfüllen)_
+
+## E18_ecoli_rein_studio_s123 — Idee aus der Laborpraxis: nur E.-coli-Reinkulturen im Training – zählt das Modell dann nur E. coli?
+<!-- run:E18_ecoli_rein_studio_s123 -->
+- **Datum / Autor:** 2026-12-22 12:25 / Jeremy  (Git db66565+dirty)
+- **Hypothese / Warum:** Idee aus der Laborpraxis (Jeremy, 22.12.2026): Ein Modell nur auf Platten mit einer Spezies trainieren (hier E. coli, dazu leere Platten wie in der Baseline) und prüfen, ob es auf Mischplatten mit E. coli nur die E.-coli-Kolonien zählt. Erwartung: Das Modell lernt «Kolonie», nicht «E. coli». Auf E.-coli-Reinkulturen zählt es etwa so gut wie die Baseline; auf Reinkulturen anderer Spezies zählt es deren Kolonien zu einem grossen Teil mit, auf Mischplatten liegt es zwischen der E.-coli-Zahl und der Gesamtzahl. Ausgewertet zusätzlich auf allen Val-Platten (cfu.evaluate --all-species), kein Testset.
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 123
+- **Resultat (Val, beste Epoche 19/20):** MAE **1.04** · RMSE 2.10 · sMAPE 44.5 % · R² 0.989 · Bias -0.12 · 1.2 min auf mps
+- **Artefakte:** `experiments/runs/E18_ecoli_rein_studio_s123/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
+- **Nächster Schritt:** _(ausfüllen)_
