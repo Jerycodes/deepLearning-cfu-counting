@@ -4,7 +4,7 @@
 Drei Tabellen, damit nur Vergleichbares nebeneinandersteht:
   A) Hauptvergleich: Split grouped_v1, Subset lower-res, Val n=621 (sortiert nach Val-MAE)
   B) Seed-Streuung: Mittelwert ± Standardabweichung pro Experiment (Seeds 42/7/123)
-  C) Andere Protokolle (anderer Split oder anderes Val-Set) – MAE nicht direkt mit A vergleichbar
+  C) Andere Protokolle (anderer Split, anderes Val-Set oder anderes Ziel) – MAE nicht direkt mit A vergleichbar
 
     python scripts/results_table.py
 """
@@ -24,6 +24,8 @@ from cfu.data.splits import _md_table  # noqa: E402
 FINAL_RUN = "E16_density_r50"
 MAIN_SPLIT, MAIN_SUBSETS = "grouped_v1.csv", "lowres"
 SEED_SUFFIX = re.compile(r"_s\d+$")
+# E18 (Spezies-Versuch): gleicher Split, aber Val nur aus E.-coli-Reinkulturen bzw. Ziel = Zahl der E.-coli-Kolonien
+OTHER_PROTOCOL_PREFIXES = ("E18_",)
 
 
 def experiment_name(run: str) -> str:
@@ -44,7 +46,8 @@ def main():
 
     # Lernrate lesbar statt auf drei Nachkommastellen gerundet (3e-4 wurde sonst zu 0.000)
     df["lr"] = df["lr"].map(lambda v: f"{v:.0e}" if pd.notna(v) else "")
-    is_main = (df["split_file"] == MAIN_SPLIT) & (df["subsets"] == MAIN_SUBSETS)
+    is_main = ((df["split_file"] == MAIN_SPLIT) & (df["subsets"] == MAIN_SUBSETS)
+               & ~df["run"].str.startswith(OTHER_PROTOCOL_PREFIXES))
     main_df = df[is_main].drop(columns=["split_file", "subsets"]).reset_index(drop=True)
     other_df = df[~is_main].reset_index(drop=True)
 
@@ -67,7 +70,9 @@ def main():
           _md_table(seed_df.round(3), index=False, floatfmt=".3f"), "",
           "## C) Andere Protokolle – nicht direkt mit A vergleichbar", "",
           "E01: offizieller Paper-Split (mit Leakage). E10/E11: anderes bzw. gemischtes Val-Set (dark n=700, "
-          "lower-res+dark n=1'321); Aufteilung pro Subset und Cross-Domain-Matrix im Journal.", "",
+          "lower-res+dark n=1'321); Aufteilung pro Subset und Cross-Domain-Matrix im Journal. "
+          "E18 (Spezies-Versuch): `E18_ecoli_rein` mit Val nur aus E.-coli-Reinkulturen und leeren Platten (n=128), "
+          "`E18_ecoli_zaehler` mit Ziel = Zahl der E.-coli-Kolonien; Auswertung auf allen Platten im Notebook (Teil 11).", "",
           _md_table(other_df.round(3), index=False, floatfmt=".3f"), ""]
     out.write_text("\n".join(md), encoding="utf-8")
     print(seed_df.to_string(index=False))

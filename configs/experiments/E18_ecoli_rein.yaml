@@ -1,0 +1,17 @@
+name: E18_ecoli_rein
+description: 'Idee aus der Laborpraxis: nur E.-coli-Reinkulturen im Training – zählt
+  das Modell dann nur E. coli?'
+author: Jeremy
+created: '2026-12-22'
+based_on: E00_baseline
+hypothesis: 'Idee aus der Laborpraxis (Jeremy, 22.12.2026): Ein Modell nur auf Platten
+  mit einer Spezies trainieren (hier E. coli, dazu leere Platten wie in der Baseline)
+  und prüfen, ob es auf Mischplatten mit E. coli nur die E.-coli-Kolonien zählt. Erwartung:
+  Das Modell lernt «Kolonie», nicht «E. coli». Auf E.-coli-Reinkulturen zählt es etwa
+  so gut wie die Baseline; auf Reinkulturen anderer Spezies zählt es deren Kolonien
+  zu einem grossen Teil mit, auf Mischplatten liegt es zwischen der E.-coli-Zahl und
+  der Gesamtzahl. Ausgewertet zusätzlich auf allen Val-Platten (cfu.evaluate --all-species),
+  kein Testset.'
+data:
+  species_filter:
+  - E.coli

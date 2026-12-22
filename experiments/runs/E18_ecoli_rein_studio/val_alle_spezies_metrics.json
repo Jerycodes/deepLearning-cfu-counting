@@ -1,0 +1,27 @@
+{
+  "run": "E18_ecoli_rein_studio",
+  "split": "val",
+  "subsets": [
+    "lowres"
+  ],
+  "external": null,
+  "date": "2026-12-22 12:26",
+  "git_commit": "db66565+dirty",
+  "metrics": {
+    "mae": 7.59904495109624,
+    "rmse": 13.693807512761719,
+    "smape": 70.85119213697739,
+    "mape": 46.02773034473191,
+    "r2": 0.49598376470956806,
+    "bias": -7.229621684694237,
+    "median_ae": 3.261701822280884,
+    "acc_within_3_or_10pct": 50.88566827697263,
+    "n": 621,
+    "empty_sensitivity": 1.0,
+    "empty_specificity": 0.8783783783783784,
+    "empty_precision": 0.2871287128712871,
+    "countable_sensitivity": 0.6292134831460674,
+    "countable_specificity": 1.0,
+    "countable_precision": 1.0
+  }
+}

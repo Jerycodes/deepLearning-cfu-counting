@@ -1,0 +1,58 @@
+data:
+  prepared: agar_lowres_1024
+  split_file: data/splits/grouped_v1.csv
+  subsets:
+  - lowres
+  include_empty: true
+  input_size: 384
+  target: log1p
+  normalize: imagenet
+  augment: true
+  augment_params:
+    hflip: true
+    vflip: true
+    rot90: true
+    rotate_deg: 0
+    color_jitter: 0.2
+  max_train_images: null
+  max_val_images: null
+  count_species: E.coli
+model:
+  arch: resnet18
+  pretrained: true
+  freeze_backbone: false
+  dropout: 0.2
+  head_hidden: 0
+train:
+  epochs: 20
+  batch_size: 32
+  eval_batch_size: 64
+  lr: 0.0003
+  weight_decay: 0.0001
+  optimizer: adamw
+  scheduler: cosine
+  loss: l1
+  early_stopping_patience: 6
+  select_metric: val_mae
+  seed: 7
+  num_workers: 6
+  amp: true
+tracking:
+  wandb: false
+  wandb_project: cfu-counting
+  wandb_entity: null
+name: E18_ecoli_zaehler_studio_s7
+description: 'Idee aus der Laborpraxis: Etikett pro Spezies – Ziel ist nur die Zahl
+  der E.-coli-Kolonien'
+author: Jeremy
+created: '2026-12-22'
+hypothesis: 'Idee aus der Laborpraxis (Jeremy, 22.12.2026): Mischplatten nach Spezies
+  getrennt zählen, also ein Etikett pro Spezies statt einer Zahl pro Platte (aus den
+  AGAR-Boxen), damit ein Modell auch bei Mischkulturen oder Kontamination nur die
+  gewünschte Spezies zählt. Hier für E. coli: alle lower-res-Platten wie in der Baseline,
+  Ziel = Zahl der E.-coli-Kolonien (0 ohne E. coli). Erwartung: Auf Reinkulturen anderer
+  Spezies sagt es nahe 0 voraus, auf Mischplatten nahe der E.-coli-Zahl; dort ist
+  der Fehler höher als auf E.-coli-Reinkulturen, weil sich manche Spezies ähnlich
+  sehen.'
+based_on: E00_baseline
+config_path: /Users/_dlrunner/runner-1/_work/deepLearning-cfu-counting/deepLearning-cfu-counting/configs/experiments/E18_ecoli_zaehler.yaml

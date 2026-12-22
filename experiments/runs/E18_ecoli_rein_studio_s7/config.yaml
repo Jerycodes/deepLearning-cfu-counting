@@ -1,0 +1,59 @@
+data:
+  prepared: agar_lowres_1024
+  split_file: data/splits/grouped_v1.csv
+  subsets:
+  - lowres
+  include_empty: true
+  input_size: 384
+  target: log1p
+  normalize: imagenet
+  augment: true
+  augment_params:
+    hflip: true
+    vflip: true
+    rot90: true
+    rotate_deg: 0
+    color_jitter: 0.2
+  max_train_images: null
+  max_val_images: null
+  species_filter:
+  - E.coli
+model:
+  arch: resnet18
+  pretrained: true
+  freeze_backbone: false
+  dropout: 0.2
+  head_hidden: 0
+train:
+  epochs: 20
+  batch_size: 32
+  eval_batch_size: 64
+  lr: 0.0003
+  weight_decay: 0.0001
+  optimizer: adamw
+  scheduler: cosine
+  loss: l1
+  early_stopping_patience: 6
+  select_metric: val_mae
+  seed: 7
+  num_workers: 6
+  amp: true
+tracking:
+  wandb: false
+  wandb_project: cfu-counting
+  wandb_entity: null
+name: E18_ecoli_rein_studio_s7
+description: 'Idee aus der Laborpraxis: nur E.-coli-Reinkulturen im Training – zählt
+  das Modell dann nur E. coli?'
+author: Jeremy
+created: '2026-12-22'
+hypothesis: 'Idee aus der Laborpraxis (Jeremy, 22.12.2026): Ein Modell nur auf Platten
+  mit einer Spezies trainieren (hier E. coli, dazu leere Platten wie in der Baseline)
+  und prüfen, ob es auf Mischplatten mit E. coli nur die E.-coli-Kolonien zählt. Erwartung:
+  Das Modell lernt «Kolonie», nicht «E. coli». Auf E.-coli-Reinkulturen zählt es etwa
+  so gut wie die Baseline; auf Reinkulturen anderer Spezies zählt es deren Kolonien
+  zu einem grossen Teil mit, auf Mischplatten liegt es zwischen der E.-coli-Zahl und
+  der Gesamtzahl. Ausgewertet zusätzlich auf allen Val-Platten (cfu.evaluate --all-species),
+  kein Testset.'
+based_on: E00_baseline
+config_path: /Users/_dlrunner/runner-4/_work/deepLearning-cfu-counting/deepLearning-cfu-counting/configs/experiments/E18_ecoli_rein.yaml

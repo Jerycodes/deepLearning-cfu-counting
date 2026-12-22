@@ -74,10 +74,16 @@ Deskriptive Streuung weniger Seeds; daraus allein folgt kein Signifikanznachweis
 
 ## C) Andere Protokolle – nicht direkt mit A vergleichbar
 
-E01: offizieller Paper-Split (mit Leakage). E10/E11: anderes bzw. gemischtes Val-Set (dark n=700, lower-res+dark n=1'321); Aufteilung pro Subset und Cross-Domain-Matrix im Journal.
+E01: offizieller Paper-Split (mit Leakage). E10/E11: anderes bzw. gemischtes Val-Set (dark n=700, lower-res+dark n=1'321); Aufteilung pro Subset und Cross-Domain-Matrix im Journal. E18 (Spezies-Versuch): `E18_ecoli_rein` mit Val nur aus E.-coli-Reinkulturen und leeren Platten (n=128), `E18_ecoli_zaehler` mit Ziel = Zahl der E.-coli-Kolonien; Auswertung auf allen Platten im Notebook (Teil 11).
 
 | run | split_file | subsets | arch | pretrained | freeze_backbone | input_size | target | loss | augment | lr | batch_size | best_epoch | epochs_run | val_mae | val_rmse | val_smape | val_r2 | minutes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E18_ecoli_zaehler_studio_s7 | grouped_v1.csv | lowres | resnet18 | True | False | 384 | log1p | l1 | True | 3e-04 | 32 | 18 | 20 | 0.601 | 1.621 | 132.452 | 0.985 | 3.100 |
+| E18_ecoli_zaehler_studio_s123 | grouped_v1.csv | lowres | resnet18 | True | False | 384 | log1p | l1 | True | 3e-04 | 32 | 16 | 20 | 0.606 | 1.753 | 12.439 | 0.983 | 3.100 |
+| E18_ecoli_zaehler_studio | grouped_v1.csv | lowres | resnet18 | True | False | 384 | log1p | l1 | True | 3e-04 | 32 | 11 | 17 | 0.700 | 1.870 | 124.904 | 0.980 | 3.300 |
+| E18_ecoli_rein_studio_s123 | grouped_v1.csv | lowres | resnet18 | True | False | 384 | log1p | l1 | True | 3e-04 | 32 | 19 | 20 | 1.040 | 2.098 | 44.479 | 0.989 | 1.200 |
+| E18_ecoli_rein_studio_s7 | grouped_v1.csv | lowres | resnet18 | True | False | 384 | log1p | l1 | True | 3e-04 | 32 | 18 | 20 | 1.079 | 1.991 | 54.371 | 0.990 | 1.300 |
+| E18_ecoli_rein_studio | grouped_v1.csv | lowres | resnet18 | True | False | 384 | log1p | l1 | True | 3e-04 | 32 | 6 | 12 | 1.353 | 2.409 | 34.457 | 0.986 | 0.600 |
 | E01_paper_split | official_v1.csv | lowres | resnet18 | True | False | 384 | log1p | l1 | True | 3e-04 | 32 | 19 | 20 | 1.494 | 3.599 | 9.109 | 0.968 | 1.700 |
 | E11_lowres_dark | grouped_v1.csv | lowres+dark | resnet18 | True | False | 384 | log1p | l1 | True | 3e-04 | 32 | 12 | 15 | 2.353 | 8.468 | 17.654 | 0.941 | 2.400 |
 | E10_dark | grouped_v1.csv | dark | resnet18 | True | False | 384 | log1p | l1 | True | 3e-04 | 32 | 20 | 20 | 2.578 | 7.743 | 11.850 | 0.969 | 2.000 |

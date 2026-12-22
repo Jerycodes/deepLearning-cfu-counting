@@ -36,6 +36,9 @@ Projekt im Modul *Deep Learning* · FHNW BSc Business Artificial Intelligence ·
   anderen Labor (Makrai et al. 2023) steigt der relative Fehler der Baseline von 12–15 % auf 41–55 % (vier Läufe) – vor allem wegen des
   Hintergrunds, nicht in erster Linie wegen neuer Spezies. Das Dichtekarten-Modell überträgt sich dort noch schlechter (57 %) und meldet bei
   manchen Platten mit wenigen Kolonien null. Details im Notebook, Teil 12.
+- **Zählen nach Spezies (E18, Idee aus der Laborpraxis):** Mit einem Etikett pro Spezies zählt ein Modell nur *E. coli* und übergeht
+  fremde Kolonien, auch auf Mischplatten. Ein Modell nur aus *E.-coli*-Reinkulturen zählt dagegen ähnlich aussehende Arten mit
+  (*P. aeruginosa* zu 77 %) – kein Schutz gegen Kontamination. Details im Notebook, Teil 11.
 
 <p align="center">
   <img src="experiments/runs/E16_density_r50/plots/pred_vs_true.png" width="420" alt="Vorhersage vs. Wahrheit, E16 (Validierung)">
@@ -83,7 +86,7 @@ ResNet18-Baseline, eigenes **SmallCNN** und ein eigenes **Dichtekarten-Netz**, d
 <td valign="top">
 
 ### 🧪 Experimente
-E00–E16: Auflösung, Augmentation, Vortraining, Loss, Zielvariable, Lernrate, Backbone, Subsets – gezielte Faktorvergleiche und gesonderte Modellvergleiche, mehrere Seeds. Batchgrösse (E17) auf zwei Apple-GPUs mit eigener Referenz.
+E00–E16: Auflösung, Augmentation, Vortraining, Loss, Zielvariable, Lernrate, Backbone, Subsets – gezielte Faktorvergleiche und gesonderte Modellvergleiche, mehrere Seeds. Batchgrösse (E17) auf zwei Apple-GPUs mit eigener Referenz. Zählen nach Spezies (E18, Idee aus der Laborpraxis).
 
 </td>
 <td valign="top">
@@ -145,10 +148,10 @@ Ohne Rohdaten: fertiges ZIP `agar_lowres_1024.zip` per Link (siehe `docs/05_cola
 <summary><b>Ein Experiment durchführen</b></summary>
 
 ```bash
-python scripts/new_experiment.py --name E18_beispiel --base E00_baseline \
+python scripts/new_experiment.py --name E19_beispiel --base E00_baseline \
     --set data.augment_params.rotate_deg=180 --author <Name> \
     --why "Hypothese: warum sollte das etwas ändern?"
-python -m cfu.train --config E18_beispiel     # schreibt Run-Ordner, results.csv und Journal-Eintrag
+python -m cfu.train --config E19_beispiel     # schreibt Run-Ordner, results.csv und Journal-Eintrag
 python scripts/results_table.py              # -> experiments/RESULTS.md
 ```
 
@@ -200,7 +203,7 @@ tests/              Smoke-Tests mit synthetischem Mini-AGAR
 
 <table>
 <tr>
-<td align="center" width="25%"><a href="https://github.com/Jerycodes"><img src="https://github.com/Jerycodes.png?size=100" width="80" alt=""><br><b>Jeremy Nathan</b></a><br><sub>@Jerycodes<br>Daten, Leakage-Fund und Split, Repo und Protokoll, Baseline, Laborpraxis, Makrai, Batchgrösse, Zusammenführung</sub></td>
+<td align="center" width="25%"><a href="https://github.com/Jerycodes"><img src="https://github.com/Jerycodes.png?size=100" width="80" alt=""><br><b>Jeremy Nathan</b></a><br><sub>@Jerycodes<br>Daten, Leakage-Fund und Split, Repo und Protokoll, Baseline, Laborpraxis, Makrai, Batchgrösse, Zählen nach Spezies, Zusammenführung</sub></td>
 <td align="center" width="25%"><b>Katharina Hagen</b><br><sub>Colab-Vergleiche und erweiterte Erklärungen</sub></td>
 <td align="center" width="25%"><b>Stirling Mullholand</b><br><sub>(Beitrag bitte ergänzen)</sub></td>
 <td align="center" width="25%"><a href="https://github.com/JJukic"><img src="https://github.com/JJukic.png?size=100" width="80" alt=""><br><b>Josip Jukic</b></a><br><sub>@JJukic<br>Experimente auf Clariden (E00–E16, Seeds), Dichtekarten-Modell, finaler Test, Cross-Domain, Notebook-Redaktion</sub></td>

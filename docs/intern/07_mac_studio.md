@@ -1,5 +1,7 @@
 # Mac Studio: Läufe auf Jeremys Mac (Anleitung für die DL-Gruppe)
 
+> **Nicht mehr in Betrieb (22.12.2026):** Vor der Veröffentlichung des Repos wurden der Workflow `.github/workflows/macstudio.yml` und die selbst gehosteten Runner entfernt. GitHub rät von selbst gehosteten Runnern in öffentlichen Repos ab, weil fremder Code über Pull Requests auf dem Rechner laufen könnte. Die Anleitung bleibt als Dokumentation, wie die Läufe `*_studio` entstanden sind (Skripte in `scripts/mac/`).
+
 Stand 9.12.2026. Freiwillig: Colab läuft weiter wie bisher. Ihr könnt auf dem Mac Studio rechnen, Colab benutzen oder beides.
 
 ## Was es ist

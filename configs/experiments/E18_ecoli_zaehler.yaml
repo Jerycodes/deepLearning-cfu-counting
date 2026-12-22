@@ -1,0 +1,16 @@
+name: E18_ecoli_zaehler
+description: 'Idee aus der Laborpraxis: Etikett pro Spezies – Ziel ist nur die Zahl
+  der E.-coli-Kolonien'
+author: Jeremy
+created: '2026-12-22'
+based_on: E00_baseline
+hypothesis: 'Idee aus der Laborpraxis (Jeremy, 22.12.2026): Mischplatten nach Spezies
+  getrennt zählen, also ein Etikett pro Spezies statt einer Zahl pro Platte (aus den
+  AGAR-Boxen), damit ein Modell auch bei Mischkulturen oder Kontamination nur die
+  gewünschte Spezies zählt. Hier für E. coli: alle lower-res-Platten wie in der Baseline,
+  Ziel = Zahl der E.-coli-Kolonien (0 ohne E. coli). Erwartung: Auf Reinkulturen anderer
+  Spezies sagt es nahe 0 voraus, auf Mischplatten nahe der E.-coli-Zahl; dort ist
+  der Fehler höher als auf E.-coli-Reinkulturen, weil sich manche Spezies ähnlich
+  sehen.'
+data:
+  count_species: E.coli

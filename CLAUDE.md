@@ -43,7 +43,7 @@ wie stark, und warum? Jedes Experiment hat eine Hypothese, jedes Resultat steht 
 - **Modell:** vortrainiertes ResNet18 mit Regressionskopf (Baseline), eigenes SmallCNN (VGG-artig, GAP) als Vergleich.
   Ziel `log1p(Zahl)`, Loss L1, label-erhaltende Augmentation (Flips, Drehungen, Farbjitter – **keine Crops**).
   Metriken im Zähl-Raum: MAE (Haupt), RMSE, sMAPE, R², Bias, acc@3, MAE pro Dichteklasse.
-- **Experimente E00–E16 gelaufen** (Configs in `configs/experiments/`, Wellen in `configs/queues/`, Training auf
+- **Experimente E00–E16 gelaufen** (später E17 Batchgrösse und E18 Zählen nach Spezies, siehe Nachträge) (Configs in `configs/experiments/`, Wellen in `configs/queues/`, Training auf
   CSCS Clariden via `scripts/cscs/` und Colab): Baseline, Paper-Split, Auflösung, Augmentation, Vortraining, Kopf vs.
   Feintuning, Loss, Zielvariable, eigenes CNN, Lernrate, Subsets, Farbjitter, ResNet34/50, Dichtekarten (E14/E16).
   Wichtige Läufe mit Seeds 42/7/123 wiederholt.
@@ -64,8 +64,11 @@ wie stark, und warum? Jedes Experiment hat eine Hypothese, jedes Resultat steht 
   Clariden) und auf Makrai ausgewertet: Die Dichtekarte überträgt sich schlechter als die Baseline (sMAPE 57 % gegenüber 41–48 %,
   drei Studio-Seeds), vor allem bei 1–10 und über 225 Kolonien. Hintergrund bleibt der robusteste Faktor; der Spezies-Befund vom
   15.12. gilt nur abgeschwächt (nicht der Hauptgrund). Finale Modellwahl unverändert.
-- **Noch offen (Abgabe 23.12.2026, 12:00):** Interpretations-Entwürfe im Journal prüfen; PR `abgabe/integration` → `dev` → `main`;
-  Repo öffentlich machen, falls GitHub-Link abgegeben wird.
+- **Nachtrag 22.12.2026:** E18 (Idee aus der Laborpraxis): Mit einem Etikett pro Spezies (`data.count_species`) zählt ein
+  Modell nur *E. coli* und übergeht fremde Kolonien; nur aus Reinkulturen (`data.species_filter`) zählt es ähnlich aussehende
+  Arten mit. Workflow `macstudio.yml` entfernt (öffentliches Repo), Zwischenstände nach `docs/intern/`.
+- **Noch offen (Abgabe 23.12.2026, 12:00):** Runner in den Repo-Einstellungen abmelden; Repo öffentlich machen, falls der
+  GitHub-Link abgegeben wird; Beiträge im README bestätigen; Abgabe auf Moodle.
 
 ## Regeln, die Claude einhalten muss
 
