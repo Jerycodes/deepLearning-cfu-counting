@@ -1,0 +1,62 @@
+{
+  "run": "yolo26n_1024",
+  "thresholds": {
+    "chosen_on_A_used_for_B": 0.31,
+    "chosen_on_B_used_for_A": 0.16,
+    "best_on_all_val_info_only": 0.22
+  },
+  "n_val": 621,
+  "n_half_A": 314,
+  "n_half_B": 307,
+  "detection": {
+    "mAP50": 0.9667946696377949,
+    "mAP50_95": 0.697506858396683,
+    "precision_ultralytics": 0.9756669714891728,
+    "recall_ultralytics": 0.9581732995678778
+  },
+  "colony_pr_at_threshold": {
+    "n_images": 621.0,
+    "n_gt": 11466.0,
+    "n_pred": 11429.0,
+    "tp": 11070.0,
+    "precision": 0.9685886779245778,
+    "recall": 0.9654631083202512,
+    "f1": 0.9670233675474994
+  },
+  "bootstrap_dish_groups": {
+    "mae_diff_yolo_minus_E00_baseline_cscs_ci95": [
+      -1.09418751857276,
+      -0.7595098411759486
+    ],
+    "mae_diff_yolo_minus_E16_density_r50_ci95": [
+      -0.5344334479624677,
+      -0.332430562581548
+    ]
+  },
+  "counting": {
+    "YOLO26n (Detektion)": {
+      "mae": 0.5909822866344605,
+      "rmse": 2.292253987101967,
+      "smape": 3.543290789799864,
+      "r2": 0.9858771755179034,
+      "bias": -0.05958132045088567,
+      "acc_within_3_or_10pct": 98.55072463768117
+    },
+    "E00 Baseline (ResNet18)": {
+      "mae": 1.505175404404992,
+      "rmse": 3.5528880797973628,
+      "smape": 13.875332302758158,
+      "r2": 0.966071931056144,
+      "bias": -0.7067865056487922,
+      "acc_within_3_or_10pct": 91.62640901771336
+    },
+    "E16 Dichtekarte (ResNet50)": {
+      "mae": 1.0150986262238326,
+      "rmse": 2.6906497244851617,
+      "smape": 14.889352697762945,
+      "r2": 0.98054145263057,
+      "bias": -0.21517388733494375,
+      "acc_within_3_or_10pct": 95.81320450885669
+    }
+  }
+}

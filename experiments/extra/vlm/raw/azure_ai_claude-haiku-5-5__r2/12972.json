@@ -1,0 +1,37 @@
+{
+ "image_id": 12972,
+ "model": "azure_ai/claude-haiku-5-5",
+ "model_returned": "azure_ai/claude-haiku-5-5",
+ "content": "{\"count\": 0}",
+ "count": 0,
+ "usage": {
+  "completion_tokens": 9,
+  "prompt_tokens": 1574,
+  "total_tokens": 1583,
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "text_tokens": 9
+  },
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "text_tokens": 1574,
+   "cache_write_tokens": 0,
+   "cache_creation_tokens": 0,
+   "cache_creation_token_details": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   }
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "inference_geo": "global",
+  "speed": "standard",
+  "service_tier": "standard"
+ },
+ "cost_usd": "0.0001619",
+ "seconds": 1.52,
+ "attempt": 1,
+ "rep": 2,
+ "prompt": "You are a microbiology lab assistant. The image shows a Petri dish with agar, photographed from above. Count the bacterial colonies (colony-forming units) on the agar. Count every visible colony exactly once, including very small colonies and colonies near the rim of the dish. Touching colonies count separately if they can be distinguished. Do NOT count air bubbles, scratches, dust, reflections, defects or cracks in the agar, the dish rim, labels or any writing. If there are no colonies, the count is 0. Respond with only a JSON object of the form {\"count\": <integer>} and nothing else.",
+ "time": "2026-12-22T18:52:20"
+}
