@@ -113,7 +113,7 @@ projekt/ – versionierter Projektcode, Konfigurationen, Runs, Journal und Abgle
 BELEGT
 37 dokumentierte Läufe, vorhandene finale Testergebnisse und Zusatzanalysen.
 Die technischen Prüfprotokolle liegen unter projekt/experiments/submission_audit/ und extended_bonus/.
-Pflicht-/Bonusabgleich: projekt/docs/BEWERTUNGSRASTER_ABGLEICH.txt und FOLIENABGLEICH_W01_W07.txt.
+Pflicht-/Bonusabgleich: projekt/docs/intern/BEWERTUNGSRASTER_ABGLEICH.txt und FOLIENABGLEICH_W01_W07.txt.
 
 NOCH VOR DER ENDGÜLTIGEN ABGABE
 1. Gruppe liest Interpretationen/Fazit; markierte Entwürfe inhaltlich freigeben.
