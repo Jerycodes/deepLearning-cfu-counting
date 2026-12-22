@@ -1040,5 +1040,32 @@ Josips neue redaktionelle Änderungen von feat/abgabe-fazit (4e6e22f) mit Kathar
 - **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 123
 - **Resultat (Val, beste Epoche 19/20):** MAE **1.04** · RMSE 2.10 · sMAPE 44.5 % · R² 0.989 · Bias -0.12 · 1.2 min auf mps
 - **Artefakte:** `experiments/runs/E18_ecoli_rein_studio_s123/` (config.yaml, history.csv, val_predictions.csv, plots/)
+## E18_ecoli_zaehler_studio — Idee aus der Laborpraxis: Etikett pro Spezies – Ziel ist nur die Zahl der E.-coli-Kolonien
+<!-- run:E18_ecoli_zaehler_studio -->
+- **Datum / Autor:** 2026-12-22 12:25 / Jeremy  (Git db66565)
+- **Hypothese / Warum:** Idee aus der Laborpraxis (Jeremy, 22.12.2026): Mischplatten nach Spezies getrennt zählen, also ein Etikett pro Spezies statt einer Zahl pro Platte (aus den AGAR-Boxen), damit ein Modell auch bei Mischkulturen oder Kontamination nur die gewünschte Spezies zählt. Hier für E. coli: alle lower-res-Platten wie in der Baseline, Ziel = Zahl der E.-coli-Kolonien (0 ohne E. coli). Erwartung: Auf Reinkulturen anderer Spezies sagt es nahe 0 voraus, auf Mischplatten nahe der E.-coli-Zahl; dort ist der Fehler höher als auf E.-coli-Reinkulturen, weil sich manche Spezies ähnlich sehen.
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
+- **Resultat (Val, beste Epoche 11/17):** MAE **0.70** · RMSE 1.87 · sMAPE 124.9 % · R² 0.980 · Bias -0.13 · 3.3 min auf mps
+- **Artefakte:** `experiments/runs/E18_ecoli_zaehler_studio/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
+- **Nächster Schritt:** _(ausfüllen)_
+
+## E18_ecoli_zaehler_studio_s7 — Idee aus der Laborpraxis: Etikett pro Spezies – Ziel ist nur die Zahl der E.-coli-Kolonien
+<!-- run:E18_ecoli_zaehler_studio_s7 -->
+- **Datum / Autor:** 2026-12-22 12:29 / Jeremy  (Git db66565+dirty)
+- **Hypothese / Warum:** Idee aus der Laborpraxis (Jeremy, 22.12.2026): Mischplatten nach Spezies getrennt zählen, also ein Etikett pro Spezies statt einer Zahl pro Platte (aus den AGAR-Boxen), damit ein Modell auch bei Mischkulturen oder Kontamination nur die gewünschte Spezies zählt. Hier für E. coli: alle lower-res-Platten wie in der Baseline, Ziel = Zahl der E.-coli-Kolonien (0 ohne E. coli). Erwartung: Auf Reinkulturen anderer Spezies sagt es nahe 0 voraus, auf Mischplatten nahe der E.-coli-Zahl; dort ist der Fehler höher als auf E.-coli-Reinkulturen, weil sich manche Spezies ähnlich sehen.
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 7
+- **Resultat (Val, beste Epoche 18/20):** MAE **0.60** · RMSE 1.62 · sMAPE 132.5 % · R² 0.985 · Bias -0.27 · 3.1 min auf mps
+- **Artefakte:** `experiments/runs/E18_ecoli_zaehler_studio_s7/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
+- **Nächster Schritt:** _(ausfüllen)_
+
+## E18_ecoli_zaehler_studio_s123 — Idee aus der Laborpraxis: Etikett pro Spezies – Ziel ist nur die Zahl der E.-coli-Kolonien
+<!-- run:E18_ecoli_zaehler_studio_s123 -->
+- **Datum / Autor:** 2026-12-22 12:33 / Jeremy  (Git db66565+dirty)
+- **Hypothese / Warum:** Idee aus der Laborpraxis (Jeremy, 22.12.2026): Mischplatten nach Spezies getrennt zählen, also ein Etikett pro Spezies statt einer Zahl pro Platte (aus den AGAR-Boxen), damit ein Modell auch bei Mischkulturen oder Kontamination nur die gewünschte Spezies zählt. Hier für E. coli: alle lower-res-Platten wie in der Baseline, Ziel = Zahl der E.-coli-Kolonien (0 ohne E. coli). Erwartung: Auf Reinkulturen anderer Spezies sagt es nahe 0 voraus, auf Mischplatten nahe der E.-coli-Zahl; dort ist der Fehler höher als auf E.-coli-Reinkulturen, weil sich manche Spezies ähnlich sehen.
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 123
+- **Resultat (Val, beste Epoche 16/20):** MAE **0.61** · RMSE 1.75 · sMAPE 12.4 % · R² 0.983 · Bias +0.11 · 3.1 min auf mps
+- **Artefakte:** `experiments/runs/E18_ecoli_zaehler_studio_s123/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** _(ausfüllen: Hypothese bestätigt? Was zeigen die Lernkurven? Wo liegt das Modell daneben?)_
 - **Nächster Schritt:** _(ausfüllen)_

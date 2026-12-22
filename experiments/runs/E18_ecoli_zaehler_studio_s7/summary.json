@@ -1,0 +1,22 @@
+{
+  "run": "E18_ecoli_zaehler_studio_s7",
+  "finished": "2026-12-22 12:29",
+  "git_commit": "db66565+dirty",
+  "device": "mps",
+  "n_train": 3053,
+  "n_val": 621,
+  "epochs_run": 20,
+  "best_epoch": 18,
+  "train_loss_best": 0.08901,
+  "val_loss_best": 0.0558,
+  "val_mae": 0.6007,
+  "val_rmse": 1.621,
+  "val_smape": 132.452,
+  "val_r2": 0.9852,
+  "val_bias": -0.2739,
+  "val_acc_within_3_or_10pct": 95.01,
+  "minutes": 3.1,
+  "checkpoint": "/Users/_dlrunner/runner-1/_work/deepLearning-cfu-counting/deepLearning-cfu-counting/experiments/runs/E18_ecoli_zaehler_studio_s7/checkpoints/best.pt",
+  "smoke": false,
+  "normalize_values": null
+}
