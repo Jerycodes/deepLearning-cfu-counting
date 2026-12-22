@@ -1096,3 +1096,26 @@ _(Idee und Versuchsplan: Jeremy aus der Laborpraxis; Umsetzung, Auswertung und T
 - Hinweise aus Josips Review im PR #6 umgesetzt: `.github/workflows/macstudio.yml` entfernt (selbst gehostete Runner gehören nicht in ein öffentliches Repo; die Runner werden in den Repo-Einstellungen abgemeldet), Zwischenstände der Abgabevorbereitung nach `docs/intern/` verschoben (nichts gelöscht, mit README). PR #10 (main → dev) gemergt.
 - Die zwei Studio-Läufe 7 und 8 schrieben gleichzeitig ins Journal; beim Zusammenführen (union merge) gingen die zwei Platzhalter-Zeilen am Ende des Eintrags `E18_ecoli_rein_studio_s123` verloren. Sie wurden wiederhergestellt und wie die anderen ausgefüllt; Resultatzeilen sind unverändert.
 - `scripts/results_table.py` und die Übersicht im Notebook (Teil 9) zählen E18 zu den anderen Protokollen: anderes Ziel bzw. andere Platten, nicht in der Rangliste.
+
+## X01_yolo26n_detektion: Detektion statt Regression (Val, nach dem finalen Test), 22.12.2026
+<!-- zusatz:X01_yolo -->
+_(Idee: Stirling, Recherche zu aktuellen Zählmethoden; Umsetzung, Auswertung und Text mit Claude, 22.12.2026)_
+- **Einordnung:** Zusatzexperiment nach dem einmaligen finalen Test. Nur Val, kein Testset (Testbilder nicht einmal verlinkt). Ändert die Modellwahl für den Test (E16) nicht. Läuft ausserhalb von `cfu.train`, deshalb keine Zeile in `results.csv`.
+- **Hypothese (vor dem Training):** Ein auf COCO vortrainiertes YOLO, feingetunt auf die AGAR-Kolonie-Boxen, zählt dünne und mittlere Platten (1–50) mindestens so gut wie E16 und liefert Precision/Recall pro Kolonie; bei dichten Platten mit verschmolzenen Kolonien unterzählt es stärker als die Dichtekarte.
+- **Setup:** Ultralytics 8.4.253, YOLO26n (COCO), eine Klasse, Defect/Contamination weggelassen · Split `grouped_v1`, lower-res, 1024 px · Train 3'053 Bilder (56'573 Boxen), Val 621 (11'466) · imgsz 1024, Batch 4, 30 Epochen, Seed 42, bestes Checkpoint nach Val-Fitness (Epoche 27) · Flips und HSV-Jitter, ohne Mosaic/translate/scale/Drehung · Zählung = Boxen über Schwelle, Schwelle cross-fitted über zwei Hälften der Val-Schalen (0.31 / 0.16) · MacBook Air M4 (MPS), 3.0 h.
+- **Resultat (Val, n = 621):** MAE **0.59** · RMSE 2.29 · sMAPE 3.5 % · R² 0.986 · Bias −0.06 · acc@3 98.6 % (E16: 1.02, E00: 1.51). YOLO − E16 −0.43 [95 %-KI −0.53, −0.33], YOLO − E00 −0.92 [−1.09, −0.76] (Bootstrap über Schalen). Detektion: mAP50 0.967, Precision/Recall pro Kolonie 0.969 / 0.966. Über 100 Kolonien (n = 3) Recall 0.79.
+- **Artefakte:** `experiments/extra/yolo/` (RESULT.md, Vorhersagen, Metriken, Plots), Code `scripts/extra/yolo_*.py`; Gewichte ausserhalb von Git.
+- **Interpretation:** Erster Teil der Hypothese bestätigt, deutlicher als erwartet: YOLO ist in jeder Dichteklasse bis 100 besser als E16, 71 % der Platten exakt. Grund: jede Box ist ein Lernsignal, das Modell muss nur zählen. Precision und Recall zeigen, dass sich keine Fehler gegenseitig aufheben. Zweiter Teil nicht prüfbar (n = 3 über 100). Limit eher Auflösung (winzige Kolonien) als Verschmelzung.
+- **Grenzen:** ein Seed, auf MPS nicht bitgenau reproduzierbar; nur Val und lower-res; reichere Annotation (Box statt Zahl) erklärt einen Teil des Vorsprungs; Cross-Domain nicht geprüft.
+- **Nächster Schritt (offen):** weitere Seeds, YOLO auf dark und Makrai, Kacheln oder höhere Auflösung für dichte Platten.
+
+## X02_vision_llm: Allgemeine KI statt spezialisiertes Netz (Val, nach dem finalen Test), 22.12.2026
+<!-- zusatz:X02_vlm -->
+_(Idee: Stirling; Umsetzung, Auswertung und Text mit Claude, 22.12.2026)_
+- **Einordnung:** Zusatzexperiment nach dem finalen Test, nur Val, kein Training. Keine Zeile in `results.csv`.
+- **Hypothese (vor dem Lauf):** Vision-LLMs zählen dünne Platten (unter 20) brauchbar, unterzählen ab etwa 50 Kolonien stark; das spezialisierte CNN ist klar besser.
+- **Setup:** 50 Val-Bilder lower-res, höchstens eines pro Schale, Seed 42, geschichtet nach Dichteklasse (11/12/12/12/3) · `gpt-6.1-sol` und `claude-haiku-5-5` über einen OpenAI-kompatiblen Proxy, ein fester Prompt, Antwort als JSON · temperature 0 nicht möglich, deshalb zweiter Lauf · Vergleich mit den gespeicherten Val-Vorhersagen von E00 und E16, alle gerundet.
+- **Resultat (n = 50, gerundet):** MAE E16 **1.90**, GPT 2.80, E00 2.88, Haiku 5.78 · Bias GPT −2.7, Haiku −5.7 · GPT − E16 +0.90 [0.14, 1.86], GPT − E00 −0.08 [−0.90, 0.84] · bei 1–10 Kolonien GPT 0.17 (E16 0.39) · über 100: GPT −27 %, Haiku −55 % · zweiter Lauf: 28 % / 26 % der Zählungen anders · Kosten zusammen 0.66 USD.
+- **Artefakte:** `experiments/extra/vlm/` (RESULT.md, predictions.csv, metrics.json, Plots, Rohantworten), Code `scripts/extra/vlm_count.py`.
+- **Interpretation:** Hypothese teilweise widerlegt: Dünne Platten zählen die LLMs sehr gut, das starke Unterzählen beginnt erst über 100. GPT erreicht ohne Training das Niveau der Baseline E00, nicht das von E16. Beide LLMs unterzählen systematisch. Für den Laboreinsatz ungeeignet (nicht reproduzierbar, langsam, externe Daten).
+- **Grenzen:** n = 50 (3 Bilder über 100), Stichprobe nicht proportional (Werte nicht mit Teil 9 vergleichbar), ein Prompt ohne Tuning, Modellversionen vom 22.12.2026, AGAR evtl. in LLM-Trainingsdaten.

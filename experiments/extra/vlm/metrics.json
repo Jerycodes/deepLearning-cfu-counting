@@ -1,0 +1,351 @@
+{
+ "overall": {
+  "E00_baseline_cscs": {
+   "mae": 2.9,
+   "rmse": 6.475,
+   "smape": 29.171,
+   "mape": 12.357,
+   "r2": 0.957,
+   "bias": -1.131,
+   "median_ae": 0.528,
+   "acc_within_3_or_10pct": 88.0,
+   "n": 50
+  },
+  "E16_density_r50": {
+   "mae": 1.966,
+   "rmse": 5.625,
+   "smape": 33.271,
+   "mape": 6.507,
+   "r2": 0.967,
+   "bias": -1.142,
+   "median_ae": 0.488,
+   "acc_within_3_or_10pct": 96.0,
+   "n": 50
+  },
+  "gpt-6.1-sol": {
+   "mae": 2.8,
+   "rmse": 8.04,
+   "smape": 5.444,
+   "mape": 6.285,
+   "r2": 0.933,
+   "bias": -2.72,
+   "median_ae": 0.0,
+   "acc_within_3_or_10pct": 92.0,
+   "n": 50
+  },
+  "azure_ai/claude-haiku-5-5": {
+   "mae": 5.78,
+   "rmse": 16.38,
+   "smape": 19.122,
+   "mape": 16.472,
+   "r2": 0.723,
+   "bias": -5.66,
+   "median_ae": 1.0,
+   "acc_within_3_or_10pct": 80.0,
+   "n": 50
+  }
+ },
+ "overall_rounded": {
+  "E00_baseline_cscs": {
+   "mae": 2.88,
+   "rmse": 6.515,
+   "smape": 7.429,
+   "mape": 10.46,
+   "r2": 0.956,
+   "bias": -1.12,
+   "median_ae": 1.0,
+   "acc_within_3_or_10pct": 86.0,
+   "n": 50
+  },
+  "E16_density_r50": {
+   "mae": 1.9,
+   "rmse": 5.609,
+   "smape": 3.569,
+   "mape": 4.412,
+   "r2": 0.967,
+   "bias": -1.1,
+   "median_ae": 0.5,
+   "acc_within_3_or_10pct": 96.0,
+   "n": 50
+  },
+  "gpt-6.1-sol": {
+   "mae": 2.8,
+   "rmse": 8.04,
+   "smape": 5.444,
+   "mape": 6.285,
+   "r2": 0.933,
+   "bias": -2.72,
+   "median_ae": 0.0,
+   "acc_within_3_or_10pct": 92.0,
+   "n": 50
+  },
+  "azure_ai/claude-haiku-5-5": {
+   "mae": 5.78,
+   "rmse": 16.38,
+   "smape": 19.122,
+   "mape": 16.472,
+   "r2": 0.723,
+   "bias": -5.66,
+   "median_ae": 1.0,
+   "acc_within_3_or_10pct": 80.0,
+   "n": 50
+  }
+ },
+ "non_empty_rounded": {
+  "E00_baseline_cscs": {
+   "mae": 3.692,
+   "rmse": 7.376,
+   "smape": 9.525,
+   "mape": 10.46,
+   "r2": 0.943,
+   "bias": -1.436,
+   "median_ae": 2.0,
+   "acc_within_3_or_10pct": 82.051,
+   "n": 39
+  },
+  "E16_density_r50": {
+   "mae": 2.436,
+   "rmse": 6.351,
+   "smape": 4.576,
+   "mape": 4.412,
+   "r2": 0.958,
+   "bias": -1.41,
+   "median_ae": 1.0,
+   "acc_within_3_or_10pct": 94.872,
+   "n": 39
+  },
+  "gpt-6.1-sol": {
+   "mae": 3.59,
+   "rmse": 9.103,
+   "smape": 6.979,
+   "mape": 6.285,
+   "r2": 0.913,
+   "bias": -3.487,
+   "median_ae": 1.0,
+   "acc_within_3_or_10pct": 89.744,
+   "n": 39
+  },
+  "azure_ai/claude-haiku-5-5": {
+   "mae": 7.41,
+   "rmse": 18.547,
+   "smape": 24.515,
+   "mape": 16.472,
+   "r2": 0.638,
+   "bias": -7.256,
+   "median_ae": 3.0,
+   "acc_within_3_or_10pct": 74.359,
+   "n": 39
+  }
+ },
+ "by_density": {
+  "E00_baseline_cscs": {
+   "0": {
+    "n": 11,
+    "mae": 0.01,
+    "bias": 0.01,
+    "smape": 90.9
+   },
+   "1-10": {
+    "n": 12,
+    "mae": 0.65,
+    "bias": 0.31,
+    "smape": 18.4
+   },
+   "11-50": {
+    "n": 12,
+    "mae": 1.39,
+    "bias": -0.26,
+    "smape": 6.3
+   },
+   "51-100": {
+    "n": 12,
+    "mae": 4.45,
+    "bias": -0.87,
+    "smape": 7.6
+   },
+   ">100": {
+    "n": 3,
+    "mae": 22.35,
+    "bias": -15.59,
+    "smape": 23.7
+   }
+  },
+  "E16_density_r50": {
+   "0": {
+    "n": 11,
+    "mae": 0.09,
+    "bias": 0.09,
+    "smape": 127.3
+   },
+   "1-10": {
+    "n": 12,
+    "mae": 0.39,
+    "bias": 0.07,
+    "smape": 9.8
+   },
+   "11-50": {
+    "n": 12,
+    "mae": 0.91,
+    "bias": 0.1,
+    "smape": 3.4
+   },
+   "51-100": {
+    "n": 12,
+    "mae": 2.18,
+    "bias": -0.39,
+    "smape": 3.8
+   },
+   ">100": {
+    "n": 3,
+    "mae": 18.49,
+    "bias": -18.49,
+    "smape": 20.0
+   }
+  },
+  "gpt-6.1-sol": {
+   "0": {
+    "n": 11,
+    "mae": 0.0,
+    "bias": 0.0,
+    "smape": 0.0
+   },
+   "1-10": {
+    "n": 12,
+    "mae": 0.17,
+    "bias": 0.0,
+    "smape": 2.0
+   },
+   "11-50": {
+    "n": 12,
+    "mae": 1.83,
+    "bias": -1.67,
+    "smape": 8.0
+   },
+   "51-100": {
+    "n": 12,
+    "mae": 2.5,
+    "bias": -2.5,
+    "smape": 4.6
+   },
+   ">100": {
+    "n": 3,
+    "mae": 28.67,
+    "bias": -28.67,
+    "smape": 32.3
+   }
+  },
+  "azure_ai/claude-haiku-5-5": {
+   "0": {
+    "n": 11,
+    "mae": 0.0,
+    "bias": 0.0,
+    "smape": 0.0
+   },
+   "1-10": {
+    "n": 12,
+    "mae": 0.25,
+    "bias": -0.08,
+    "smape": 34.2
+   },
+   "11-50": {
+    "n": 12,
+    "mae": 2.67,
+    "bias": -2.33,
+    "smape": 11.7
+   },
+   "51-100": {
+    "n": 12,
+    "mae": 6.83,
+    "bias": -6.83,
+    "smape": 12.9
+   },
+   ">100": {
+    "n": 3,
+    "mae": 57.33,
+    "bias": -57.33,
+    "smape": 83.4
+   }
+  }
+ },
+ "repeat_run": {
+  "gpt-6.1-sol": {
+   "mae_run2": 2.82,
+   "smape_run2": 6.27,
+   "bias_run2": -2.78,
+   "mean_abs_diff_run1_run2": 0.7,
+   "identical_share_pct": 72.0
+  },
+  "azure_ai/claude-haiku-5-5": {
+   "mae_run2": 5.82,
+   "smape_run2": 18.76,
+   "bias_run2": -5.7,
+   "mean_abs_diff_run1_run2": 0.6,
+   "identical_share_pct": 74.0
+  }
+ },
+ "bootstrap_mae_diff": {
+  "gpt-6.1-sol - E00_baseline_cscs": {
+   "mae_diff": -0.08,
+   "ci95": [
+    -0.901,
+    0.84
+   ]
+  },
+  "gpt-6.1-sol - E16_density_r50": {
+   "mae_diff": 0.9,
+   "ci95": [
+    0.14,
+    1.86
+   ]
+  },
+  "claude-haiku-5-5 - E00_baseline_cscs": {
+   "mae_diff": 2.9,
+   "ci95": [
+    0.66,
+    6.001
+   ]
+  },
+  "claude-haiku-5-5 - E16_density_r50": {
+   "mae_diff": 3.88,
+   "ci95": [
+    1.46,
+    7.0
+   ]
+  }
+ },
+ "meta": {
+  "n": 50,
+  "seed": 42,
+  "per_bin": {
+   "0": 11,
+   "1-10": 12,
+   "11-50": 12,
+   "51-100": 12,
+   ">100": 3
+  },
+  "prompt": "You are a microbiology lab assistant. The image shows a Petri dish with agar, photographed from above. Count the bacterial colonies (colony-forming units) on the agar. Count every visible colony exactly once, including very small colonies and colonies near the rim of the dish. Touching colonies count separately if they can be distinguished. Do NOT count air bubbles, scratches, dust, reflections, defects or cracks in the agar, the dish rim, labels or any writing. If there are no colonies, the count is 0. Respond with only a JSON object of the form {\"count\": <integer>} and nothing else.",
+  "models": {
+   "gpt-6.1-sol": {
+    "model_returned": [
+     "gpt-6.1-sol"
+    ],
+    "prompt_tokens": 68100,
+    "completion_tokens": 22922,
+    "cost_usd_proxy": 0.3994,
+    "seconds_mean": 11.5,
+    "cost_usd_proxy_r2": 0.2329
+   },
+   "azure_ai/claude-haiku-5-5": {
+    "model_returned": [
+     "azure_ai/claude-haiku-5-5"
+    ],
+    "prompt_tokens": 78700,
+    "completion_tokens": 13404,
+    "cost_usd_proxy": 0.0146,
+    "seconds_mean": 2.5,
+    "cost_usd_proxy_r2": 0.015
+   }
+  },
+  "note": "Stichprobe nicht proportional zur Val-Verteilung (dichte Klassen übervertreten)."
+ }
+}
