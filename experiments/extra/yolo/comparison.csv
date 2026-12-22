@@ -1,0 +1,10 @@
+scope,model,mae,rmse,smape,mape,r2,bias,median_ae,acc_within_3_or_10pct,n
+"val (alle 621, cross-fitted)",YOLO26n (Detektion),0.5910,2.2923,3.5433,3.5881,0.9859,-0.0596,0.0000,98.5507,621
+"val (alle 621, cross-fitted)",E00 Baseline (ResNet18),1.5052,3.5529,13.8753,11.5007,0.9661,-0.7068,0.6304,91.6264,621
+"val (alle 621, cross-fitted)",E16 Dichtekarte (ResNet50),1.0151,2.6906,14.8894,10.4759,0.9805,-0.2152,0.4668,95.8132,621
+val Hälfte B (Schwelle aus A),YOLO26n (Detektion),0.5928,2.8662,3.2608,2.8595,0.9784,-0.2606,0.0000,99.0228,307
+val Hälfte B (Schwelle aus A),E00 Baseline (ResNet18),1.5639,4.1059,13.9199,10.4458,0.9558,-0.7708,0.6186,92.5081,307
+val Hälfte B (Schwelle aus A),E16 Dichtekarte (ResNet50),1.0308,2.9532,16.6586,9.3602,0.9771,-0.1554,0.4404,96.4169,307
+val Hälfte A (Schwelle aus B),YOLO26n (Detektion),0.5892,1.5362,3.8195,4.2878,0.9935,0.1369,0.0000,98.0892,314
+val Hälfte A (Schwelle aus B),E00 Baseline (ResNet18),1.4478,2.9124,13.8317,12.5136,0.9766,-0.6442,0.6463,90.7643,314
+val Hälfte A (Schwelle aus B),E16 Dichtekarte (ResNet50),0.9997,2.4064,13.1596,11.5471,0.9840,-0.2736,0.5140,95.2229,314
