@@ -51,9 +51,42 @@ def load_tables(cfg: dict) -> tuple[pd.DataFrame, Path]:
     if not data.get("include_empty", True):
         df = df[df["count_class"] != "empty"]
     df = df[df["n_colonies"] >= 0]
+    df = apply_species_options(df, data)
     df["density_bin"] = df["n_colonies"].apply(density_bin)
     df["path"] = [str(prepared / "images" / f"{i}.jpg") for i in df["image_id"]]
     return df.reset_index(drop=True), prepared
+
+
+def species_counts(label: str, boxes_file: str | Path | None = None) -> pd.Series:
+    """Anzahl Kolonien einer Spezies pro Bild (image_id -> Zahl), aus den AGAR-Boxen; Defekte zählen nicht."""
+    path = Path(boxes_file) if boxes_file else repo_root() / "data" / "index" / "agar_boxes.csv.gz"
+    b = pd.read_csv(path, dtype={"image_id": str})
+    b = b[b["is_colony"].astype(bool) & (b["label"] == label)]
+    return b.groupby("image_id").size()
+
+
+def apply_species_options(df: pd.DataFrame, data: dict) -> pd.DataFrame:
+    """Optionen für die Frage «Zählt das Modell nur die gewünschte Spezies?» (E18, Idee aus der Laborpraxis).
+
+    data.species_filter: Liste von Spezies-Kombinationen (Spalte species_set, z.B. ["E.coli"] = nur Reinkulturen
+        von E. coli). Leere Platten bleiben dabei, wenn include_empty gilt. Gilt für Train und Val.
+    data.count_species: Ziel ist die Zahl der Kolonien DIESER Spezies (Spalte n_target, 0 ohne diese Spezies)
+        statt aller Kolonien – ein Etikett pro Spezies statt einer Zahl pro Platte.
+    """
+    sp_filter = data.get("species_filter")
+    if sp_filter:
+        if "species_set" not in df.columns:  # ältere labels.csv: Spezies aus dem Index im Repo holen
+            idx = pd.read_csv(repo_root() / "data" / "index" / "agar_index.csv", dtype={"image_id": str},
+                              usecols=["image_id", "species_set"])
+            df = df.merge(idx, on="image_id", how="left")
+        keep = df["species_set"].isin(list(sp_filter))
+        if data.get("include_empty", True):
+            keep |= df["count_class"] == "empty"
+        df = df[keep]
+    if data.get("count_species"):
+        counts = species_counts(data["count_species"], data.get("boxes_file"))
+        df = df.assign(n_target=df["image_id"].map(counts).fillna(0).astype(int).to_numpy())
+    return df
 
 
 def external_table(name: str) -> pd.DataFrame:
@@ -128,7 +161,9 @@ class CFUDataset(Dataset):
         self.table = table.reset_index(drop=True)
         self.transform = transform
         self.target = target
-        counts = self.table["n_colonies"].to_numpy(dtype=np.float32)
+        # n_target: Zahl der Kolonien einer bestimmten Spezies (data.count_species), sonst alle Kolonien
+        col = "n_target" if "n_target" in self.table.columns else "n_colonies"
+        counts = self.table[col].to_numpy(dtype=np.float32)
         self.y = np.log1p(counts) if target == "log1p" else counts
 
     def __len__(self):

@@ -3,6 +3,7 @@
     python -m cfu.evaluate --run E00_baseline                       # Val (wie im Training, ohne Augmentation)
     python -m cfu.evaluate --run E00_baseline --subsets dark --prepared agar_dark_1024   # anderes Subset (Val-Teil)
     python -m cfu.evaluate --run E00_baseline --external makrai     # externer Datensatz (anderes Labor, Handys)
+    python -m cfu.evaluate --run E18_ecoli_rein --all-species       # Spezies-Filter aufheben, alle Val-Platten (E18)
     python -m cfu.evaluate --run E00_baseline --split test --final  # TESTSET: nur einmal, ganz am Schluss!
 
 Prinzip (Woche 3/4): Das Testset dient der einmaligen, finalen Schätzung. Wer danach noch am Modell dreht,
@@ -108,6 +109,8 @@ def main(argv=None):
     ap.add_argument("--prepared", help="vorbereiteter Bildordner für diese Subsets, z.B. agar_dark_1024 (Cross-Domain)")
     ap.add_argument("--external", choices=["makrai"], help="externer Datensatz")
     ap.add_argument("--final", action="store_true", help="Pflicht für --split test: bestätigt die einmalige finale Auswertung")
+    ap.add_argument("--all-species", action="store_true",
+                    help="Spezies-Filter des Laufs (data.species_filter) aufheben: auf allen Platten auswerten (E18)")
     args = ap.parse_args(argv)
 
     cfg, model, run_dir, device = load_run(args.run)
@@ -121,12 +124,14 @@ def main(argv=None):
         print("gespeichert:", out)
         return
 
-    if args.subsets or args.prepared:
+    if args.subsets or args.prepared or args.all_species:
         cfg = json.loads(json.dumps(cfg))
         if args.subsets:
             cfg["data"]["subsets"] = args.subsets
         if args.prepared:
             cfg["data"]["prepared"] = args.prepared
+        if args.all_species:
+            cfg["data"].pop("species_filter", None)
     tables, _ = load_tables(cfg)
     if tables.empty:
         raise SystemExit(f"Keine Bilder gefunden: Subsets {cfg['data'].get('subsets')} sind nicht im vorbereiteten Ordner "
@@ -149,6 +154,8 @@ def main(argv=None):
 
     table = tables[tables["split"] == args.split]
     tag = "+".join(args.subsets) if args.subsets else "cfg"
+    if args.all_species:
+        tag = f"{tag}_alle_spezies" if args.subsets else "alle_spezies"
     m, df = evaluate_table(cfg, model, table, device, f"{args.run} auf {args.split} (Subsets {cfg['data'].get('subsets')}, n={len(table)})")
     out = run_dir / f"{args.split}_{tag}_predictions.csv"
     df.to_csv(out, index=False)

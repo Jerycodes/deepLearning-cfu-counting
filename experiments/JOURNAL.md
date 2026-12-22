@@ -1012,3 +1012,87 @@ Josips neue redaktionelle Änderungen von feat/abgabe-fazit (4e6e22f) mit Kathar
 <!-- nachtrag:vermerke-21-12 -->
 - Die Vermerke «Entwurf Claude … zu prüfen» wurden auf Wunsch von Josip aus dem Journal und aus dem Notebook-Fazit entfernt. Inhalt und Zahlen der Einträge sind unverändert.
 - Herkunft: Die so markierten Interpretationen wurden mit Claude (KI) entworfen.
+
+## E18_ecoli_rein_studio — Idee aus der Laborpraxis: nur E.-coli-Reinkulturen im Training – zählt das Modell dann nur E. coli?
+<!-- run:E18_ecoli_rein_studio -->
+- **Datum / Autor:** 2026-12-22 12:21 / Jeremy  (Git db66565)
+- **Hypothese / Warum:** Idee aus der Laborpraxis (Jeremy, 22.12.2026): Ein Modell nur auf Platten mit einer Spezies trainieren (hier E. coli, dazu leere Platten wie in der Baseline) und prüfen, ob es auf Mischplatten mit E. coli nur die E.-coli-Kolonien zählt. Erwartung: Das Modell lernt «Kolonie», nicht «E. coli». Auf E.-coli-Reinkulturen zählt es etwa so gut wie die Baseline; auf Reinkulturen anderer Spezies zählt es deren Kolonien zu einem grossen Teil mit, auf Mischplatten liegt es zwischen der E.-coli-Zahl und der Gesamtzahl. Ausgewertet zusätzlich auf allen Val-Platten (cfu.evaluate --all-species), kein Testset.
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
+- **Resultat (Val, beste Epoche 6/12):** MAE **1.35** · RMSE 2.41 · sMAPE 34.5 % · R² 0.986 · Bias -0.05 · 0.6 min auf mps
+- **Artefakte:** `experiments/runs/E18_ecoli_rein_studio/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** Val dieses Laufs enthält nur E.-coli-Reinkulturen und leere Platten (n=128), darum nicht mit der Baseline vergleichbar. Early Stopping nach Epoche 12 (beste 6), Val-MAE springt stark (bis 3.5) – mit 619 Trainingsbildern unruhiger als die Baseline. Auf allen 621 Val-Platten (`val_alle_spezies_predictions.csv`): zählt fremde Kolonien zu 45 % mit (P. aeruginosa 74 %, B. subtilis 71 %, S. aureus 27 %, C. albicans 24 %); auf 37 % der Platten mit Kolonien sagt es fast null voraus. Auswertung im Eintrag «E18 – Auswertung» unten.
+- **Nächster Schritt:** zwei weitere Seeds (7, 123), dann Auswertung auf allen Val-Platten.
+
+## E18_ecoli_rein_studio_s7 — Idee aus der Laborpraxis: nur E.-coli-Reinkulturen im Training – zählt das Modell dann nur E. coli?
+<!-- run:E18_ecoli_rein_studio_s7 -->
+- **Datum / Autor:** 2026-12-22 12:23 / Jeremy  (Git db66565+dirty)
+- **Hypothese / Warum:** Idee aus der Laborpraxis (Jeremy, 22.12.2026): Ein Modell nur auf Platten mit einer Spezies trainieren (hier E. coli, dazu leere Platten wie in der Baseline) und prüfen, ob es auf Mischplatten mit E. coli nur die E.-coli-Kolonien zählt. Erwartung: Das Modell lernt «Kolonie», nicht «E. coli». Auf E.-coli-Reinkulturen zählt es etwa so gut wie die Baseline; auf Reinkulturen anderer Spezies zählt es deren Kolonien zu einem grossen Teil mit, auf Mischplatten liegt es zwischen der E.-coli-Zahl und der Gesamtzahl. Ausgewertet zusätzlich auf allen Val-Platten (cfu.evaluate --all-species), kein Testset.
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 7
+- **Resultat (Val, beste Epoche 18/20):** MAE **1.08** · RMSE 1.99 · sMAPE 54.4 % · R² 0.990 · Bias -0.23 · 1.3 min auf mps
+- **Artefakte:** `experiments/runs/E18_ecoli_rein_studio_s7/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** Seed-Wiederholung: Val-MAE 1.08 (beste Epoche 18/20). Auf allen Val-Platten zählt es fremde Kolonien zu 42 % mit (P. aeruginosa 79 %, B. subtilis 86 %, S. aureus 22 %, C. albicans 7 %) – gleiche Rangfolge wie Seed 42. Auswertung unten.
+- **Nächster Schritt:** keiner – das Experiment ist mit drei Seeds abgeschlossen.
+
+## E18_ecoli_rein_studio_s123 — Idee aus der Laborpraxis: nur E.-coli-Reinkulturen im Training – zählt das Modell dann nur E. coli?
+<!-- run:E18_ecoli_rein_studio_s123 -->
+- **Datum / Autor:** 2026-12-22 12:25 / Jeremy  (Git db66565+dirty)
+- **Hypothese / Warum:** Idee aus der Laborpraxis (Jeremy, 22.12.2026): Ein Modell nur auf Platten mit einer Spezies trainieren (hier E. coli, dazu leere Platten wie in der Baseline) und prüfen, ob es auf Mischplatten mit E. coli nur die E.-coli-Kolonien zählt. Erwartung: Das Modell lernt «Kolonie», nicht «E. coli». Auf E.-coli-Reinkulturen zählt es etwa so gut wie die Baseline; auf Reinkulturen anderer Spezies zählt es deren Kolonien zu einem grossen Teil mit, auf Mischplatten liegt es zwischen der E.-coli-Zahl und der Gesamtzahl. Ausgewertet zusätzlich auf allen Val-Platten (cfu.evaluate --all-species), kein Testset.
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 123
+- **Resultat (Val, beste Epoche 19/20):** MAE **1.04** · RMSE 2.10 · sMAPE 44.5 % · R² 0.989 · Bias -0.12 · 1.2 min auf mps
+- **Artefakte:** `experiments/runs/E18_ecoli_rein_studio_s123/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** Seed-Wiederholung: Val-MAE 1.04 (beste Epoche 19/20). Fremde Kolonien zu 35 % mitgezählt (P. aeruginosa 78 %, B. subtilis 67 %, S. aureus 15 %, C. albicans 2 %) – gleiche Rangfolge. Auswertung unten.
+- **Nächster Schritt:** keiner – das Experiment ist mit drei Seeds abgeschlossen.
+
+## E18_ecoli_zaehler_studio — Idee aus der Laborpraxis: Etikett pro Spezies – Ziel ist nur die Zahl der E.-coli-Kolonien
+<!-- run:E18_ecoli_zaehler_studio -->
+- **Datum / Autor:** 2026-12-22 12:25 / Jeremy  (Git db66565)
+- **Hypothese / Warum:** Idee aus der Laborpraxis (Jeremy, 22.12.2026): Mischplatten nach Spezies getrennt zählen, also ein Etikett pro Spezies statt einer Zahl pro Platte (aus den AGAR-Boxen), damit ein Modell auch bei Mischkulturen oder Kontamination nur die gewünschte Spezies zählt. Hier für E. coli: alle lower-res-Platten wie in der Baseline, Ziel = Zahl der E.-coli-Kolonien (0 ohne E. coli). Erwartung: Auf Reinkulturen anderer Spezies sagt es nahe 0 voraus, auf Mischplatten nahe der E.-coli-Zahl; dort ist der Fehler höher als auf E.-coli-Reinkulturen, weil sich manche Spezies ähnlich sehen.
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
+- **Resultat (Val, beste Epoche 11/17):** MAE **0.70** · RMSE 1.87 · sMAPE 124.9 % · R² 0.980 · Bias -0.13 · 3.3 min auf mps
+- **Artefakte:** `experiments/runs/E18_ecoli_zaehler_studio/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** Val-MAE 0.70 gemessen an der E.-coli-Zahl (0 auf 400 der 621 Platten), darum nicht mit der Baseline vergleichbar. Early Stopping nach Epoche 17 (beste 11). Fremde Kolonien praktisch nie gezählt (0.2 %); Fehler zur E.-coli-Zahl auf E.-coli-Reinkulturen 1.89, auf Mischplatten mit E. coli 1.94. Auswertung im Eintrag «E18 – Auswertung» unten.
+- **Nächster Schritt:** zwei weitere Seeds (7, 123), dann Auswertung auf allen Val-Platten.
+
+## E18_ecoli_zaehler_studio_s7 — Idee aus der Laborpraxis: Etikett pro Spezies – Ziel ist nur die Zahl der E.-coli-Kolonien
+<!-- run:E18_ecoli_zaehler_studio_s7 -->
+- **Datum / Autor:** 2026-12-22 12:29 / Jeremy  (Git db66565+dirty)
+- **Hypothese / Warum:** Idee aus der Laborpraxis (Jeremy, 22.12.2026): Mischplatten nach Spezies getrennt zählen, also ein Etikett pro Spezies statt einer Zahl pro Platte (aus den AGAR-Boxen), damit ein Modell auch bei Mischkulturen oder Kontamination nur die gewünschte Spezies zählt. Hier für E. coli: alle lower-res-Platten wie in der Baseline, Ziel = Zahl der E.-coli-Kolonien (0 ohne E. coli). Erwartung: Auf Reinkulturen anderer Spezies sagt es nahe 0 voraus, auf Mischplatten nahe der E.-coli-Zahl; dort ist der Fehler höher als auf E.-coli-Reinkulturen, weil sich manche Spezies ähnlich sehen.
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 7
+- **Resultat (Val, beste Epoche 18/20):** MAE **0.60** · RMSE 1.62 · sMAPE 132.5 % · R² 0.985 · Bias -0.27 · 3.1 min auf mps
+- **Artefakte:** `experiments/runs/E18_ecoli_zaehler_studio_s7/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** Seed-Wiederholung: Val-MAE 0.60 (beste Epoche 18/20). Fremde Kolonien 0.1 %; E.-coli-Reinkulturen 1.90, Mischplatten mit E. coli 1.45. Auswertung unten.
+- **Nächster Schritt:** keiner – das Experiment ist mit drei Seeds abgeschlossen.
+
+## E18_ecoli_zaehler_studio_s123 — Idee aus der Laborpraxis: Etikett pro Spezies – Ziel ist nur die Zahl der E.-coli-Kolonien
+<!-- run:E18_ecoli_zaehler_studio_s123 -->
+- **Datum / Autor:** 2026-12-22 12:33 / Jeremy  (Git db66565+dirty)
+- **Hypothese / Warum:** Idee aus der Laborpraxis (Jeremy, 22.12.2026): Mischplatten nach Spezies getrennt zählen, also ein Etikett pro Spezies statt einer Zahl pro Platte (aus den AGAR-Boxen), damit ein Modell auch bei Mischkulturen oder Kontamination nur die gewünschte Spezies zählt. Hier für E. coli: alle lower-res-Platten wie in der Baseline, Ziel = Zahl der E.-coli-Kolonien (0 ohne E. coli). Erwartung: Auf Reinkulturen anderer Spezies sagt es nahe 0 voraus, auf Mischplatten nahe der E.-coli-Zahl; dort ist der Fehler höher als auf E.-coli-Reinkulturen, weil sich manche Spezies ähnlich sehen.
+- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 123
+- **Resultat (Val, beste Epoche 16/20):** MAE **0.61** · RMSE 1.75 · sMAPE 12.4 % · R² 0.983 · Bias +0.11 · 3.1 min auf mps
+- **Artefakte:** `experiments/runs/E18_ecoli_zaehler_studio_s123/` (config.yaml, history.csv, val_predictions.csv, plots/)
+- **Interpretation:** Seed-Wiederholung: Val-MAE 0.61 (beste Epoche 16/20). Fremde Kolonien 0.2 %; E.-coli-Reinkulturen 2.07, Mischplatten mit E. coli 1.32. Auswertung unten.
+- **Nächster Schritt:** keiner – das Experiment ist mit drei Seeds abgeschlossen.
+
+## E18 – Auswertung (Val): Zählt das Modell nur die gewünschte Spezies? 22.12.2026
+<!-- auswertung:E18 -->
+_(Idee und Versuchsplan: Jeremy aus der Laborpraxis; Umsetzung, Auswertung und Text mit Claude, 22.12.2026)_
+- **Warum:** Im Labor hängt vom Zweck ab, was gezählt wird: Bei einer Reinkultur ist eine fremde Kolonie Kontamination, bei einer Lebensmittelprobe zählt alles (`docs/08_laborpraxis.md`). AGAR zählt auf Mischplatten alle Kolonien. Jeremys Vorschläge: (1) Mischplatten nach Spezies getrennt zählen, also ein Etikett pro Spezies; (2) ein Modell nur auf Reinkulturen einer Spezies trainieren und prüfen, ob es auf Mischplatten nur diese zählt.
+- **Umsetzung:** `data.count_species` (Ziel = Zahl der Kolonien einer Spezies, aus den Spezies-Labels der AGAR-Boxen) → `E18_ecoli_zaehler`; `data.species_filter` (nur Reinkulturen plus leere Platten) → `E18_ecoli_rein`, ausgewertet mit `cfu.evaluate --all-species` auf allen Val-Platten. Sonst Baseline-Config. Je drei Seeds auf dem Mac Studio (`scripts/mac/e18_spezies.sh`, Läufe 7 und 8), Vergleich mit `E00_baseline_studio` (gleiches Gerät). Code und Hypothesen in Commit `db66565`, vor den Läufen. Nur Val (621 lower-res-Platten), kein Testset.
+- **Resultat** (Mittel über 3 Seeds, in Klammern Spannweite; Notebook Teil 11):
+  - Reinkulturen anderer Spezies (290), Anteil der fremden Kolonien, der mitgezählt wird: E18 rein 0.40 (0.35–0.45), E18 Zähler 0.00, Baseline 0.99. Pro Spezies bei E18 rein: P. aeruginosa 0.77, B. subtilis 0.75, S. aureus 0.21, C. albicans 0.11 – in allen Seeds dieselbe Rangfolge.
+  - Mischplatten mit E. coli (122, davon 100 mit S. aureus), MAE zur E.-coli-Zahl: E18 Zähler 1.57 (1.32–1.94), E18 rein 3.13 (2.39–3.84), Baseline 8.26 (zählt alles). Gepaart Zähler − rein −1.56 [95 %-KI −2.22, −0.98] (Bootstrap über Schalen, Fehler über die Seeds gemittelt). Vorhersage ≈ a·E. coli + b·fremd: rein a 1.05 / b 0.20, Zähler 0.98 / −0.02.
+  - Mischplatten ohne E. coli (81): rein zählt 0.41 mit, Zähler 0.00.
+  - E.-coli-Reinkulturen (99), MAE: Baseline 1.07 (0.94–1.14), E18 rein 1.48 (1.33–1.74), E18 Zähler 1.95 (1.89–2.07). Zähler − Baseline +0.88 [+0.58, +1.21], rein − Baseline +0.41 [+0.18, +0.67].
+  - Mischplatten mit 1–3 E. coli (32): Der Zähler meldet im Mittel auf 5.3 Platten null, E18 rein auf 1.7.
+- **Interpretation:**
+  - Hypothese 2 (Etikett pro Spezies → nur E. coli) **bestätigt**: Fremde Kolonien werden praktisch nie gezählt, auf Mischplatten halbiert sich der Fehler gegenüber dem Modell aus Reinkulturen.
+  - Hypothese 1 (nur Reinkulturen → zählt fremde Kolonien grösstenteils mit) **teilweise bestätigt**: Das Modell zählt mit, was ähnlich aussieht (P. aeruginosa, B. subtilis), und übergeht eher, was anders aussieht (S. aureus, C. albicans). Es lernt weder «Kolonie» noch «E. coli», sondern Ähnlichkeit zu seinen Trainingskolonien. Dass das am Aussehen liegt, ist plausibel, aber nicht geprüft.
+  - Laborsicht: Ein Modell aus Reinkulturen schützt nicht vor einer ähnlich aussehenden Kontamination. Mit Spezies-Etiketten lässt sich die Unterscheidung lernen; AGAR hat die Labels dafür.
+  - Preis der Trennung: Auf reinen E.-coli-Platten ist der Zähler ungenauer als die Baseline, und wenige E. coli zwischen vielen fremden Kolonien übersieht er eher – gerade diese Proben wären im Labor heikel.
+- **Grenzen:** nur E. coli als Ziel, nur Zwei-Spezies-Mischungen, nur Val, Baseline-Architektur statt Dichtekarte, drei Seeds; die Spezies-Labels der AGAR-Boxen sind nicht nachgeprüft; echte Kontaminationen (Contamination-Boxen) nicht separat getestet.
+- **Nächster Schritt (offen):** ein Ausgang pro Spezies (fünf Zahlen pro Platte) oder eine Dichtekarte pro Spezies, die zeigt, welche Kolonie als welche Spezies gezählt wurde.
+
+## Integrationsnachtrag 22.12.2026 — vor der Veröffentlichung
+- Hinweise aus Josips Review im PR #6 umgesetzt: `.github/workflows/macstudio.yml` entfernt (selbst gehostete Runner gehören nicht in ein öffentliches Repo; die Runner werden in den Repo-Einstellungen abgemeldet), Zwischenstände der Abgabevorbereitung nach `docs/intern/` verschoben (nichts gelöscht, mit README). PR #10 (main → dev) gemergt.
+- Die zwei Studio-Läufe 7 und 8 schrieben gleichzeitig ins Journal; beim Zusammenführen (union merge) gingen die zwei Platzhalter-Zeilen am Ende des Eintrags `E18_ecoli_rein_studio_s123` verloren. Sie wurden wiederhergestellt und wie die anderen ausgefüllt; Resultatzeilen sind unverändert.
+- `scripts/results_table.py` und die Übersicht im Notebook (Teil 9) zählen E18 zu den anderen Protokollen: anderes Ziel bzw. andere Platten, nicht in der Rangliste.
