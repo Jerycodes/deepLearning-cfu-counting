@@ -205,7 +205,7 @@ tests/              Smoke-Tests mit synthetischem Mini-AGAR
 <tr>
 <td align="center" width="25%"><a href="https://github.com/Jerycodes"><img src="https://github.com/Jerycodes.png?size=100" width="80" alt=""><br><b>Jeremy Nathan</b></a><br><sub>@Jerycodes<br>Daten, Leakage-Fund und Split, Repo und Protokoll, Baseline, Laborpraxis, Makrai, Batchgrösse, Zählen nach Spezies, Zusammenführung</sub></td>
 <td align="center" width="25%"><b>Katharina Hagen</b><br><sub>Colab-Vergleiche und erweiterte Erklärungen</sub></td>
-<td align="center" width="25%"><b>Stirling Mullholand</b><br><sub>(Beitrag bitte ergänzen)</sub></td>
+<td align="center" width="25%"><b>Stirling Mulholland</b><br><sub>(Beitrag bitte ergänzen)</sub></td>
 <td align="center" width="25%"><a href="https://github.com/JJukic"><img src="https://github.com/JJukic.png?size=100" width="80" alt=""><br><b>Josip Jukic</b></a><br><sub>@JJukic<br>Experimente auf Clariden (E00–E16, Seeds), Dichtekarten-Modell, finaler Test, Cross-Domain, Notebook-Redaktion</sub></td>
 </tr>
 </table>
