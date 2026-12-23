@@ -10,7 +10,7 @@ Projekt im Modul *Deep Learning*, FHNW BSc Business Artificial Intelligence, HS 
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.6%2B-EE4C2C?logo=pytorch&logoColor=white)
 ![Datensatz](https://img.shields.io/badge/Datensatz-AGAR%20(18'000%20Bilder)-2E8B57)
 ![Aufgabe](https://img.shields.io/badge/Aufgabe-Bildregression-6A5ACD)
-![Training](https://img.shields.io/badge/Training-CSCS%20Clariden%20%C2%B7%20Colab-555555)
+![Training](https://img.shields.io/badge/Training-CSCS%20Clariden%2C%20Colab-555555)
 ![Tests](https://img.shields.io/badge/Tests-pytest-0A9EDC?logo=pytest&logoColor=white)
 
 [**Notebook**](notebooks/cfu_counting.ipynb) | [**Journal**](experiments/JOURNAL.md) | [**Resultate**](experiments/RESULTS.md) | [**Doku**](docs/) | [**Team**](#-team)
