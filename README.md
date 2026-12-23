@@ -210,8 +210,6 @@ tests/              Smoke-Tests mit synthetischem Mini-AGAR
 </tr>
 </table>
 
-_Beiträge: Vorschlag aus dem Git-Verlauf (Stand 16.12.2026), von der Gruppe zu bestätigen._
-
 ---
 
 ## 📄 Daten und Lizenz
