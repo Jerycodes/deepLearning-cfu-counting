@@ -41,8 +41,8 @@ den übrigen.
 3. **Leere Platten** (Zahl 0, nicht in den Listen) werden mit denselben Regeln verteilt (~25 % Test, Rest 85/15).
 4. **uncountable** (Zahl -1) ist `unused`.
 
-Ergebnis `grouped_v1` (Seed 42): Train 8'832 · Val 1'563 · Test 3'094 (unused 4'511 uncountable); im Hauptsubset
-lower-res: Train 3'053 · Val 621 · Test 1'012. 278 Bilder haben den Test wegen Schalen-Duplikaten verlassen.
+Ergebnis `grouped_v1` (Seed 42): Train 8'832, Val 1'563, Test 3'094 (unused 4'511 uncountable); im Hauptsubset
+lower-res: Train 3'053, Val 621, Test 1'012. 278 Bilder haben den Test wegen Schalen-Duplikaten verlassen.
 Spezies- und Dichteklassen-Anteile stimmen über die Splits auf 1–2 Prozentpunkte überein; die KS-Distanz der
 Koloniezahl Train vs. Test beträgt 0.04 (vernachlässigbar, bei n > 3'000 trotzdem «signifikant» – Effektgrösse zählt).
 

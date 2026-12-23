@@ -1,5 +1,5 @@
 # Welle 2 – Seeds für die Kandidaten, Fehler-getriebene Experimente, Dichtekarten-Modell.
-# Format: <run_name> <config> [KEY=VALUE ...]   ·   Start (Clariden): sbatch scripts/cscs/queue.sbatch configs/queues/wave2.txt
+# Format: <run_name> <config> [KEY=VALUE ...]; Start (Clariden): sbatch scripts/cscs/queue.sbatch configs/queues/wave2.txt
 # Referenz: E00_baseline_cscs (+ s7, s123) aus Welle 1, gleiche Hardware.
 #
 # Seeds: sind E06 (MSE) und E02_res512 wirklich besser/gleich gut wie die Baseline?

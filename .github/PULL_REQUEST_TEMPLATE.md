@@ -2,7 +2,7 @@
 
 - Name / Config: `E.._...`
 - Hypothese (aus der Config):
-- Resultat (Val): MAE … · sMAPE … · R² … (Baseline: MAE …)
+- Resultat (Val): MAE …, sMAPE …, R² … (Baseline: MAE …)
 - Interpretation im Journal ergänzt: [ ] ja
 
 ## Checkliste

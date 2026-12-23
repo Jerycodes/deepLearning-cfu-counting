@@ -26,8 +26,8 @@ Folien Woche 1/2). Das Notebook `notebooks/cfu_counting.ipynb` liest diese Datei
 <!-- run:E0X_name -->
 - **Datum / Autor:** ...  (Git ...)
 - **Hypothese / Warum:** ...
-- **Setup:** basiert auf `...` · Split `...` · Subsets ... · Modell ... · px · Ziel · Loss · Augment · lr · Batch · Epochen · Seed
-- **Resultat (Val, beste Epoche x/y):** MAE ... · RMSE ... · sMAPE ... · R² ... · Bias ... · Minuten
+- **Setup:** basiert auf `...`, Split `...`, Subsets ..., Modell ..., px, Ziel, Loss, Augment, lr, Batch, Epochen, Seed
+- **Resultat (Val, beste Epoche x/y):** MAE ..., RMSE ..., sMAPE ..., R² ..., Bias ..., Minuten
 - **Artefakte:** `experiments/runs/E0X_name/`
 - **Interpretation:** ...
 - **Nächster Schritt:** ...
@@ -37,17 +37,17 @@ Folien Woche 1/2). Das Notebook `notebooks/cfu_counting.ipynb` liest diese Datei
 
 ## Phase 0 – Daten und Protokoll (Oktober 2026)
 
-### 2026-10-09 · Datensatz-Recherche (Jeremy)
+### 2026-10-09: Datensatz-Recherche (Jeremy)
 - Kandidaten: AGAR (18'000 Bilder, 5 Spezies, Boxen, Registrierung nötig), Makrai et al. 2023 (369 Smartphone-Bilder,
   24 Spezies, frei), Rodrigues 2022 (nur Gesamtzahl), MCount, Mikulić. Rangfolge: Makrai, Rodrigues, AGAR.
 
-### 2026-10-14 · Erste Pipeline mit Makrai (Jeremy)
+### 2026-10-14: Erste Pipeline mit Makrai (Jeremy)
 - Makrai vorverarbeitet (EXIF-Orientierung!, 1024 px, Platten-Paare schwarz/weiss erkannt, gruppierter Split 70/15/15).
 - Statistik: Label-Rauschen aus 146 unabhängig annotierten Platten-Paaren: Differenz im Mittel 4.9 Kolonien, Median 1 →
   Untergrenze für sinnvoll messbare MAE auf Makrai.
 - Dozent: Statistik zu Verteilungen einbauen; Platten-Paare nie über Train/Test verteilen.
 
-### 2026-10-16 bis 21 · Wechsel auf AGAR als Hauptdatensatz (Jeremy)
+### 2026-10-16 bis 21: Wechsel auf AGAR als Hauptdatensatz (Jeremy)
 - Vollständiger AGAR-Datensatz erhalten (31 GB tar). Entpackung war bei 81 % abgebrochen – 6'861 Dateien inkl.
   `training_lists/` nachgezogen, alle 36'008 Dateien gegen das Archiv geprüft (Grössen stimmen).
 - **Entscheid:** AGAR ist Haupt- und Testdatensatz; Makrai wird externer Generalisierungstest ganz am Schluss.
@@ -102,8 +102,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 - **Status:** Pilotlauf zum Ausprobieren der Pipeline (Colab, T4).
 - **Datum / Autor:** 2026-10-21 13:22 / Jeremy  (Git -)
 - **Hypothese / Warum:** Ein vortrainiertes ResNet18 mit Regressionskopf lernt die Koloniezahl aus dem Gesamtbild, wenn die Kolonien gross genug bleiben (lower-res: Median-Kolonie ~4 % der Bildbreite = ~16 px bei 384 px). Erwartung: Val-MAE deutlich unter dem trivialen Modell «immer Median» (~12 Kolonien) und sMAPE unter 30 %. Das log1p-Ziel soll die rechtsschiefe Verteilung (Median 13, max 225) entschärfen; L1 ist robust gegen Ausreisser.
-- **Setup:** basiert auf `-` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 17/20):** MAE **1.48** · RMSE 3.29 · sMAPE 14.2 % · R² 0.971 · Bias -0.55 · 23.3 min auf cuda
+- **Setup:** basiert auf `-`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 17/20):** MAE **1.48**, RMSE 3.29, sMAPE 14.2 %, R² 0.971, Bias -0.55, 23.3 min auf cuda
 - **Artefakte:** `experiments/runs/E00_baseline/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:**
   - Hypothese bestätigt: MAE 1.48 Kolonien (trivialer Median-Schätzer ≈ 12), sMAPE 14 % (< 30 %), R² 0.97; 96 % der
@@ -131,8 +131,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:baseline_smoke_smoke -->
 - **Datum / Autor:** 2026-10-21 21:16 / Jeremy  (Git -)
 - **Hypothese / Warum:** Ein vortrainiertes ResNet18 mit Regressionskopf lernt die Koloniezahl aus dem Gesamtbild, wenn die Kolonien gross genug bleiben (lower-res: Median-Kolonie ~4 % der Bildbreite = ~16 px bei 384 px). Erwartung: Val-MAE deutlich unter dem trivialen Modell «immer Median» (~12 Kolonien) und sMAPE unter 30 %. Das log1p-Ziel soll die rechtsschiefe Verteilung (Median 13, max 225) entschärfen; L1 ist robust gegen Ausreisser.
-- **Setup:** basiert auf `-` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 1/2):** MAE **13.69** · RMSE 23.78 · sMAPE 154.4 % · R² -0.490 · Bias -13.69 · 1.4 min auf mps
+- **Setup:** basiert auf `-`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 1/2):** MAE **13.69**, RMSE 23.78, sMAPE 154.4 %, R² -0.490, Bias -13.69, 1.4 min auf mps
 - **Artefakte:** `experiments/runs/baseline_smoke_smoke/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Pipeline-Test (2 Epochen à 2 Batches auf MPS), keine inhaltliche Aussage. Zeigt nur, dass Daten, Modell und Protokoll durchlaufen.
 - **Nächster Schritt:** Keiner – nicht in Vergleiche einbeziehen.
@@ -141,8 +141,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E00_baseline_smoke -->
 - **Datum / Autor:** 2026-12-08 20:12 / Jeremy  (Git -)
 - **Hypothese / Warum:** Ein vortrainiertes ResNet18 mit Regressionskopf lernt die Koloniezahl aus dem Gesamtbild, wenn die Kolonien gross genug bleiben (lower-res: Median-Kolonie ~4 % der Bildbreite = ~16 px bei 384 px). Erwartung: Val-MAE deutlich unter dem trivialen Modell «immer Median» (~12 Kolonien) und sMAPE unter 30 %. Das log1p-Ziel soll die rechtsschiefe Verteilung (Median 13, max 225) entschärfen; L1 ist robust gegen Ausreisser.
-- **Setup:** basiert auf `-` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 2/2):** MAE **13.67** · RMSE 23.74 · sMAPE 154.3 % · R² -0.484 · Bias -13.67 · 0.2 min auf cuda
+- **Setup:** basiert auf `-`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 2/2):** MAE **13.67**, RMSE 23.74, sMAPE 154.3 %, R² -0.484, Bias -13.67, 0.2 min auf cuda
 - **Artefakte:** `experiments/runs/E00_baseline_smoke/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Pipeline-Test von scripts/cscs/setup.sh auf Clariden (2 Epochen à 2 Batches). Bestätigt: Container, venv, GPU (GH200), Datenpfade und Protokoll funktionieren. Keine inhaltliche Aussage.
 - **Nächster Schritt:** Keiner – nicht in Vergleiche einbeziehen; Run-Ordner wird nicht committet.
@@ -151,8 +151,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E03_no_augment -->
 - **Datum / Autor:** 2026-12-08 20:19 / Jeremy  (Git -)
 - **Hypothese / Warum:** Ohne Flips/Drehungen/Farbjitter sieht das Netz jede Platte in jeder Epoche identisch. Erwartung: Train-Loss sinkt schneller, Val-MAE wird schlechter und steigt früher wieder an (Overfitting, Woche 4).
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment False · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 3/9):** MAE **2.19** · RMSE 4.57 · sMAPE 26.5 % · R² 0.944 · Bias +0.15 · 0.5 min auf cuda
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment False, lr 0.0003, Batch 32, max. 20 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 3/9):** MAE **2.19**, RMSE 4.57, sMAPE 26.5 %, R² 0.944, Bias +0.15, 0.5 min auf cuda
 - **Artefakte:** `experiments/runs/E03_no_augment/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. **Hypothese bestätigt:** MAE 2.19, Δ +0.69 [+0.49, +0.90] – der grösste Effekt eines einzelnen Trainingsfaktors. Lernkurve: beste Epoche 3, danach steigt der Val-Fehler, Early Stopping nach Epoche 9 → klassisches Overfitting bei ~3'000 Bildern ohne Augmentation. Schlechter in allen Dichteklassen (1–10: 0.90 vs. 0.48), am stärksten bei >100. Leere Platten werden schlechter erkannt (Bias +0.15).
 - **Nächster Schritt:** Augmentation beibehalten; stärkere Farbvariation testen (→ E12_jitter04).
@@ -161,8 +161,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E00_baseline_s7 -->
 - **Datum / Autor:** 2026-12-08 20:20 / Jeremy  (Git -)
 - **Hypothese / Warum:** Ein vortrainiertes ResNet18 mit Regressionskopf lernt die Koloniezahl aus dem Gesamtbild, wenn die Kolonien gross genug bleiben (lower-res: Median-Kolonie ~4 % der Bildbreite = ~16 px bei 384 px). Erwartung: Val-MAE deutlich unter dem trivialen Modell «immer Median» (~12 Kolonien) und sMAPE unter 30 %. Das log1p-Ziel soll die rechtsschiefe Verteilung (Median 13, max 225) entschärfen; L1 ist robust gegen Ausreisser.
-- **Setup:** basiert auf `-` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 7
-- **Resultat (Val, beste Epoche 18/20):** MAE **1.50** · RMSE 3.63 · sMAPE 20.2 % · R² 0.965 · Bias -0.56 · 1.5 min auf cuda
+- **Setup:** basiert auf `-`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 7
+- **Resultat (Val, beste Epoche 18/20):** MAE **1.50**, RMSE 3.63, sMAPE 20.2 %, R² 0.965, Bias -0.56, 1.5 min auf cuda
 - **Artefakte:** `experiments/runs/E00_baseline_s7/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Seed-Wiederholung der Referenz: MAE 1.499 vs. 1.505, Δ −0.01 [−0.11, +0.09]. Der MAE schwankt durch Zufall (Initialisierung, Batch-Reihenfolge) kaum, sMAPE dagegen stark (13.9–20.2 %), weil er von den wenigen Bildern mit 1–3 Kolonien dominiert wird. Folgerung: MAE ist unsere stabile Hauptmetrik; Unterschiede unter ~0.1 Kolonien sind nicht interpretierbar.
 - **Nächster Schritt:** Effekte der Faktor-Experimente nur deuten, wenn das KI die 0 ausschliesst.
@@ -171,8 +171,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E00_baseline_s123 -->
 - **Datum / Autor:** 2026-12-08 20:20 / Jeremy  (Git -)
 - **Hypothese / Warum:** Ein vortrainiertes ResNet18 mit Regressionskopf lernt die Koloniezahl aus dem Gesamtbild, wenn die Kolonien gross genug bleiben (lower-res: Median-Kolonie ~4 % der Bildbreite = ~16 px bei 384 px). Erwartung: Val-MAE deutlich unter dem trivialen Modell «immer Median» (~12 Kolonien) und sMAPE unter 30 %. Das log1p-Ziel soll die rechtsschiefe Verteilung (Median 13, max 225) entschärfen; L1 ist robust gegen Ausreisser.
-- **Setup:** basiert auf `-` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 123
-- **Resultat (Val, beste Epoche 17/20):** MAE **1.51** · RMSE 3.27 · sMAPE 16.8 % · R² 0.971 · Bias -0.38 · 1.5 min auf cuda
+- **Setup:** basiert auf `-`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 123
+- **Resultat (Val, beste Epoche 17/20):** MAE **1.51**, RMSE 3.27, sMAPE 16.8 %, R² 0.971, Bias -0.38, 1.5 min auf cuda
 - **Artefakte:** `experiments/runs/E00_baseline_s123/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Zweite Seed-Wiederholung: MAE 1.508, Δ +0.00 [−0.12, +0.11]. Zusammen mit s7: Seed-Streuung des MAE ≈ ±0.005 (drei Läufe), die Bootstrap-KIs pro Bild (~±0.1) sind die ehrlichere Unsicherheitsangabe.
 - **Nächster Schritt:** Siehe E00_baseline_s7.
@@ -181,8 +181,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E00_baseline_cscs -->
 - **Datum / Autor:** 2026-12-08 20:20 / Jeremy  (Git -)
 - **Hypothese / Warum:** Ein vortrainiertes ResNet18 mit Regressionskopf lernt die Koloniezahl aus dem Gesamtbild, wenn die Kolonien gross genug bleiben (lower-res: Median-Kolonie ~4 % der Bildbreite = ~16 px bei 384 px). Erwartung: Val-MAE deutlich unter dem trivialen Modell «immer Median» (~12 Kolonien) und sMAPE unter 30 %. Das log1p-Ziel soll die rechtsschiefe Verteilung (Median 13, max 225) entschärfen; L1 ist robust gegen Ausreisser.
-- **Setup:** basiert auf `-` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 20/20):** MAE **1.51** · RMSE 3.55 · sMAPE 13.9 % · R² 0.966 · Bias -0.71 · 1.5 min auf cuda
+- **Setup:** basiert auf `-`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 20/20):** MAE **1.51**, RMSE 3.55, sMAPE 13.9 %, R² 0.966, Bias -0.71, 1.5 min auf cuda
 - **Artefakte:** `experiments/runs/E00_baseline_cscs/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Neue **Referenz** für alle Cluster-Läufe: gleiche Config wie E00, aber auf GH200 statt T4. MAE 1.505 vs. 1.48 auf T4 – gleiche Grössenordnung, aber andere Hardware und Datenlade-Reihenfolge ändern das Ergebnis leicht; deshalb vergleichen wir nur Läufe derselben Hardware. Lernkurve: Val-MAE fällt von 3.9 (Epoche 1) bis Epoche 20 kontinuierlich, kein Overfitting (Val-Loss 0.092 < Train-Loss 0.131 wegen Augmentation/Dropout im Training). Fehler wie in E00 vor allem bei dichten Platten (51–100: MAE 4.5, Bias −2.8).
 - **Nächster Schritt:** Seeds 7/123 laufen lassen, um die Zufallsschwankung zu kennen (→ E00_baseline_s7/_s123).
@@ -191,8 +191,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E02_res224_cscs -->
 - **Datum / Autor:** 2026-12-08 20:20 / Jeremy  (Git -)
 - **Hypothese / Warum:** Kolonien sind klein; bei 224 px ist eine Median-Kolonie nur ~9 px gross. Erwartung: spürbar schlechterer MAE als E00 – vor allem bei dichten Platten (>50 Kolonien), wo Kolonien verschmelzen.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 224 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 19/20):** MAE **1.70** · RMSE 4.18 · sMAPE 16.3 % · R² 0.953 · Bias -0.36 · 0.9 min auf cuda
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 224 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 19/20):** MAE **1.70**, RMSE 4.18, sMAPE 16.3 %, R² 0.953, Bias -0.36, 0.9 min auf cuda
 - **Artefakte:** `experiments/runs/E02_res224_cscs/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. **Hypothese bestätigt:** MAE 1.70, Δ +0.19 [+0.06, +0.34]; bestätigt Katharinas T4-Lauf E02_res224 (1.65) auf anderer Hardware. Der Verlust ist bei dichten Platten am grössten (>100: 37 vs. 22), bei 1–10 Kolonien klein (0.57 vs. 0.48): Bei 224 px ist eine Median-Kolonie ~9 px – benachbarte Kolonien verschmelzen im Eingabebild.
 - **Nächster Schritt:** Höhere Auflösung testen (→ E02_res512).
@@ -201,8 +201,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E06_loss_mse -->
 - **Datum / Autor:** 2026-12-08 20:21 / Jeremy  (Git -)
 - **Hypothese / Warum:** MSE bestraft grosse Fehler quadratisch. Erwartung: ähnlicher MAE, evtl. besserer RMSE bei dichten Platten, aber empfindlicher auf Ausreisser/Label-Rauschen.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss mse · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 20/20):** MAE **1.42** · RMSE 2.97 · sMAPE 15.5 % · R² 0.976 · Bias -0.47 · 1.4 min auf cuda
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss mse, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 20/20):** MAE **1.42**, RMSE 2.97, sMAPE 15.5 %, R² 0.976, Bias -0.47, 1.4 min auf cuda
 - **Artefakte:** `experiments/runs/E06_loss_mse/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. MAE 1.42, Δ −0.08 [−0.21, +0.03] – leicht besser, aber das KI schliesst 0 ein. Seeds 7/123 (1.46/1.48) zeigen: der Vorteil war grösstenteils Zufall. Hinweis: Loss-Werte sind wegen MSE nicht mit L1-Läufen vergleichbar (0.02 vs. 0.09). Folgerung: Auf dem log1p-Ziel ist die Wahl L1 vs. MSE praktisch egal – das log-Ziel bestimmt mehr als der Loss.
 - **Nächster Schritt:** L1 beibehalten (robuster gegen Ausreisser, gleich gut).
@@ -211,8 +211,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E08_small_cnn -->
 - **Datum / Autor:** 2026-12-08 20:21 / Jeremy  (Git -)
 - **Hypothese / Warum:** Eigenes Netz-Design. Ein kleines CNN mit Global Average Pooling kann lokale Kolonie-Muster summieren. Erwartung: schlechter als das vortrainierte ResNet18, aber deutlich besser als der triviale Median-Schätzer; braucht mehr Epochen und Train-Statistik zur Normalisierung.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · small_cnn (pretrained=False, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.001 · Batch 32 · max. 30 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 7/15):** MAE **3.34** · RMSE 6.86 · sMAPE 30.2 % · R² 0.874 · Bias -2.25 · 1.5 min auf cuda
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], small_cnn (pretrained=False, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.001, Batch 32, max. 30 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 7/15):** MAE **3.34**, RMSE 6.86, sMAPE 30.2 %, R² 0.874, Bias -2.25, 1.5 min auf cuda
 - **Artefakte:** `experiments/runs/E08_small_cnn/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. **Eigenes CNN deutlich schlechter:** MAE 3.34, Δ +1.83 [+1.51, +2.18]. Beste Epoche 7, Early Stopping nach 15. Lernkurve: Train- und Val-Loss bleiben hoch (0.23/0.25) → Unteranpassung, nicht Overfitting: 2.4 Mio. Parameter ohne Vortraining lernen aus ~3'000 Bildern keine ausreichend guten Merkmale. Bei 51–100 Kolonien MAE 12.9, B. subtilis 15.5. Bestätigt den Nutzen von Transfer Learning (vgl. E04).
 - **Nächster Schritt:** Eigenes Modell anders angehen: Dichtekarte statt kleineres Netz (→ E14_density).
@@ -221,8 +221,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E09_lr_1e-3 -->
 - **Datum / Autor:** 2026-12-08 20:21 / Jeremy  (Git -)
 - **Hypothese / Warum:** Höhere Lernrate beim Feintunen kann vortrainierte Gewichte «zerstören». Erwartung: unruhigere Val-Kurve, evtl. schlechterer MAE als E00.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.001 · Batch 32 · max. 20 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 20/20):** MAE **1.63** · RMSE 3.91 · sMAPE 16.3 % · R² 0.959 · Bias -0.97 · 1.4 min auf cuda
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.001, Batch 32, max. 20 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 20/20):** MAE **1.63**, RMSE 3.91, sMAPE 16.3 %, R² 0.959, Bias -0.97, 1.4 min auf cuda
 - **Artefakte:** `experiments/runs/E09_lr_1e-3/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. MAE 1.63, Δ +0.12 [+0.04, +0.21]. Zu hohe Lernrate: erste Epoche Val-MAE 7.7 (Baseline 3.9), die vortrainierten Gewichte werden anfangs «zerschossen»; Bias −0.97. 3e-4 bleibt besser.
 - **Nächster Schritt:** Lernrate 3e-4 beibehalten.
@@ -231,8 +231,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E02_res512 -->
 - **Datum / Autor:** 2026-12-08 20:22 / Jeremy  (Git -)
 - **Hypothese / Warum:** Mehr Pixel pro Kolonie (~22 px) sollten das Zählen dichter Platten verbessern. Erwartung: besserer MAE als E00, aber ~1.8x längere Epochen und mehr GPU-Speicher (Batch evtl. auf 16 reduzieren).
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 512 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 18/20):** MAE **1.50** · RMSE 3.47 · sMAPE 19.8 % · R² 0.968 · Bias -0.39 · 2.0 min auf cuda
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 512 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 18/20):** MAE **1.50**, RMSE 3.47, sMAPE 19.8 %, R² 0.968, Bias -0.39, 2.0 min auf cuda
 - **Artefakte:** `experiments/runs/E02_res512/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. MAE 1.50, Δ −0.01 [−0.10, +0.09] – kein Gewinn gegenüber 384 px. Batch 32 wie E00 (reiner Ein-Faktor-Vergleich). Seeds: 1.36 (s7), 1.98 (s123, Early Stopping in Epoche 11) → bei 512 px instabil. Folgerung: 384 px reichen; mehr Auflösung löst das Kernproblem (verschmolzene Kolonien) nicht.
 - **Nächster Schritt:** 384 px beibehalten; Fehleranalyse statt mehr Pixel (→ scripts/inspect_images.py).
@@ -241,8 +241,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E07_target_count -->
 - **Datum / Autor:** 2026-12-08 20:22 / Jeremy  (Git -)
 - **Hypothese / Warum:** Ohne log-Transformation dominieren dichte Platten (bis 225) den Loss. Erwartung: besserer absoluter MAE bei dichten Platten, schlechterer relativer Fehler (sMAPE) bei dünnen Platten (1–10 Kolonien).
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel count · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 3/9):** MAE **1.97** · RMSE 4.31 · sMAPE 27.1 % · R² 0.950 · Bias -0.24 · 0.7 min auf cuda
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel count, Loss l1, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 3/9):** MAE **1.97**, RMSE 4.31, sMAPE 27.1 %, R² 0.950, Bias -0.24, 0.7 min auf cuda
 - **Artefakte:** `experiments/runs/E07_target_count/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. **Hypothese (Unterzählung verschwindet ohne log) nicht bestätigt:** MAE 1.97, Δ +0.46 [+0.31, +0.63]. Beste Epoche 3, Early Stopping nach 9: auf der rohen Zahl dominieren dichte Platten den Loss, das Training ist instabil. Leere Platten werden schlechter (MAE 1.29). Der Bias wird zwar kleiner (−0.24), aber auf Kosten der Genauigkeit überall. log1p-Ziel bestätigt.
 - **Nächster Schritt:** log1p beibehalten.
@@ -251,8 +251,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E05_head_only -->
 - **Datum / Autor:** 2026-12-08 20:23 / Jeremy  (Git -)
 - **Hypothese / Warum:** Der Kopf allein (512 -> 1) kann die ImageNet-Features nur linear kombinieren. Erwartung: schneller pro Epoche, aber klar schlechterer MAE als Feintuning (E00), weil ImageNet-Features nicht «zählen».
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=True) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.001 · Batch 32 · max. 20 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 20/20):** MAE **4.18** · RMSE 8.58 · sMAPE 37.7 % · R² 0.802 · Bias -1.80 · 1.4 min auf cuda
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=True), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.001, Batch 32, max. 20 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 20/20):** MAE **4.18**, RMSE 8.58, sMAPE 37.7 %, R² 0.802, Bias -1.80, 1.4 min auf cuda
 - **Artefakte:** `experiments/runs/E05_head_only/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. **Variante A (nur Kopf) deutlich schlechter:** MAE 4.18, Δ +2.67 [+2.25, +3.16] – das schlechteste Ergebnis. Train- und Val-Loss bleiben hoch (0.34/0.28): ImageNet-Merkmale allein unterscheiden Kolonien nicht gut genug, weil Agarplatten weit weg von ImageNet-Bildern sind. Feintuning des ganzen Netzes (Variante B) ist nötig.
 - **Nächster Schritt:** Volles Feintuning beibehalten.
@@ -261,8 +261,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E04_scratch -->
 - **Datum / Autor:** 2026-12-08 20:24 / Jeremy  (Git -)
 - **Hypothese / Warum:** Vortrainierte Filter (Kanten, Flecken) helfen auch bei Agarplatten. Erwartung: von Grund auf trainiert ist der Val-MAE bei 20 Epochen deutlich schlechter und die Lernkurve unruhiger. Normalisierung mit Train-Statistik statt ImageNet-Werten (Prinzip: Vorverarbeitung nur auf Train fitten).
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=False, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.001 · Batch 32 · max. 20 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 20/20):** MAE **2.19** · RMSE 4.84 · sMAPE 26.3 % · R² 0.937 · Bias -0.36 · 1.5 min auf cuda
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=False, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.001, Batch 32, max. 20 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 20/20):** MAE **2.19**, RMSE 4.84, sMAPE 26.3 %, R² 0.937, Bias -0.36, 1.5 min auf cuda
 - **Artefakte:** `experiments/runs/E04_scratch/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. **Vortraining hilft klar:** ohne ImageNet-Gewichte MAE 2.19, Δ +0.69 [+0.49, +0.88]. Achtung: zusätzlich andere Normalisierung und lr 1e-3 (für Training von Grund auf nötig) → kein reiner Ein-Faktor-Vergleich. Zusammen mit E05: Vortraining ist wertvoll als Startpunkt, muss aber feingetunt werden.
 - **Nächster Schritt:** Vortrainierte Gewichte beibehalten.
@@ -271,8 +271,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E09_lr_1e-4 -->
 - **Datum / Autor:** 2026-12-08 20:24 / Jeremy  (Git -)
 - **Hypothese / Warum:** Tiefere Lernrate = vorsichtigeres Feintuning. Erwartung: langsamere Konvergenz, in 20 Epochen evtl. noch nicht am Optimum, dafür stabil.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0001 · Batch 32 · max. 20 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 18/20):** MAE **1.66** · RMSE 3.70 · sMAPE 15.6 % · R² 0.963 · Bias -0.34 · 1.4 min auf cuda
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0001, Batch 32, max. 20 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 18/20):** MAE **1.66**, RMSE 3.70, sMAPE 15.6 %, R² 0.963, Bias -0.34, 1.4 min auf cuda
 - **Artefakte:** `experiments/runs/E09_lr_1e-4/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. MAE 1.66, Δ +0.16 [+0.02, +0.28]. Zu tiefe Lernrate: das Modell ist nach 20 Epochen noch nicht ausgelernt (beste Epoche 18). Mit E09_lr_1e-3 zusammen: 3e-4 liegt im optimalen Bereich – eine typische U-Kurve.
 - **Nächster Schritt:** Lernrate 3e-4 beibehalten.
@@ -281,8 +281,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E01_paper_split -->
 - **Datum / Autor:** 2026-12-08 20:25 / Jeremy  (Git -)
 - **Hypothese / Warum:** Vergleichbarkeit mit Majchrowska et al. 2021: offizielle Train/Val-Listen (lower-res), zufällig 75/25, Val dient wie im Paper zugleich als Test. Erwartung: Der Val-MAE ist OPTIMISTISCHER als in E00, weil ~9 % der Val-Bilder dieselbe Schale zeigen wie ein Trainingsbild (Leakage). cfu.analysis.leakage_effect zeigt, ob das Netz bei geleakten Schalen besser abschneidet («wiedererkennen statt zählen»). Referenz Paper (Detektion, lower-res): MAE 1.83 (Faster R-CNN) / 1.57 (Cascade R-CNN) – nicht direkt vergleichbar (Detektion vs. Regression).
-- **Setup:** basiert auf `E00_baseline` · Split `official_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 19/20):** MAE **1.49** · RMSE 3.60 · sMAPE 9.1 % · R² 0.968 · Bias -0.72 · 1.7 min auf cuda
+- **Setup:** basiert auf `E00_baseline`, Split `official_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 19/20):** MAE **1.49**, RMSE 3.60, sMAPE 9.1 %, R² 0.968, Bias -0.72, 1.7 min auf cuda
 - **Artefakte:** `experiments/runs/E01_paper_split/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Anderes Val-Set (offizielles AGAR-Val, n=1'106, ohne leere Platten) → MAE 1.49 ist **nicht** direkt mit 1.505 vergleichbar. Leakage-Messung innerhalb von E01: Bilder von Schalen, die auch im Training vorkommen (n=160), MAE 1.30 vs. 1.53 ohne Duplikat (n=946). Der Effekt ist klein und in den Dichteklassen uneinheitlich (1–10: 0.63 vs. 0.39) → das Netz erkennt Schalen kaum wieder, es zählt. Der gruppierte Split bleibt trotzdem richtig (saubere Messung), aber das Paper-Protokoll überschätzt die Leistung nur wenig.
 - **Nächster Schritt:** Befund im Notebook Teil 3 zeigen (Leakage gefunden, Effekt gemessen).
@@ -333,8 +333,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E02_res512_s123 -->
 - **Datum / Autor:** 2026-12-08 21:43 / Josip  (Git -)
 - **Hypothese / Warum:** Mehr Pixel pro Kolonie (~22 px) sollten das Zählen dichter Platten verbessern. Erwartung: besserer MAE als E00, aber ~1.8x längere Epochen und mehr GPU-Speicher (Batch evtl. auf 16 reduzieren).
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 512 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 123
-- **Resultat (Val, beste Epoche 5/11):** MAE **1.98** · RMSE 4.42 · sMAPE 24.3 % · R² 0.948 · Bias -1.02 · 1.2 min auf cuda
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 512 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 123
+- **Resultat (Val, beste Epoche 5/11):** MAE **1.98**, RMSE 4.42, sMAPE 24.3 %, R² 0.948, Bias -1.02, 1.2 min auf cuda
 - **Artefakte:** `experiments/runs/E02_res512_s123/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Seed-Wiederholung von E02_res512: MAE 1.98, beste Epoche 5, Early Stopping nach Epoche 11 – Val-Fehler schwankt bei hoher Lernrate stark, Geduld 6 bricht zu früh ab. Zusammen: 512 px = 1.50/1.36/1.98 → sehr instabil.
 - **Nächster Schritt:** Protokoll-Befund festhalten: Early Stopping mit Geduld 6 ist für einige Configs zu knapp.
@@ -343,8 +343,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E06_loss_mse_s7 -->
 - **Datum / Autor:** 2026-12-08 21:43 / Josip  (Git -)
 - **Hypothese / Warum:** MSE bestraft grosse Fehler quadratisch. Erwartung: ähnlicher MAE, evtl. besserer RMSE bei dichten Platten, aber empfindlicher auf Ausreisser/Label-Rauschen.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss mse · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 7
-- **Resultat (Val, beste Epoche 19/20):** MAE **1.46** · RMSE 3.06 · sMAPE 17.3 % · R² 0.975 · Bias -0.26 · 1.5 min auf cuda
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss mse, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 7
+- **Resultat (Val, beste Epoche 19/20):** MAE **1.46**, RMSE 3.06, sMAPE 17.3 %, R² 0.975, Bias -0.26, 1.5 min auf cuda
 - **Artefakte:** `experiments/runs/E06_loss_mse_s7/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Seed-Wiederholung von E06: MAE 1.46, Δ −0.04 [−0.20, +0.08].
 - **Nächster Schritt:** Siehe E06_loss_mse.
@@ -353,8 +353,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E06_loss_mse_s123 -->
 - **Datum / Autor:** 2026-12-08 21:43 / Josip  (Git -)
 - **Hypothese / Warum:** MSE bestraft grosse Fehler quadratisch. Erwartung: ähnlicher MAE, evtl. besserer RMSE bei dichten Platten, aber empfindlicher auf Ausreisser/Label-Rauschen.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss mse · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 123
-- **Resultat (Val, beste Epoche 20/20):** MAE **1.48** · RMSE 3.09 · sMAPE 16.7 % · R² 0.974 · Bias -0.49 · 1.5 min auf cuda
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss mse, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 123
+- **Resultat (Val, beste Epoche 20/20):** MAE **1.48**, RMSE 3.09, sMAPE 16.7 %, R² 0.974, Bias -0.49, 1.5 min auf cuda
 - **Artefakte:** `experiments/runs/E06_loss_mse_s123/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Seed-Wiederholung von E06: MAE 1.48, Δ −0.02 [−0.13, +0.08]. Drei Seeds MSE: 1.42/1.46/1.48 (Mittel 1.46) vs. L1 1.50/1.50/1.51 → höchstens ein kleiner Vorteil, nicht signifikant.
 - **Nächster Schritt:** Siehe E06_loss_mse.
@@ -363,8 +363,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E02_res512_s7 -->
 - **Datum / Autor:** 2026-12-08 21:44 / Josip  (Git -)
 - **Hypothese / Warum:** Mehr Pixel pro Kolonie (~22 px) sollten das Zählen dichter Platten verbessern. Erwartung: besserer MAE als E00, aber ~1.8x längere Epochen und mehr GPU-Speicher (Batch evtl. auf 16 reduzieren).
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 512 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 7
-- **Resultat (Val, beste Epoche 19/20):** MAE **1.36** · RMSE 2.91 · sMAPE 16.1 % · R² 0.977 · Bias -0.29 · 2.0 min auf cuda
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 512 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 7
+- **Resultat (Val, beste Epoche 19/20):** MAE **1.36**, RMSE 2.91, sMAPE 16.1 %, R² 0.977, Bias -0.29, 2.0 min auf cuda
 - **Artefakte:** `experiments/runs/E02_res512_s7/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Seed-Wiederholung von E02_res512: MAE 1.36, Δ −0.15 [−0.32, −0.02].
 - **Nächster Schritt:** Siehe E02_res512.
@@ -373,8 +373,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E14_density -->
 - **Datum / Autor:** 2026-12-08 21:45 / Josip  (Git -)
 - **Hypothese / Warum:** Fehleranalyse E00: Das Regressionsmodell zählt verschmolzene Kolonien als einen Klumpen (15009: 47 Kolonien, 15 Klumpen, Vorhersage 16; Bias -2.7 bei >40 % verschmolzenen Kolonien). Eine Dichtekarte aus den Kolonie-Mittelpunkten gibt dem Netz pro Ort eine Rückmeldung, wie viele Kolonien dort liegen. Erwartung: deutlich kleinere Unterzählung bei dichten/verschmolzenen Platten und tieferer Gesamt-MAE als E00. Nicht strikt ein Faktor (Ziel, Kopf und Loss ändern zusammen) – es ist ein anderer Modelltyp und wird als solcher verglichen.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18_density (pretrained=True, freeze=False) · 384 px · Ziel density · Loss density · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 20/20):** MAE **1.20** · RMSE 3.16 · sMAPE 14.8 % · R² 0.973 · Bias -0.17 · 1.5 min auf cuda
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18_density (pretrained=True, freeze=False), 384 px, Ziel density, Loss density, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 20/20):** MAE **1.20**, RMSE 3.16, sMAPE 14.8 %, R² 0.973, Bias -0.17, 1.5 min auf cuda
 - **Artefakte:** `experiments/runs/E14_density/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. **Hypothese bestätigt:** Dichtekarte statt einer Zahl senkt den MAE auf 1.20, Δ −0.31 [−0.50, −0.17]. Der Gewinn liegt genau bei verschmolzenen/dichten Platten: 51–100 Kolonien MAE 1.89 statt 4.48, 11–50 1.55 statt 2.01; bei 1–10 leicht schlechter (0.57 vs. 0.48). Bias −0.17 statt −0.71. Lernkurve: startet schlechter (Epoche 1 MAE 8.9, der Decoder ist neu), holt bis Epoche 20 auf. Loss-Werte nicht mit Regression vergleichbar (anderer Loss). >100 Kolonien (n=3) weiterhin stark unterzählt.
 - **Nächster Schritt:** Seeds prüfen (→ _s7, _s123) und mit grösserem Encoder kombinieren (→ E16).
@@ -383,8 +383,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E12_jitter04 -->
 - **Datum / Autor:** 2026-12-08 21:45 / Josip  (Git -)
 - **Hypothese / Warum:** Fehleranalyse E00 (Bild 13358): kontrastarme B. subtilis auf dunklem Grund werden stark unterzählt. Mehr Helligkeits-/Kontrastvariation im Training soll das Netz robuster gegen schwachen Kontrast machen. Erwartung: kleinerer Fehler bei B. subtilis, Gesamt-MAE gleich oder besser; Risiko: zu starker Jitter verwischt schwache Kolonien.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 18/20):** MAE **1.47** · RMSE 3.34 · sMAPE 13.8 % · R² 0.970 · Bias -0.28 · 1.4 min auf cuda
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 18/20):** MAE **1.47**, RMSE 3.34, sMAPE 13.8 %, R² 0.970, Bias -0.28, 1.4 min auf cuda
 - **Artefakte:** `experiments/runs/E12_jitter04/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. MAE 1.47, Δ −0.03 [−0.21, +0.11] – kein messbarer Effekt. Bei B. subtilis sinkt der MAE zwar (2.4 vs. 5.8), aber n=13 Bilder. Hypothese (Kontrast-Robustheit) nicht belegt; das kontrastarme Bild 13358 wird erst vom Dichtemodell besser gezählt (11 → 45).
 - **Nächster Schritt:** Jitter 0.2 beibehalten.
@@ -393,8 +393,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E13_resnet34 -->
 - **Datum / Autor:** 2026-12-08 21:45 / Josip  (Git -)
 - **Hypothese / Warum:** Der Fehler konzentriert sich auf dichte Platten (51-100 Kolonien: MAE ~4.5). Ein tieferes Netz (21 statt 11 Mio. Parameter) könnte komplexere Muster wie verschmolzene Kolonien besser auflösen. Erwartung: kleinerer MAE bei >50 Kolonien; bei ~3000 Trainingsbildern aber Overfitting-Risiko.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet34 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 19/20):** MAE **1.35** · RMSE 3.07 · sMAPE 18.1 % · R² 0.975 · Bias -0.62 · 1.5 min auf cuda
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet34 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 19/20):** MAE **1.35**, RMSE 3.07, sMAPE 18.1 %, R² 0.975, Bias -0.62, 1.5 min auf cuda
 - **Artefakte:** `experiments/runs/E13_resnet34/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. MAE 1.35, Δ −0.15 [−0.26, −0.05] – tieferes Netz hilft etwas (ein Seed).
 - **Nächster Schritt:** ResNet50 testen (→ E13_resnet50).
@@ -403,8 +403,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E13_resnet50 -->
 - **Datum / Autor:** 2026-12-08 21:46 / Josip  (Git -)
 - **Hypothese / Warum:** Wie E13_resnet34, eine Stufe grösser (25 Mio. Parameter, Bottleneck-Blöcke). Zusammen mit E00/E13_resnet34 zeigt das den Effekt der Modellgrösse als Kurve statt als Einzelpunkt.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet50 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 20/20):** MAE **1.19** · RMSE 2.60 · sMAPE 12.0 % · R² 0.982 · Bias -0.29 · 1.8 min auf cuda
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet50 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 20/20):** MAE **1.19**, RMSE 2.60, sMAPE 12.0 %, R² 0.982, Bias -0.29, 1.8 min auf cuda
 - **Artefakte:** `experiments/runs/E13_resnet50/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. MAE 1.19, Δ −0.31 [−0.48, −0.17]; bei >100 Kolonien MAE nur 2.8 (n=3). Aber Seeds 7/123: 1.45/1.31 → Mittel 1.32, grosse Streuung. Grösseres Netz hilft im Mittel, ist aber weniger stabil als das Dichtemodell.
 - **Nächster Schritt:** Mit Dichtekarte kombinieren (→ E16_density_r50).
@@ -413,8 +413,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E14_density_s7 -->
 - **Datum / Autor:** 2026-12-08 21:46 / Josip  (Git -)
 - **Hypothese / Warum:** Fehleranalyse E00: Das Regressionsmodell zählt verschmolzene Kolonien als einen Klumpen (15009: 47 Kolonien, 15 Klumpen, Vorhersage 16; Bias -2.7 bei >40 % verschmolzenen Kolonien). Eine Dichtekarte aus den Kolonie-Mittelpunkten gibt dem Netz pro Ort eine Rückmeldung, wie viele Kolonien dort liegen. Erwartung: deutlich kleinere Unterzählung bei dichten/verschmolzenen Platten und tieferer Gesamt-MAE als E00. Nicht strikt ein Faktor (Ziel, Kopf und Loss ändern zusammen) – es ist ein anderer Modelltyp und wird als solcher verglichen.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18_density (pretrained=True, freeze=False) · 384 px · Ziel density · Loss density · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 7
-- **Resultat (Val, beste Epoche 20/20):** MAE **1.20** · RMSE 3.08 · sMAPE 14.6 % · R² 0.975 · Bias -0.48 · 1.5 min auf cuda
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18_density (pretrained=True, freeze=False), 384 px, Ziel density, Loss density, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 7
+- **Resultat (Val, beste Epoche 20/20):** MAE **1.20**, RMSE 3.08, sMAPE 14.6 %, R² 0.975, Bias -0.48, 1.5 min auf cuda
 - **Artefakte:** `experiments/runs/E14_density_s7/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Seed-Wiederholung von E14: MAE 1.20, Δ −0.31 [−0.47, −0.17].
 - **Nächster Schritt:** Siehe E14_density.
@@ -423,8 +423,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E14_density_s123 -->
 - **Datum / Autor:** 2026-12-08 21:46 / Josip  (Git -)
 - **Hypothese / Warum:** Fehleranalyse E00: Das Regressionsmodell zählt verschmolzene Kolonien als einen Klumpen (15009: 47 Kolonien, 15 Klumpen, Vorhersage 16; Bias -2.7 bei >40 % verschmolzenen Kolonien). Eine Dichtekarte aus den Kolonie-Mittelpunkten gibt dem Netz pro Ort eine Rückmeldung, wie viele Kolonien dort liegen. Erwartung: deutlich kleinere Unterzählung bei dichten/verschmolzenen Platten und tieferer Gesamt-MAE als E00. Nicht strikt ein Faktor (Ziel, Kopf und Loss ändern zusammen) – es ist ein anderer Modelltyp und wird als solcher verglichen.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18_density (pretrained=True, freeze=False) · 384 px · Ziel density · Loss density · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 123
-- **Resultat (Val, beste Epoche 20/20):** MAE **1.21** · RMSE 3.13 · sMAPE 15.1 % · R² 0.974 · Bias -0.24 · 1.5 min auf cuda
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18_density (pretrained=True, freeze=False), 384 px, Ziel density, Loss density, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 123
+- **Resultat (Val, beste Epoche 20/20):** MAE **1.21**, RMSE 3.13, sMAPE 15.1 %, R² 0.974, Bias -0.24, 1.5 min auf cuda
 - **Artefakte:** `experiments/runs/E14_density_s123/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Seed-Wiederholung von E14: MAE 1.21, Δ −0.29 [−0.45, −0.17]. Drei Seeds 1.20/1.20/1.21 → sehr stabil; der Effekt ist robust.
 - **Nächster Schritt:** Siehe E14_density.
@@ -433,8 +433,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E15_mse_res512 -->
 - **Datum / Autor:** 2026-12-08 21:48 / Josip  (Git -)
 - **Hypothese / Warum:** Kombination der zwei Faktoren, die in Welle 1 nicht schlechter als die Baseline waren (E06 MSE 1.42, E02_res512 1.50). Kein Ein-Faktor-Experiment, sondern Kandidat für das finale Modell; Entscheid erst nach den Seed-Wiederholungen von E06/E02_res512.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 512 px · Ziel log1p · Loss mse · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 17/20):** MAE **1.43** · RMSE 3.34 · sMAPE 17.2 % · R² 0.970 · Bias -0.51 · 2.0 min auf cuda
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 512 px, Ziel log1p, Loss mse, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 17/20):** MAE **1.43**, RMSE 3.34, sMAPE 17.2 %, R² 0.970, Bias -0.51, 2.0 min auf cuda
 - **Artefakte:** `experiments/runs/E15_mse_res512/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. Kombination MSE + 512 px: MAE 1.43, Δ −0.07 [−0.17, +0.02] – keine Addition der (ohnehin nicht signifikanten) Einzeleffekte. Kein Ein-Faktor-Experiment, nur Kandidat.
 - **Nächster Schritt:** Verworfen zugunsten der Dichtekarte.
@@ -443,8 +443,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E16_density_r50_s7 -->
 - **Datum / Autor:** 2026-12-08 21:59 / Josip  (Git -)
 - **Hypothese / Warum:** Welle 2: Dichtekarte (E14, 3 Seeds 1.20/1.20/1.21) und ResNet50 (E13, 1.19, ein Seed) senken den Val-MAE je um ~0.3 gegenüber der Baseline (1.50). Beide greifen das Kernproblem dichter/verschmolzener Platten an, aber auf verschiedene Art (Ziel vs. Kapazität). Erwartung: Kombination mindestens so gut wie das bessere der beiden; ob sich die Effekte addieren, ist offen. Kandidat für das finale Modell.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet50_density (pretrained=True, freeze=False) · 384 px · Ziel density · Loss density · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 7
-- **Resultat (Val, beste Epoche 20/20):** MAE **0.99** · RMSE 2.74 · sMAPE 11.1 % · R² 0.980 · Bias -0.34 · 1.7 min auf cuda
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet50_density (pretrained=True, freeze=False), 384 px, Ziel density, Loss density, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 7
+- **Resultat (Val, beste Epoche 20/20):** MAE **0.99**, RMSE 2.74, sMAPE 11.1 %, R² 0.980, Bias -0.34, 1.7 min auf cuda
 - **Artefakte:** `experiments/runs/E16_density_r50_s7/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Seed-Wiederholung von E16: MAE 0.99, Δ −0.51 [−0.71, −0.37] – bester Einzellauf, wurde aber bewusst nicht als finales Modell gewählt (kein nachträgliches Seed-Picking).
 - **Nächster Schritt:** Siehe E16_density_r50.
@@ -453,8 +453,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E16_density_r50 -->
 - **Datum / Autor:** 2026-12-08 21:59 / Josip  (Git -)
 - **Hypothese / Warum:** Welle 2: Dichtekarte (E14, 3 Seeds 1.20/1.20/1.21) und ResNet50 (E13, 1.19, ein Seed) senken den Val-MAE je um ~0.3 gegenüber der Baseline (1.50). Beide greifen das Kernproblem dichter/verschmolzener Platten an, aber auf verschiedene Art (Ziel vs. Kapazität). Erwartung: Kombination mindestens so gut wie das bessere der beiden; ob sich die Effekte addieren, ist offen. Kandidat für das finale Modell.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet50_density (pretrained=True, freeze=False) · 384 px · Ziel density · Loss density · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 20/20):** MAE **1.02** · RMSE 2.69 · sMAPE 14.9 % · R² 0.981 · Bias -0.22 · 1.8 min auf cuda
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet50_density (pretrained=True, freeze=False), 384 px, Ziel density, Loss density, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 20/20):** MAE **1.02**, RMSE 2.69, sMAPE 14.9 %, R² 0.981, Bias -0.22, 1.8 min auf cuda
 - **Artefakte:** `experiments/runs/E16_density_r50/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Referenz E00_baseline_cscs (GH200, Val-MAE 1.505; Seeds 1.499/1.508). Δ = gepaarter Bootstrap über dieselben 621 Val-Bilder, 95 %-KI. **Bestes Modell auf Val:** MAE 1.02, Δ −0.49 [−0.66, −0.35]; 51–100 Kolonien 1.89, 11–50 1.36. Dichtekarte und grösserer Encoder ergänzen sich (E14 −0.31, E13 −0.31 einzeln, zusammen −0.49 – teilweise additiv). Seeds: 1.02/0.99/1.48 – s123 bricht früh ab. **Als finales Modell gewählt (Seed 42, Standard-Seed, vor dem Test festgelegt).**
 - **Nachtrag 2026-12-09 (Seed-Mittel):** Die Effekte oben vergleichen je Seed 42. Über drei Seeds gemittelt (Referenz 1.50): E14 1.20 (Δ −0.30), E13_resnet50 1.32 (Δ −0.19), E16 1.16 (Δ −0.34; ohne den früh abgebrochenen Seed 123: −0.50). Die Kombination bleibt die beste, die Additivität ist mit Seed-Mitteln aber schwächer als oben formuliert. Das Notebook (Teile 9, 10, 15) berichtet jetzt Mittel und Spannweite.
@@ -464,8 +464,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E13_resnet50_s123 -->
 - **Datum / Autor:** 2026-12-08 21:59 / Josip  (Git -)
 - **Hypothese / Warum:** Wie E13_resnet34, eine Stufe grösser (25 Mio. Parameter, Bottleneck-Blöcke). Zusammen mit E00/E13_resnet34 zeigt das den Effekt der Modellgrösse als Kurve statt als Einzelpunkt.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet50 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 123
-- **Resultat (Val, beste Epoche 20/20):** MAE **1.31** · RMSE 2.92 · sMAPE 11.4 % · R² 0.977 · Bias -0.24 · 1.8 min auf cuda
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet50 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 123
+- **Resultat (Val, beste Epoche 20/20):** MAE **1.31**, RMSE 2.92, sMAPE 11.4 %, R² 0.977, Bias -0.24, 1.8 min auf cuda
 - **Artefakte:** `experiments/runs/E13_resnet50_s123/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Seed-Wiederholung von E13_resnet50: MAE 1.31, Δ −0.19 [−0.33, −0.07]. ResNet50: 1.19/1.45/1.31.
 - **Nächster Schritt:** Siehe E13_resnet50.
@@ -474,8 +474,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E13_resnet50_s7 -->
 - **Datum / Autor:** 2026-12-08 21:59 / Josip  (Git -)
 - **Hypothese / Warum:** Wie E13_resnet34, eine Stufe grösser (25 Mio. Parameter, Bottleneck-Blöcke). Zusammen mit E00/E13_resnet34 zeigt das den Effekt der Modellgrösse als Kurve statt als Einzelpunkt.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet50 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 7
-- **Resultat (Val, beste Epoche 17/20):** MAE **1.45** · RMSE 3.06 · sMAPE 13.3 % · R² 0.975 · Bias -0.31 · 1.8 min auf cuda
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet50 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 7
+- **Resultat (Val, beste Epoche 17/20):** MAE **1.45**, RMSE 3.06, sMAPE 13.3 %, R² 0.975, Bias -0.31, 1.8 min auf cuda
 - **Artefakte:** `experiments/runs/E13_resnet50_s7/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Seed-Wiederholung von E13_resnet50: MAE 1.45, Δ −0.05 [−0.19, +0.09].
 - **Nächster Schritt:** Siehe E13_resnet50.
@@ -484,8 +484,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E16_density_r50_s123 -->
 - **Datum / Autor:** 2026-12-08 22:00 / Josip  (Git -)
 - **Hypothese / Warum:** Welle 2: Dichtekarte (E14, 3 Seeds 1.20/1.20/1.21) und ResNet50 (E13, 1.19, ein Seed) senken den Val-MAE je um ~0.3 gegenüber der Baseline (1.50). Beide greifen das Kernproblem dichter/verschmolzener Platten an, aber auf verschiedene Art (Ziel vs. Kapazität). Erwartung: Kombination mindestens so gut wie das bessere der beiden; ob sich die Effekte addieren, ist offen. Kandidat für das finale Modell.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet50_density (pretrained=True, freeze=False) · 384 px · Ziel density · Loss density · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 123
-- **Resultat (Val, beste Epoche 7/13):** MAE **1.48** · RMSE 3.49 · sMAPE 17.1 % · R² 0.967 · Bias -0.59 · 1.1 min auf cuda
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet50_density (pretrained=True, freeze=False), 384 px, Ziel density, Loss density, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 123
+- **Resultat (Val, beste Epoche 7/13):** MAE **1.48**, RMSE 3.49, sMAPE 17.1 %, R² 0.967, Bias -0.59, 1.1 min auf cuda
 - **Artefakte:** `experiments/runs/E16_density_r50_s123/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Seed-Wiederholung von E16: MAE 1.48, beste Epoche 7, Early Stopping nach Epoche 13 (Val-Loss 2.2 schwankt stark bei hoher Lernrate). Gleiches Muster wie E02_res512_s123. **Protokoll-Befund:** Early Stopping mit Geduld 6 ist für grössere Modelle zu knapp; mit Cosine-Schedule wäre volles Training über 20 Epochen sinnvoller.
 - **Nächster Schritt:** Als Grenze im Bericht nennen (Seed-Streuung E16: 0.99–1.48).
@@ -504,7 +504,7 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 | E00_baseline_cscs | 1.41 | 2.88 | 13.0 % | 0.980 | −0.59 | 92.2 % | 60.7 % |
 
 - **Differenz (gepaarter Bootstrap, 5'000 Ziehungen):** −0.42 Kolonien [95 %-KI −0.52, −0.32]. Pro Bild: 30 % besser (um > 0.5), 59 % gleich, 11 % schlechter.
-- **Nach Dichteklasse (Test, MAE E16 vs. Baseline):** 0: 0.08 vs. 0.03 (n=66) · 1–10: 0.39 vs. 0.41 (n=448) · 11–50: 1.26 vs. 2.02 (n=428) · 51–100: **2.71 vs. 4.55** (n=65) · >100: 20.9 vs. 14.8 (n=5).
+- **Nach Dichteklasse (Test, MAE E16 vs. Baseline):** 0: 0.08 vs. 0.03 (n=66), 1–10: 0.39 vs. 0.41 (n=448), 11–50: 1.26 vs. 2.02 (n=428), 51–100: **2.71 vs. 4.55** (n=65), >100: 20.9 vs. 14.8 (n=5).
 - **Interpretation:**
   - **Keine Überanpassung an Val:** Test-MAE 0.99 liegt auf Val-Niveau (1.02); die Baseline ebenso (Test 1.41 vs. Val 1.51). Das Protokoll (gruppierter Split, Test erst jetzt) hat gehalten.
   - **Der Gewinn entsteht dort, wo die Hypothese ihn erwartet:** bei 11–100 Kolonien, wo Kolonien verschmelzen (−0.76 bzw. −1.84). Bei 0–10 Kolonien sind beide Modelle praktisch gleich gut; der Bias halbiert sich (−0.59 → −0.22).
@@ -516,8 +516,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E10_dark -->
 - **Datum / Autor:** 2026-12-08 23:18 / Josip  (Git -)
 - **Hypothese / Warum:** Dark hat 1.4x mehr Bilder, aber kleinere Kolonien (~3 % der Bildbreite) und einen grösseren Dichtebereich (bis 300). Erwartung: höherer absoluter MAE als E00. Zusätzlich Cross-Domain-Test: dieses Modell auf lower-res Val auswerten und E00 auf dark Val (python -m cfu.evaluate --run ... --subsets ...).
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['dark'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 20/20):** MAE **2.58** · RMSE 7.74 · sMAPE 11.8 % · R² 0.969 · Bias -1.10 · 2.0 min auf cuda
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['dark'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 20/20):** MAE **2.58**, RMSE 7.74, sMAPE 11.8 %, R² 0.969, Bias -1.10, 2.0 min auf cuda
 - **Artefakte:** `experiments/runs/E10_dark/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Eigenes Val-Set (dark, n=700) → MAE 2.58 ist **nicht** mit lower-res (1.505) vergleichbar. dark ist dichter (76 Platten mit 51–100, 49 mit >100 Kolonien; lower-res: 41 bzw. 3) und die Kolonien sind kleiner (Median 3.9 % statt 5.2 % der Bildbreite). Hypothese «höherer absoluter MAE» bestätigt, der relative Fehler ist aber gut (sMAPE 11.8 %, R² 0.969). Lernkurve: beste Epoche 20 von 20 – noch nicht ausgelernt, mehr Epochen könnten helfen. Fehler wie bei lower-res bei dichten Platten (51–100: 4.67, >100: 18.0, Unterzählung). Cross-Domain (siehe Abschnitt unten): auf lower-res-Val MAE 11.2 – das dark-Modell überträgt sich nicht.
 - **Nächster Schritt:** Cross-Domain-Matrix (Abschnitt «Cross-Domain» unten); dark-Modell nicht für lower-res verwenden.
@@ -526,8 +526,8 @@ _(Einträge folgen automatisch durch `python -m cfu.train`)_
 <!-- run:E11_lowres_dark -->
 - **Datum / Autor:** 2026-12-08 23:18 / Josip  (Git -)
 - **Hypothese / Warum:** Mehr und vielfältigere Daten (zwei Kameras, zwei Beleuchtungen). Erwartung: pro Subset mindestens so gut wie die Einzelmodelle (E00, E10), robuster gegenüber Domänenwechsel – und das beste Modell für den Makrai-Test.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres', 'dark'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 15 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 12/15):** MAE **2.35** · RMSE 8.47 · sMAPE 17.7 % · R² 0.941 · Bias -1.10 · 2.4 min auf cuda
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres', 'dark'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 32, max. 15 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 12/15):** MAE **2.35**, RMSE 8.47, sMAPE 17.7 %, R² 0.941, Bias -1.10, 2.4 min auf cuda
 - **Artefakte:** `experiments/runs/E11_lowres_dark/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Gemischtes Val-Set (n=1'321) → MAE 2.35 nur als Mittelwert; aussagekräftig ist die Aufteilung: lower-res 1.62 (Spezialist E00_baseline_cscs: 1.505), dark 3.00 (Spezialist E10: 2.58). **Hypothese «pro Subset mindestens so gut wie die Einzelmodelle» nicht bestätigt:** auf beiden Subsets etwas schlechter (+0.11 bzw. +0.42). Aber: ein einziges Modell funktioniert auf beiden Kameras, während jeder Spezialist auf dem fremden Subset versagt (MAE 11–28). Einschränkung: E11 lief nur 15 statt 20 Epochen (Config, wegen ~2.5× mehr Bildern) und hat bei Epoche 12 sein Bestes – kein reiner Ein-Faktor-Vergleich. Bias −1.10, vor allem dichte dark-Platten unterzählt.
 - **Nächster Schritt:** Für den Einsatz mit unbekannter Kamera ist das gemischte Modell die robustere Wahl; Kombination mit der Dichtekarte wäre der nächste Schritt (nicht mehr durchgeführt).
@@ -662,7 +662,7 @@ Eine ausschliesslich auf Train bestimmte konstante Median-Referenz (12 Kolonien)
 - **Hypothese:** Der Fehler steigt stark. Liegt es an den Spezies, sind die drei bekannten Spezies deutlich besser als die 21 neuen.
 - **Ausführung:** `python -m cfu.evaluate --run E00_baseline --external makrai` (CPU, Code-Stand `02be4f6`). Checkpoint des Colab-Laufs E00_baseline; geprüft: Vorhersagen auf sechs Val-Bildern identisch mit `val_predictions.csv`. Makrai-Bilder wie im Oktober vorbereitet (`makrai_prep`: EXIF-Orientierung, längere Seite 1024 px), danach dieselbe Vorverarbeitung wie AGAR-Val (Letterbox auf Quadrat, 384 px, Normalisierung aus Train). Kein Training, keine Anpassung, alle 369 Bilder als ein Testsatz. Dateien: `experiments/runs/E00_baseline/external_makrai_predictions.csv` (mit Kamera und Platten-Paar), `external_makrai_metrics.json`.
 - **Warum E00 und nicht E16:** Nur der E00-Checkpoint war ausserhalb von Clariden verfügbar. Die Modellwahl vom 08.12. (E16) bleibt unverändert; Makrai beeinflusst keinen Entscheid. Das AGAR-Testset wurde nicht verwendet.
-- **Resultat:** MAE 77.8 · sMAPE 54.5 % · R² 0.29 · Bias −37.1 (gleiches Modell auf AGAR-Val: MAE 1.48, sMAPE 14.2 %).
+- **Resultat:** MAE 77.8, sMAPE 54.5 %, R² 0.29, Bias −37.1 (gleiches Modell auf AGAR-Val: MAE 1.48, sMAPE 14.2 %).
   - Zahlbereich des Trainings (≤ 225 Kolonien, n = 278): sMAPE 48.8 %. 101–225 Kolonien: Median vorhergesagt/wahr 1.18; über 225 (n = 91, mehr als jede Trainingsplatte): 0.55.
   - Spezies (≤ 225): bekannte 48.6 %, neue 48.8 %. Dieselben drei Spezies auf AGAR-Val: 8.1 / 10.8 / 14.4 %.
   - Hintergrund (≤ 225): schwarz 32.8 %, weiss 68.3 %. **Gepaart, dieselben 146 Platten:** schwarz 37.6 %, weiss 77.0 %, Differenz +39.4 Prozentpunkte [95 %-KI 29.0, 49.8] (Bootstrap über Platten, 5'000 Ziehungen); Median vorhergesagt/wahr 1.02 gegenüber 0.56. Weniger als 20 % der wahren Zahl: 36 Bilder auf Weiss, 3 auf Schwarz.
@@ -710,8 +710,8 @@ _(Übernommen von Claude aus `exp/E02_res224` und `exp/E08_small_cnn`, 15.12.202
 <!-- run:E02_res224 -->
 - **Datum / Autor:** 2026-12-07 20:26 / Katharina  (Git -)
 - **Hypothese / Warum:** Kolonien sind klein; bei 224 px ist eine Median-Kolonie nur ~9 px gross. Erwartung: spürbar schlechterer MAE als E00 – vor allem bei dichten Platten (>50 Kolonien), wo Kolonien verschmelzen.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 224 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 19/20):** MAE **1.65** · RMSE 3.86 · sMAPE 19.2 % · R² 0.960 · Bias -0.55 · 18.8 min auf cuda
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 224 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 19/20):** MAE **1.65**, RMSE 3.86, sMAPE 19.2 %, R² 0.960, Bias -0.55, 18.8 min auf cuda
 - **Artefakte:** `experiments/runs/E02_res224/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Die Hypothese wird durch diesen einzelnen Lauf gestützt: Gegenüber E00 (384 px) steigt der Val-MAE von 1.4825 auf 1.6466 (+11.1 %), RMSE von 3.2899 auf 3.8649 und sMAPE von 14.193 auf 19.246 %. R² sinkt von 0.9709 auf 0.9599. Die gemessene Laufzeit sinkt von 23.3 auf 18.8 min (-19.3 %); Colab-Auslastung und Laufzeitumgebung können den Zeitvergleich beeinflussen. Kleinere Eingaben sparen hier Rechenzeit, kosten aber Genauigkeit. Der vermutete Mechanismus (weniger erkennbare Koloniedetails) ist damit noch nicht nachgewiesen. Ein Seed pro Konfiguration erlaubt keine Aussage zur statistischen Signifikanz.
 - **Nächster Schritt:** 384 px vorläufig als Referenz beibehalten; Fehler nach Dichte vergleichen und Seed-Wiederholungen bzw. E02_res512 planen. Testset bleibt unberührt.
@@ -740,8 +740,8 @@ Teilversuch mit zehn Epochen aus Colab-Backup unter experiments/interrupted/ auf
 <!-- run:E08_small_cnn_katharina -->
 - **Datum / Autor:** 2026-12-09 13:05 / Katharina  (Git -)
 - **Hypothese / Warum:** Ein kleines CNN mit Global Average Pooling kann lokale Kolonie-Muster summieren. Erwartung: schlechter als das vortrainierte ResNet18, aber deutlich besser als der triviale Median-Schätzer; braucht mehr Epochen und Train-Statistik zur Normalisierung.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · small_cnn (pretrained=False, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.001 · Batch 32 · max. 30 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 6/14):** MAE **3.30** · RMSE 6.43 · sMAPE 35.3 % · R² 0.889 · Bias -1.60 · 20.8 min auf cuda
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], small_cnn (pretrained=False, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.001, Batch 32, max. 30 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 6/14):** MAE **3.30**, RMSE 6.43, sMAPE 35.3 %, R² 0.889, Bias -1.60, 20.8 min auf cuda
 - **Artefakte:** `experiments/runs/E08_small_cnn_katharina/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Das eigene CNN erreicht Val-MAE 3.3009 gegenüber 1.4825 bei ResNet18 (+122.7 %). RMSE 6.4279, sMAPE 35.256 %, R² 0.8889 und Bias -1.5999 zeigen stärkere Fehler und Unterzählung. Der aus den Trainingsdaten bestimmte konstante Median-Schätzer (Median 12) erreicht auf Val MAE 14.7536; das CNN ist besser als diese triviale Referenz. Beste Epoche 6; acht weitere Epochen ohne niedrigeren Val-MAE führten nach Epoche 14 zum vorgesehenen Early Stopping, nicht zu einem Abbruch. Die spätere Verbesserung des Val-Loss allein bestimmt den Checkpoint nicht, da Val-MAE die Auswahlmetrik ist. Architektur, Vortraining, Lernrate, Dropout, Normalisierung und Trainingsbudget unterscheiden sich; daher kein isolierter Nachweis eines Architektur- oder Vortrainingseffekts. Nur ein Seed pro Modell; Laufzeitwerte nicht kontrolliert.
 - **Nächster Schritt:** E03 und E06 auf demselben Split durchführen; Baseline vorläufig beibehalten; Grad-CAM-Beispiele unten einordnen. Testset bleibt unberührt.
@@ -812,8 +812,8 @@ Herkunft: E08_small_cnn_bonus_corrected_20261213_142019_756150.zip. Bonuskarten 
 <!-- run:E00_baseline_mps -->
 - **Datum / Autor:** 2026-12-15 23:08 / Jeremy  (Git f8e0075)
 - **Hypothese / Warum:** Ein vortrainiertes ResNet18 mit Regressionskopf lernt die Koloniezahl aus dem Gesamtbild, wenn die Kolonien gross genug bleiben (lower-res: Median-Kolonie ~4 % der Bildbreite = ~16 px bei 384 px). Erwartung: Val-MAE deutlich unter dem trivialen Modell «immer Median» (~12 Kolonien) und sMAPE unter 30 %. Das log1p-Ziel soll die rechtsschiefe Verteilung (Median 13, max 225) entschärfen; L1 ist robust gegen Ausreisser.
-- **Setup:** basiert auf `-` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 20/20):** MAE **1.49** · RMSE 3.54 · sMAPE 11.9 % · R² 0.966 · Bias -0.61 · 18.2 min auf mps
+- **Setup:** basiert auf `-`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 20/20):** MAE **1.49**, RMSE 3.54, sMAPE 11.9 %, R² 0.966, Bias -0.61, 18.2 min auf mps
 - **Artefakte:** `experiments/runs/E00_baseline_mps/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Geräte-Referenz für E17 auf Jeremys MacBook (Apple-GPU, fp32, ein Seed). Val-MAE 1.49 liegt auf dem Niveau der Baseline auf Clariden (1.50) und Colab (1.48); beste Epoche 20/20 – wie bei den anderen Baseline-Läufen noch nicht ganz ausgelernt. Auswertung im Eintrag «E17 Batchgrösse – Auswertung» weiter unten.
 - **Nächster Schritt:** Keiner; dient nur als Referenz für E17_bs16_mps und E17_bs64_mps.
@@ -822,8 +822,8 @@ Herkunft: E08_small_cnn_bonus_corrected_20261213_142019_756150.zip. Bonuskarten 
 <!-- run:E17_bs16_mps -->
 - **Datum / Autor:** 2026-12-15 23:25 / Jeremy  (Git 4220eee+dirty)
 - **Hypothese / Warum:** Die Batchgrösse ist ein klassischer Trainings-Hyperparameter. Nur die Batchgrösse ändert sich (lr bleibt 3e-4, keine Skalierung), damit es ein Ein-Faktor-Vergleich gegen E00_baseline_cscs ist. Kleinere Batches = doppelt so viele, verrauschtere Gradientenschritte pro Epoche (implizite Regularisierung). Erwartung: Val-MAE gleich oder leicht besser (innerhalb ±0.1 der Seed-Streuung), unruhigere Lernkurve, längere Laufzeit.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 16 · max. 20 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 19/20):** MAE **1.54** · RMSE 3.52 · sMAPE 18.3 % · R² 0.967 · Bias -1.03 · 16.8 min auf mps
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 16, max. 20 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 19/20):** MAE **1.54**, RMSE 3.52, sMAPE 18.3 %, R² 0.967, Bias -1.03, 16.8 min auf mps
 - **Artefakte:** `experiments/runs/E17_bs16_mps/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Gegenüber der Referenz auf demselben Gerät (E00_baseline_mps, 1.49) +0.05 – im Rauschen (95 %-KI −0.11 bis +0.18). Val-Kurve unruhiger, Laufzeit nicht länger (50 statt 54 s pro Epoche). Auswertung im Eintrag «E17 Batchgrösse – Auswertung» weiter unten.
 - **Nächster Schritt:** Keiner; Batch 32 bleibt.
@@ -832,8 +832,8 @@ Herkunft: E08_small_cnn_bonus_corrected_20261213_142019_756150.zip. Bonuskarten 
 <!-- run:E17_bs64_mps -->
 - **Datum / Autor:** 2026-12-15 23:44 / Jeremy  (Git 4220eee+dirty)
 - **Hypothese / Warum:** Die Batchgrösse ist ein klassischer Trainings-Hyperparameter. Nur die Batchgrösse ändert sich (lr bleibt 3e-4, keine Skalierung), damit es ein Ein-Faktor-Vergleich gegen E00_baseline_cscs ist. Grössere Batches = halb so viele Optimierungsschritte in 20 Epochen bei gleicher Lernrate. Erwartung: glattere Lernkurve, aber Val-MAE leicht schlechter (Netz nach 20 Epochen weniger weit trainiert, ähnlich E09_lr_1e-4).
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 64 · max. 20 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 17/20):** MAE **1.47** · RMSE 3.19 · sMAPE 20.7 % · R² 0.973 · Bias -0.21 · 18.6 min auf mps
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 64, max. 20 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 17/20):** MAE **1.47**, RMSE 3.19, sMAPE 20.7 %, R² 0.973, Bias -0.21, 18.6 min auf mps
 - **Artefakte:** `experiments/runs/E17_bs64_mps/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Gegenüber E00_baseline_mps −0.03 – im Rauschen (95 %-KI −0.14 bis +0.07). Auswertung im Eintrag «E17 Batchgrösse – Auswertung» weiter unten.
 - **Nächster Schritt:** Keiner; Batch 32 bleibt.
@@ -842,8 +842,8 @@ Herkunft: E08_small_cnn_bonus_corrected_20261213_142019_756150.zip. Bonuskarten 
 <!-- run:E00_baseline_studio -->
 - **Datum / Autor:** 2026-12-15 23:27 / Jeremy  (Git 4220eee)
 - **Hypothese / Warum:** Ein vortrainiertes ResNet18 mit Regressionskopf lernt die Koloniezahl aus dem Gesamtbild, wenn die Kolonien gross genug bleiben (lower-res: Median-Kolonie ~4 % der Bildbreite = ~16 px bei 384 px). Erwartung: Val-MAE deutlich unter dem trivialen Modell «immer Median» (~12 Kolonien) und sMAPE unter 30 %. Das log1p-Ziel soll die rechtsschiefe Verteilung (Median 13, max 225) entschärfen; L1 ist robust gegen Ausreisser.
-- **Setup:** basiert auf `-` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 20/20):** MAE **1.45** · RMSE 3.33 · sMAPE 13.9 % · R² 0.970 · Bias -0.42 · 6.3 min auf mps
+- **Setup:** basiert auf `-`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 20/20):** MAE **1.45**, RMSE 3.33, sMAPE 13.9 %, R² 0.970, Bias -0.42, 6.3 min auf mps
 - **Artefakte:** `experiments/runs/E00_baseline_studio/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Geräte-Referenz für E17 auf dem Mac Studio, Seed 42. Die drei Seeds liegen bei 1.45 / 1.54 / 1.51 (Mittel 1.50, SD 0.05): gleiches Niveau wie auf Clariden (Mittel 1.50), aber zehnmal mehr Streuung als dort (SD 0.005). Auswertung im Eintrag «E17 Batchgrösse – Auswertung» weiter unten.
 - **Nächster Schritt:** Keiner; Referenz für E17_bs16_studio und E17_bs64_studio.
@@ -852,8 +852,8 @@ Herkunft: E08_small_cnn_bonus_corrected_20261213_142019_756150.zip. Bonuskarten 
 <!-- run:E00_baseline_studio_s7 -->
 - **Datum / Autor:** 2026-12-15 23:32 / Jeremy  (Git 4220eee+dirty)
 - **Hypothese / Warum:** Ein vortrainiertes ResNet18 mit Regressionskopf lernt die Koloniezahl aus dem Gesamtbild, wenn die Kolonien gross genug bleiben (lower-res: Median-Kolonie ~4 % der Bildbreite = ~16 px bei 384 px). Erwartung: Val-MAE deutlich unter dem trivialen Modell «immer Median» (~12 Kolonien) und sMAPE unter 30 %. Das log1p-Ziel soll die rechtsschiefe Verteilung (Median 13, max 225) entschärfen; L1 ist robust gegen Ausreisser.
-- **Setup:** basiert auf `-` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 7
-- **Resultat (Val, beste Epoche 19/20):** MAE **1.54** · RMSE 3.30 · sMAPE 14.7 % · R² 0.971 · Bias -0.76 · 5.7 min auf mps
+- **Setup:** basiert auf `-`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 7
+- **Resultat (Val, beste Epoche 19/20):** MAE **1.54**, RMSE 3.30, sMAPE 14.7 %, R² 0.971, Bias -0.76, 5.7 min auf mps
 - **Artefakte:** `experiments/runs/E00_baseline_studio_s7/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Geräte-Referenz Mac Studio, Seed 7 (1.54). Auswertung im Eintrag «E17 Batchgrösse – Auswertung» weiter unten.
 - **Nächster Schritt:** Keiner.
@@ -862,8 +862,8 @@ Herkunft: E08_small_cnn_bonus_corrected_20261213_142019_756150.zip. Bonuskarten 
 <!-- run:E00_baseline_studio_s123 -->
 - **Datum / Autor:** 2026-12-15 23:40 / Jeremy  (Git 4220eee+dirty)
 - **Hypothese / Warum:** Ein vortrainiertes ResNet18 mit Regressionskopf lernt die Koloniezahl aus dem Gesamtbild, wenn die Kolonien gross genug bleiben (lower-res: Median-Kolonie ~4 % der Bildbreite = ~16 px bei 384 px). Erwartung: Val-MAE deutlich unter dem trivialen Modell «immer Median» (~12 Kolonien) und sMAPE unter 30 %. Das log1p-Ziel soll die rechtsschiefe Verteilung (Median 13, max 225) entschärfen; L1 ist robust gegen Ausreisser.
-- **Setup:** basiert auf `-` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 123
-- **Resultat (Val, beste Epoche 17/20):** MAE **1.51** · RMSE 3.36 · sMAPE 12.4 % · R² 0.970 · Bias -0.26 · 6.1 min auf mps
+- **Setup:** basiert auf `-`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 123
+- **Resultat (Val, beste Epoche 17/20):** MAE **1.51**, RMSE 3.36, sMAPE 12.4 %, R² 0.970, Bias -0.26, 6.1 min auf mps
 - **Artefakte:** `experiments/runs/E00_baseline_studio_s123/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Geräte-Referenz Mac Studio, Seed 123 (1.51). Auswertung im Eintrag «E17 Batchgrösse – Auswertung» weiter unten.
 - **Nächster Schritt:** Keiner.
@@ -872,8 +872,8 @@ Herkunft: E08_small_cnn_bonus_corrected_20261213_142019_756150.zip. Bonuskarten 
 <!-- run:E17_bs64_studio -->
 - **Datum / Autor:** 2026-12-15 23:27 / Jeremy  (Git 4220eee)
 - **Hypothese / Warum:** Die Batchgrösse ist ein klassischer Trainings-Hyperparameter. Nur die Batchgrösse ändert sich (lr bleibt 3e-4, keine Skalierung), damit es ein Ein-Faktor-Vergleich gegen E00_baseline_cscs ist. Grössere Batches = halb so viele Optimierungsschritte in 20 Epochen bei gleicher Lernrate. Erwartung: glattere Lernkurve, aber Val-MAE leicht schlechter (Netz nach 20 Epochen weniger weit trainiert, ähnlich E09_lr_1e-4).
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 64 · max. 20 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 17/20):** MAE **1.49** · RMSE 3.20 · sMAPE 21.1 % · R² 0.973 · Bias -0.27 · 6.0 min auf mps
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 64, max. 20 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 17/20):** MAE **1.49**, RMSE 3.20, sMAPE 21.1 %, R² 0.973, Bias -0.27, 6.0 min auf mps
 - **Artefakte:** `experiments/runs/E17_bs64_studio/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Seed 42: 1.49 gegenüber 1.45 mit Batch 32 (+0.04). Über drei Seeds gemittelt +0.03 (95 %-KI −0.03 bis +0.08). Auswertung im Eintrag «E17 Batchgrösse – Auswertung» weiter unten.
 - **Nächster Schritt:** Keiner; Batch 32 bleibt.
@@ -882,8 +882,8 @@ Herkunft: E08_small_cnn_bonus_corrected_20261213_142019_756150.zip. Bonuskarten 
 <!-- run:E17_bs64_studio_s7 -->
 - **Datum / Autor:** 2026-12-15 23:33 / Jeremy  (Git 4220eee+dirty)
 - **Hypothese / Warum:** Die Batchgrösse ist ein klassischer Trainings-Hyperparameter. Nur die Batchgrösse ändert sich (lr bleibt 3e-4, keine Skalierung), damit es ein Ein-Faktor-Vergleich gegen E00_baseline_cscs ist. Grössere Batches = halb so viele Optimierungsschritte in 20 Epochen bei gleicher Lernrate. Erwartung: glattere Lernkurve, aber Val-MAE leicht schlechter (Netz nach 20 Epochen weniger weit trainiert, ähnlich E09_lr_1e-4).
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 64 · max. 20 Epochen · Seed 7
-- **Resultat (Val, beste Epoche 19/20):** MAE **1.48** · RMSE 3.12 · sMAPE 17.8 % · R² 0.974 · Bias -0.46 · 5.3 min auf mps
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 64, max. 20 Epochen, Seed 7
+- **Resultat (Val, beste Epoche 19/20):** MAE **1.48**, RMSE 3.12, sMAPE 17.8 %, R² 0.974, Bias -0.46, 5.3 min auf mps
 - **Artefakte:** `experiments/runs/E17_bs64_studio_s7/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Seed 7: 1.48 gegenüber 1.54 mit Batch 32 (−0.06). Auswertung im Eintrag «E17 Batchgrösse – Auswertung» weiter unten.
 - **Nächster Schritt:** Keiner.
@@ -892,8 +892,8 @@ Herkunft: E08_small_cnn_bonus_corrected_20261213_142019_756150.zip. Bonuskarten 
 <!-- run:E17_bs64_studio_s123 -->
 - **Datum / Autor:** 2026-12-15 23:40 / Jeremy  (Git 4220eee+dirty)
 - **Hypothese / Warum:** Die Batchgrösse ist ein klassischer Trainings-Hyperparameter. Nur die Batchgrösse ändert sich (lr bleibt 3e-4, keine Skalierung), damit es ein Ein-Faktor-Vergleich gegen E00_baseline_cscs ist. Grössere Batches = halb so viele Optimierungsschritte in 20 Epochen bei gleicher Lernrate. Erwartung: glattere Lernkurve, aber Val-MAE leicht schlechter (Netz nach 20 Epochen weniger weit trainiert, ähnlich E09_lr_1e-4).
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 64 · max. 20 Epochen · Seed 123
-- **Resultat (Val, beste Epoche 20/20):** MAE **1.62** · RMSE 3.71 · sMAPE 13.8 % · R² 0.963 · Bias -0.91 · 5.5 min auf mps
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 64, max. 20 Epochen, Seed 123
+- **Resultat (Val, beste Epoche 20/20):** MAE **1.62**, RMSE 3.71, sMAPE 13.8 %, R² 0.963, Bias -0.91, 5.5 min auf mps
 - **Artefakte:** `experiments/runs/E17_bs64_studio_s123/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Seed 123: 1.62 gegenüber 1.51 mit Batch 32 (+0.11). Auswertung im Eintrag «E17 Batchgrösse – Auswertung» weiter unten.
 - **Nächster Schritt:** Keiner.
@@ -902,8 +902,8 @@ Herkunft: E08_small_cnn_bonus_corrected_20261213_142019_756150.zip. Bonuskarten 
 <!-- run:E17_bs16_studio -->
 - **Datum / Autor:** 2026-12-15 23:28 / Jeremy  (Git 4220eee)
 - **Hypothese / Warum:** Die Batchgrösse ist ein klassischer Trainings-Hyperparameter. Nur die Batchgrösse ändert sich (lr bleibt 3e-4, keine Skalierung), damit es ein Ein-Faktor-Vergleich gegen E00_baseline_cscs ist. Kleinere Batches = doppelt so viele, verrauschtere Gradientenschritte pro Epoche (implizite Regularisierung). Erwartung: Val-MAE gleich oder leicht besser (innerhalb ±0.1 der Seed-Streuung), unruhigere Lernkurve, längere Laufzeit.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 16 · max. 20 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 15/20):** MAE **1.58** · RMSE 3.91 · sMAPE 14.5 % · R² 0.959 · Bias -0.51 · 7.5 min auf mps
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 16, max. 20 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 15/20):** MAE **1.58**, RMSE 3.91, sMAPE 14.5 %, R² 0.959, Bias -0.51, 7.5 min auf mps
 - **Artefakte:** `experiments/runs/E17_bs16_studio/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Seed 42: 1.58 gegenüber 1.45 mit Batch 32 (+0.13). Über drei Seeds gemittelt nur +0.04 (95 %-KI −0.03 bis +0.11) – dieser Seed ist der Ausreisser. Auswertung im Eintrag «E17 Batchgrösse – Auswertung» weiter unten.
 - **Nächster Schritt:** Keiner; Batch 32 bleibt.
@@ -912,8 +912,8 @@ Herkunft: E08_small_cnn_bonus_corrected_20261213_142019_756150.zip. Bonuskarten 
 <!-- run:E17_bs16_studio_s7 -->
 - **Datum / Autor:** 2026-12-15 23:36 / Jeremy  (Git 4220eee+dirty)
 - **Hypothese / Warum:** Die Batchgrösse ist ein klassischer Trainings-Hyperparameter. Nur die Batchgrösse ändert sich (lr bleibt 3e-4, keine Skalierung), damit es ein Ein-Faktor-Vergleich gegen E00_baseline_cscs ist. Kleinere Batches = doppelt so viele, verrauschtere Gradientenschritte pro Epoche (implizite Regularisierung). Erwartung: Val-MAE gleich oder leicht besser (innerhalb ±0.1 der Seed-Streuung), unruhigere Lernkurve, längere Laufzeit.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 16 · max. 20 Epochen · Seed 7
-- **Resultat (Val, beste Epoche 19/20):** MAE **1.53** · RMSE 3.33 · sMAPE 19.2 % · R² 0.970 · Bias -0.97 · 6.9 min auf mps
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 16, max. 20 Epochen, Seed 7
+- **Resultat (Val, beste Epoche 19/20):** MAE **1.53**, RMSE 3.33, sMAPE 19.2 %, R² 0.970, Bias -0.97, 6.9 min auf mps
 - **Artefakte:** `experiments/runs/E17_bs16_studio_s7/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Seed 7: 1.53 gegenüber 1.54 mit Batch 32 (−0.01). Auswertung im Eintrag «E17 Batchgrösse – Auswertung» weiter unten.
 - **Nächster Schritt:** Keiner.
@@ -922,8 +922,8 @@ Herkunft: E08_small_cnn_bonus_corrected_20261213_142019_756150.zip. Bonuskarten 
 <!-- run:E17_bs16_studio_s123 -->
 - **Datum / Autor:** 2026-12-15 23:42 / Jeremy  (Git 4220eee+dirty)
 - **Hypothese / Warum:** Die Batchgrösse ist ein klassischer Trainings-Hyperparameter. Nur die Batchgrösse ändert sich (lr bleibt 3e-4, keine Skalierung), damit es ein Ein-Faktor-Vergleich gegen E00_baseline_cscs ist. Kleinere Batches = doppelt so viele, verrauschtere Gradientenschritte pro Epoche (implizite Regularisierung). Erwartung: Val-MAE gleich oder leicht besser (innerhalb ±0.1 der Seed-Streuung), unruhigere Lernkurve, längere Laufzeit.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 16 · max. 20 Epochen · Seed 123
-- **Resultat (Val, beste Epoche 20/20):** MAE **1.49** · RMSE 3.49 · sMAPE 13.6 % · R² 0.967 · Bias -0.76 · 4.7 min auf mps
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 16, max. 20 Epochen, Seed 123
+- **Resultat (Val, beste Epoche 20/20):** MAE **1.49**, RMSE 3.49, sMAPE 13.6 %, R² 0.967, Bias -0.76, 4.7 min auf mps
 - **Artefakte:** `experiments/runs/E17_bs16_studio_s123/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Seed 123: 1.49 gegenüber 1.51 mit Batch 32 (−0.01). Auswertung im Eintrag «E17 Batchgrösse – Auswertung» weiter unten.
 - **Nächster Schritt:** Keiner.
@@ -979,8 +979,8 @@ Josips neue redaktionelle Änderungen von feat/abgabe-fazit (4e6e22f) mit Kathar
 <!-- run:E16_density_r50_studio -->
 - **Datum / Autor:** 2026-12-16 12:21 / Jeremy  (Git 6acfd44)
 - **Hypothese / Warum:** Welle 2: Dichtekarte (E14, 3 Seeds 1.20/1.20/1.21) und ResNet50 (E13, 1.19, ein Seed) senken den Val-MAE je um ~0.3 gegenüber der Baseline (1.50). Beide greifen das Kernproblem dichter/verschmolzener Platten an, aber auf verschiedene Art (Ziel vs. Kapazität). Erwartung: Kombination mindestens so gut wie das bessere der beiden; ob sich die Effekte addieren, ist offen. Kandidat für das finale Modell.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet50_density (pretrained=True, freeze=False) · 384 px · Ziel density · Loss density · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 20/20):** MAE **0.99** · RMSE 2.75 · sMAPE 15.1 % · R² 0.980 · Bias -0.21 · 7.3 min auf mps
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet50_density (pretrained=True, freeze=False), 384 px, Ziel density, Loss density, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 20/20):** MAE **0.99**, RMSE 2.75, sMAPE 15.1 %, R² 0.980, Bias -0.21, 7.3 min auf mps
 - **Artefakte:** `experiments/runs/E16_density_r50_studio/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Replikation des finalen Modells auf einem anderen Gerät (Mac Studio, mps), gleiche Config und gleicher Seed wie `E16_density_r50` (Clariden). Hypothese aus dem Plan-Eintrag oben bestätigt: Val-MAE 0.99 gegenüber 1.02 auf Clariden (gepaart −0.03, 95 %-KI −0.08 bis +0.02, Bootstrap über 607 Schalen; Vorhersagen korrelieren mit r = 0.9995) und klar unter der Baseline vom selben Gerät (`E00_baseline_studio`, 3 Seeds 1.45/1.54/1.51; gepaart −0.51 [−0.63, −0.40]). Lernkurve wie auf Clariden: beste Epoche ist die letzte (20/20), Val-MAE schwankt bis Epoche 18 (1.08–1.27) und fällt erst in den letzten Epochen auf 0.99 – mehr Epochen könnten helfen, wie schon bei E16 vermerkt. Fehler pro Dichteklasse fast gleich wie auf Clariden (1–10: 0.41 statt 0.43; 11–50: 1.33 statt 1.36; 51–100: 1.75 statt 1.89; >100 nur 3 Platten, 20.6 statt 18.5). 21.5 s pro Epoche (Clariden 4.8 s). Die Modellwahl hängt also nicht an der Hardware. Kein Test, keine neue Modellwahl.
 - **Nächster Schritt:** Makrai mit diesem Modell und den drei Studio-Baselines auswerten (Eintrag «Externer Test — Makrai mit E16 (Studio)» unten).
@@ -1017,8 +1017,8 @@ Josips neue redaktionelle Änderungen von feat/abgabe-fazit (4e6e22f) mit Kathar
 <!-- run:E18_ecoli_rein_studio -->
 - **Datum / Autor:** 2026-12-22 12:21 / Jeremy  (Git db66565)
 - **Hypothese / Warum:** Idee aus der Laborpraxis (Jeremy, 22.12.2026): Ein Modell nur auf Platten mit einer Spezies trainieren (hier E. coli, dazu leere Platten wie in der Baseline) und prüfen, ob es auf Mischplatten mit E. coli nur die E.-coli-Kolonien zählt. Erwartung: Das Modell lernt «Kolonie», nicht «E. coli». Auf E.-coli-Reinkulturen zählt es etwa so gut wie die Baseline; auf Reinkulturen anderer Spezies zählt es deren Kolonien zu einem grossen Teil mit, auf Mischplatten liegt es zwischen der E.-coli-Zahl und der Gesamtzahl. Ausgewertet zusätzlich auf allen Val-Platten (cfu.evaluate --all-species), kein Testset.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 6/12):** MAE **1.35** · RMSE 2.41 · sMAPE 34.5 % · R² 0.986 · Bias -0.05 · 0.6 min auf mps
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 6/12):** MAE **1.35**, RMSE 2.41, sMAPE 34.5 %, R² 0.986, Bias -0.05, 0.6 min auf mps
 - **Artefakte:** `experiments/runs/E18_ecoli_rein_studio/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Val dieses Laufs enthält nur E.-coli-Reinkulturen und leere Platten (n=128), darum nicht mit der Baseline vergleichbar. Early Stopping nach Epoche 12 (beste 6), Val-MAE springt stark (bis 3.5) – mit 619 Trainingsbildern unruhiger als die Baseline. Auf allen 621 Val-Platten (`val_alle_spezies_predictions.csv`): zählt fremde Kolonien zu 45 % mit (P. aeruginosa 74 %, B. subtilis 71 %, S. aureus 27 %, C. albicans 24 %); auf 37 % der Platten mit Kolonien sagt es fast null voraus. Auswertung im Eintrag «E18 – Auswertung» unten.
 - **Nächster Schritt:** zwei weitere Seeds (7, 123), dann Auswertung auf allen Val-Platten.
@@ -1027,8 +1027,8 @@ Josips neue redaktionelle Änderungen von feat/abgabe-fazit (4e6e22f) mit Kathar
 <!-- run:E18_ecoli_rein_studio_s7 -->
 - **Datum / Autor:** 2026-12-22 12:23 / Jeremy  (Git db66565+dirty)
 - **Hypothese / Warum:** Idee aus der Laborpraxis (Jeremy, 22.12.2026): Ein Modell nur auf Platten mit einer Spezies trainieren (hier E. coli, dazu leere Platten wie in der Baseline) und prüfen, ob es auf Mischplatten mit E. coli nur die E.-coli-Kolonien zählt. Erwartung: Das Modell lernt «Kolonie», nicht «E. coli». Auf E.-coli-Reinkulturen zählt es etwa so gut wie die Baseline; auf Reinkulturen anderer Spezies zählt es deren Kolonien zu einem grossen Teil mit, auf Mischplatten liegt es zwischen der E.-coli-Zahl und der Gesamtzahl. Ausgewertet zusätzlich auf allen Val-Platten (cfu.evaluate --all-species), kein Testset.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 7
-- **Resultat (Val, beste Epoche 18/20):** MAE **1.08** · RMSE 1.99 · sMAPE 54.4 % · R² 0.990 · Bias -0.23 · 1.3 min auf mps
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 7
+- **Resultat (Val, beste Epoche 18/20):** MAE **1.08**, RMSE 1.99, sMAPE 54.4 %, R² 0.990, Bias -0.23, 1.3 min auf mps
 - **Artefakte:** `experiments/runs/E18_ecoli_rein_studio_s7/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Seed-Wiederholung: Val-MAE 1.08 (beste Epoche 18/20). Auf allen Val-Platten zählt es fremde Kolonien zu 42 % mit (P. aeruginosa 79 %, B. subtilis 86 %, S. aureus 22 %, C. albicans 7 %) – gleiche Rangfolge wie Seed 42. Auswertung unten.
 - **Nächster Schritt:** keiner – das Experiment ist mit drei Seeds abgeschlossen.
@@ -1037,8 +1037,8 @@ Josips neue redaktionelle Änderungen von feat/abgabe-fazit (4e6e22f) mit Kathar
 <!-- run:E18_ecoli_rein_studio_s123 -->
 - **Datum / Autor:** 2026-12-22 12:25 / Jeremy  (Git db66565+dirty)
 - **Hypothese / Warum:** Idee aus der Laborpraxis (Jeremy, 22.12.2026): Ein Modell nur auf Platten mit einer Spezies trainieren (hier E. coli, dazu leere Platten wie in der Baseline) und prüfen, ob es auf Mischplatten mit E. coli nur die E.-coli-Kolonien zählt. Erwartung: Das Modell lernt «Kolonie», nicht «E. coli». Auf E.-coli-Reinkulturen zählt es etwa so gut wie die Baseline; auf Reinkulturen anderer Spezies zählt es deren Kolonien zu einem grossen Teil mit, auf Mischplatten liegt es zwischen der E.-coli-Zahl und der Gesamtzahl. Ausgewertet zusätzlich auf allen Val-Platten (cfu.evaluate --all-species), kein Testset.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 123
-- **Resultat (Val, beste Epoche 19/20):** MAE **1.04** · RMSE 2.10 · sMAPE 44.5 % · R² 0.989 · Bias -0.12 · 1.2 min auf mps
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 123
+- **Resultat (Val, beste Epoche 19/20):** MAE **1.04**, RMSE 2.10, sMAPE 44.5 %, R² 0.989, Bias -0.12, 1.2 min auf mps
 - **Artefakte:** `experiments/runs/E18_ecoli_rein_studio_s123/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Seed-Wiederholung: Val-MAE 1.04 (beste Epoche 19/20). Fremde Kolonien zu 35 % mitgezählt (P. aeruginosa 78 %, B. subtilis 67 %, S. aureus 15 %, C. albicans 2 %) – gleiche Rangfolge. Auswertung unten.
 - **Nächster Schritt:** keiner – das Experiment ist mit drei Seeds abgeschlossen.
@@ -1047,8 +1047,8 @@ Josips neue redaktionelle Änderungen von feat/abgabe-fazit (4e6e22f) mit Kathar
 <!-- run:E18_ecoli_zaehler_studio -->
 - **Datum / Autor:** 2026-12-22 12:25 / Jeremy  (Git db66565)
 - **Hypothese / Warum:** Idee aus der Laborpraxis (Jeremy, 22.12.2026): Mischplatten nach Spezies getrennt zählen, also ein Etikett pro Spezies statt einer Zahl pro Platte (aus den AGAR-Boxen), damit ein Modell auch bei Mischkulturen oder Kontamination nur die gewünschte Spezies zählt. Hier für E. coli: alle lower-res-Platten wie in der Baseline, Ziel = Zahl der E.-coli-Kolonien (0 ohne E. coli). Erwartung: Auf Reinkulturen anderer Spezies sagt es nahe 0 voraus, auf Mischplatten nahe der E.-coli-Zahl; dort ist der Fehler höher als auf E.-coli-Reinkulturen, weil sich manche Spezies ähnlich sehen.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 42
-- **Resultat (Val, beste Epoche 11/17):** MAE **0.70** · RMSE 1.87 · sMAPE 124.9 % · R² 0.980 · Bias -0.13 · 3.3 min auf mps
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 42
+- **Resultat (Val, beste Epoche 11/17):** MAE **0.70**, RMSE 1.87, sMAPE 124.9 %, R² 0.980, Bias -0.13, 3.3 min auf mps
 - **Artefakte:** `experiments/runs/E18_ecoli_zaehler_studio/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Val-MAE 0.70 gemessen an der E.-coli-Zahl (0 auf 400 der 621 Platten), darum nicht mit der Baseline vergleichbar. Early Stopping nach Epoche 17 (beste 11). Fremde Kolonien praktisch nie gezählt (0.2 %); Fehler zur E.-coli-Zahl auf E.-coli-Reinkulturen 1.89, auf Mischplatten mit E. coli 1.94. Auswertung im Eintrag «E18 – Auswertung» unten.
 - **Nächster Schritt:** zwei weitere Seeds (7, 123), dann Auswertung auf allen Val-Platten.
@@ -1057,8 +1057,8 @@ Josips neue redaktionelle Änderungen von feat/abgabe-fazit (4e6e22f) mit Kathar
 <!-- run:E18_ecoli_zaehler_studio_s7 -->
 - **Datum / Autor:** 2026-12-22 12:29 / Jeremy  (Git db66565+dirty)
 - **Hypothese / Warum:** Idee aus der Laborpraxis (Jeremy, 22.12.2026): Mischplatten nach Spezies getrennt zählen, also ein Etikett pro Spezies statt einer Zahl pro Platte (aus den AGAR-Boxen), damit ein Modell auch bei Mischkulturen oder Kontamination nur die gewünschte Spezies zählt. Hier für E. coli: alle lower-res-Platten wie in der Baseline, Ziel = Zahl der E.-coli-Kolonien (0 ohne E. coli). Erwartung: Auf Reinkulturen anderer Spezies sagt es nahe 0 voraus, auf Mischplatten nahe der E.-coli-Zahl; dort ist der Fehler höher als auf E.-coli-Reinkulturen, weil sich manche Spezies ähnlich sehen.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 7
-- **Resultat (Val, beste Epoche 18/20):** MAE **0.60** · RMSE 1.62 · sMAPE 132.5 % · R² 0.985 · Bias -0.27 · 3.1 min auf mps
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 7
+- **Resultat (Val, beste Epoche 18/20):** MAE **0.60**, RMSE 1.62, sMAPE 132.5 %, R² 0.985, Bias -0.27, 3.1 min auf mps
 - **Artefakte:** `experiments/runs/E18_ecoli_zaehler_studio_s7/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Seed-Wiederholung: Val-MAE 0.60 (beste Epoche 18/20). Fremde Kolonien 0.1 %; E.-coli-Reinkulturen 1.90, Mischplatten mit E. coli 1.45. Auswertung unten.
 - **Nächster Schritt:** keiner – das Experiment ist mit drei Seeds abgeschlossen.
@@ -1067,8 +1067,8 @@ Josips neue redaktionelle Änderungen von feat/abgabe-fazit (4e6e22f) mit Kathar
 <!-- run:E18_ecoli_zaehler_studio_s123 -->
 - **Datum / Autor:** 2026-12-22 12:33 / Jeremy  (Git db66565+dirty)
 - **Hypothese / Warum:** Idee aus der Laborpraxis (Jeremy, 22.12.2026): Mischplatten nach Spezies getrennt zählen, also ein Etikett pro Spezies statt einer Zahl pro Platte (aus den AGAR-Boxen), damit ein Modell auch bei Mischkulturen oder Kontamination nur die gewünschte Spezies zählt. Hier für E. coli: alle lower-res-Platten wie in der Baseline, Ziel = Zahl der E.-coli-Kolonien (0 ohne E. coli). Erwartung: Auf Reinkulturen anderer Spezies sagt es nahe 0 voraus, auf Mischplatten nahe der E.-coli-Zahl; dort ist der Fehler höher als auf E.-coli-Reinkulturen, weil sich manche Spezies ähnlich sehen.
-- **Setup:** basiert auf `E00_baseline` · Split `grouped_v1.csv` · Subsets ['lowres'] · resnet18 (pretrained=True, freeze=False) · 384 px · Ziel log1p · Loss l1 · Augment True · lr 0.0003 · Batch 32 · max. 20 Epochen · Seed 123
-- **Resultat (Val, beste Epoche 16/20):** MAE **0.61** · RMSE 1.75 · sMAPE 12.4 % · R² 0.983 · Bias +0.11 · 3.1 min auf mps
+- **Setup:** basiert auf `E00_baseline`, Split `grouped_v1.csv`, Subsets ['lowres'], resnet18 (pretrained=True, freeze=False), 384 px, Ziel log1p, Loss l1, Augment True, lr 0.0003, Batch 32, max. 20 Epochen, Seed 123
+- **Resultat (Val, beste Epoche 16/20):** MAE **0.61**, RMSE 1.75, sMAPE 12.4 %, R² 0.983, Bias +0.11, 3.1 min auf mps
 - **Artefakte:** `experiments/runs/E18_ecoli_zaehler_studio_s123/` (config.yaml, history.csv, val_predictions.csv, plots/)
 - **Interpretation:** Seed-Wiederholung: Val-MAE 0.61 (beste Epoche 16/20). Fremde Kolonien 0.2 %; E.-coli-Reinkulturen 2.07, Mischplatten mit E. coli 1.32. Auswertung unten.
 - **Nächster Schritt:** keiner – das Experiment ist mit drei Seeds abgeschlossen.
@@ -1080,7 +1080,7 @@ _(Idee und Versuchsplan: Jeremy aus der Laborpraxis; Umsetzung, Auswertung und T
 - **Umsetzung:** `data.count_species` (Ziel = Zahl der Kolonien einer Spezies, aus den Spezies-Labels der AGAR-Boxen) → `E18_ecoli_zaehler`; `data.species_filter` (nur Reinkulturen plus leere Platten) → `E18_ecoli_rein`, ausgewertet mit `cfu.evaluate --all-species` auf allen Val-Platten. Sonst Baseline-Config. Je drei Seeds auf dem Mac Studio (`scripts/mac/e18_spezies.sh`, Läufe 7 und 8), Vergleich mit `E00_baseline_studio` (gleiches Gerät). Code und Hypothesen in Commit `db66565`, vor den Läufen. Nur Val (621 lower-res-Platten), kein Testset.
 - **Resultat** (Mittel über 3 Seeds, in Klammern Spannweite; Notebook Teil 11):
   - Reinkulturen anderer Spezies (290), Anteil der fremden Kolonien, der mitgezählt wird: E18 rein 0.40 (0.35–0.45), E18 Zähler 0.00, Baseline 0.99. Pro Spezies bei E18 rein: P. aeruginosa 0.77, B. subtilis 0.75, S. aureus 0.21, C. albicans 0.11 – in allen Seeds dieselbe Rangfolge.
-  - Mischplatten mit E. coli (122, davon 100 mit S. aureus), MAE zur E.-coli-Zahl: E18 Zähler 1.57 (1.32–1.94), E18 rein 3.13 (2.39–3.84), Baseline 8.26 (zählt alles). Gepaart Zähler − rein −1.56 [95 %-KI −2.22, −0.98] (Bootstrap über Schalen, Fehler über die Seeds gemittelt). Vorhersage ≈ a·E. coli + b·fremd: rein a 1.05 / b 0.20, Zähler 0.98 / −0.02.
+  - Mischplatten mit E. coli (122, davon 100 mit S. aureus), MAE zur E.-coli-Zahl: E18 Zähler 1.57 (1.32–1.94), E18 rein 3.13 (2.39–3.84), Baseline 8.26 (zählt alles). Gepaart Zähler − rein −1.56 [95 %-KI −2.22, −0.98] (Bootstrap über Schalen, Fehler über die Seeds gemittelt). Vorhersage ≈ a × E. coli + b × fremd: rein a 1.05 / b 0.20, Zähler 0.98 / −0.02.
   - Mischplatten ohne E. coli (81): rein zählt 0.41 mit, Zähler 0.00.
   - E.-coli-Reinkulturen (99), MAE: Baseline 1.07 (0.94–1.14), E18 rein 1.48 (1.33–1.74), E18 Zähler 1.95 (1.89–2.07). Zähler − Baseline +0.88 [+0.58, +1.21], rein − Baseline +0.41 [+0.18, +0.67].
   - Mischplatten mit 1–3 E. coli (32): Der Zähler meldet im Mittel auf 5.3 Platten null, E18 rein auf 1.7.
@@ -1102,8 +1102,8 @@ _(Idee und Versuchsplan: Jeremy aus der Laborpraxis; Umsetzung, Auswertung und T
 _(Idee: Stirling, Recherche zu aktuellen Zählmethoden; Umsetzung, Auswertung und Text mit Claude, 22.12.2026)_
 - **Einordnung:** Zusatzexperiment nach dem einmaligen finalen Test. Nur Val, kein Testset (Testbilder nicht einmal verlinkt). Ändert die Modellwahl für den Test (E16) nicht. Läuft ausserhalb von `cfu.train`, deshalb keine Zeile in `results.csv`.
 - **Hypothese (vor dem Training):** Ein auf COCO vortrainiertes YOLO, feingetunt auf die AGAR-Kolonie-Boxen, zählt dünne und mittlere Platten (1–50) mindestens so gut wie E16 und liefert Precision/Recall pro Kolonie; bei dichten Platten mit verschmolzenen Kolonien unterzählt es stärker als die Dichtekarte.
-- **Setup:** Ultralytics 8.4.253, YOLO26n (COCO), eine Klasse, Defect/Contamination weggelassen · Split `grouped_v1`, lower-res, 1024 px · Train 3'053 Bilder (56'573 Boxen), Val 621 (11'466) · imgsz 1024, Batch 4, 30 Epochen, Seed 42, bestes Checkpoint nach Val-Fitness (Epoche 27) · Flips und HSV-Jitter, ohne Mosaic/translate/scale/Drehung · Zählung = Boxen über Schwelle, Schwelle cross-fitted über zwei Hälften der Val-Schalen (0.31 / 0.16) · MacBook Air M4 (MPS), 3.0 h.
-- **Resultat (Val, n = 621):** MAE **0.59** · RMSE 2.29 · sMAPE 3.5 % · R² 0.986 · Bias −0.06 · acc@3 98.6 % (E16: 1.02, E00: 1.51). YOLO − E16 −0.43 [95 %-KI −0.53, −0.33], YOLO − E00 −0.92 [−1.09, −0.76] (Bootstrap über Schalen). Detektion: mAP50 0.967, Precision/Recall pro Kolonie 0.969 / 0.966. Über 100 Kolonien (n = 3) Recall 0.79.
+- **Setup:** Ultralytics 8.4.253, YOLO26n (COCO), eine Klasse, Defect/Contamination weggelassen; Split `grouped_v1`, lower-res, 1024 px; Train 3'053 Bilder (56'573 Boxen), Val 621 (11'466); imgsz 1024, Batch 4, 30 Epochen, Seed 42, bestes Checkpoint nach Val-Fitness (Epoche 27); Flips und HSV-Jitter, ohne Mosaic/translate/scale/Drehung; Zählung = Boxen über Schwelle, Schwelle cross-fitted über zwei Hälften der Val-Schalen (0.31 / 0.16); MacBook Air M4 (MPS), 3.0 h.
+- **Resultat (Val, n = 621):** MAE **0.59**; RMSE 2.29; sMAPE 3.5 %; R² 0.986; Bias −0.06; acc@3 98.6 % (E16: 1.02, E00: 1.51). YOLO − E16 −0.43 [95 %-KI −0.53, −0.33], YOLO − E00 −0.92 [−1.09, −0.76] (Bootstrap über Schalen). Detektion: mAP50 0.967, Precision/Recall pro Kolonie 0.969 / 0.966. Über 100 Kolonien (n = 3) Recall 0.79.
 - **Artefakte:** `experiments/extra/yolo/` (RESULT.md, Vorhersagen, Metriken, Plots), Code `scripts/extra/yolo_*.py`; Gewichte ausserhalb von Git.
 - **Interpretation:** Erster Teil der Hypothese bestätigt, deutlicher als erwartet: YOLO ist in jeder Dichteklasse bis 100 besser als E16, 71 % der Platten exakt. Grund: jede Box ist ein Lernsignal, das Modell muss nur zählen. Precision und Recall zeigen, dass sich keine Fehler gegenseitig aufheben. Zweiter Teil nicht prüfbar (n = 3 über 100). Limit eher Auflösung (winzige Kolonien) als Verschmelzung.
 - **Grenzen:** ein Seed, auf MPS nicht bitgenau reproduzierbar; nur Val und lower-res; reichere Annotation (Box statt Zahl) erklärt einen Teil des Vorsprungs; Cross-Domain nicht geprüft.
@@ -1114,8 +1114,8 @@ _(Idee: Stirling, Recherche zu aktuellen Zählmethoden; Umsetzung, Auswertung un
 _(Idee: Stirling; Umsetzung, Auswertung und Text mit Claude, 22.12.2026)_
 - **Einordnung:** Zusatzexperiment nach dem finalen Test, nur Val, kein Training. Keine Zeile in `results.csv`.
 - **Hypothese (vor dem Lauf):** Vision-LLMs zählen dünne Platten (unter 20) brauchbar, unterzählen ab etwa 50 Kolonien stark; das spezialisierte CNN ist klar besser.
-- **Setup:** 50 Val-Bilder lower-res, höchstens eines pro Schale, Seed 42, geschichtet nach Dichteklasse (11/12/12/12/3) · `gpt-6.1-sol` und `claude-haiku-5-5` über einen OpenAI-kompatiblen Proxy, ein fester Prompt, Antwort als JSON · temperature 0 nicht möglich, deshalb zweiter Lauf · Vergleich mit den gespeicherten Val-Vorhersagen von E00 und E16, alle gerundet.
-- **Resultat (n = 50, gerundet):** MAE E16 **1.90**, GPT 2.80, E00 2.88, Haiku 5.78 · Bias GPT −2.7, Haiku −5.7 · GPT − E16 +0.90 [0.14, 1.86], GPT − E00 −0.08 [−0.90, 0.84] · bei 1–10 Kolonien GPT 0.17 (E16 0.39) · über 100: GPT −27 %, Haiku −55 % · zweiter Lauf: 28 % / 26 % der Zählungen anders · Kosten zusammen 0.66 USD.
+- **Setup:** 50 Val-Bilder lower-res, höchstens eines pro Schale, Seed 42, geschichtet nach Dichteklasse (11/12/12/12/3); `gpt-6.1-sol` und `claude-haiku-5-5` über einen OpenAI-kompatiblen Proxy, ein fester Prompt, Antwort als JSON; temperature 0 nicht möglich, deshalb zweiter Lauf; Vergleich mit den gespeicherten Val-Vorhersagen von E00 und E16, alle gerundet.
+- **Resultat (n = 50, gerundet):** MAE E16 **1.90**, GPT 2.80, E00 2.88, Haiku 5.78; Bias GPT −2.7, Haiku −5.7; GPT − E16 +0.90 [0.14, 1.86], GPT − E00 −0.08 [−0.90, 0.84]; bei 1–10 Kolonien GPT 0.17 (E16 0.39); über 100: GPT −27 %, Haiku −55 %; zweiter Lauf: 28 % / 26 % der Zählungen anders; Kosten zusammen 0.66 USD.
 - **Artefakte:** `experiments/extra/vlm/` (RESULT.md, predictions.csv, metrics.json, Plots, Rohantworten), Code `scripts/extra/vlm_count.py`.
 - **Interpretation:** Hypothese teilweise widerlegt: Dünne Platten zählen die LLMs sehr gut, das starke Unterzählen beginnt erst über 100. GPT erreicht ohne Training das Niveau der Baseline E00, nicht das von E16. Beide LLMs unterzählen systematisch. Für den Laboreinsatz ungeeignet (nicht reproduzierbar, langsam, externe Daten).
 - **Grenzen:** n = 50 (3 Bilder über 100), Stichprobe nicht proportional (Werte nicht mit Teil 9 vergleichbar), ein Prompt ohne Tuning, Modellversionen vom 22.12.2026, AGAR evtl. in LLM-Trainingsdaten.
