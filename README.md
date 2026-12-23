@@ -4,7 +4,7 @@
 
 **Ein CNN schätzt aus dem Foto einer Petrischale die Anzahl Kolonien (CFU) – systematisch untersucht, reproduzierbar dokumentiert.**
 
-Projekt im Modul *Deep Learning* · FHNW BSc Business Artificial Intelligence · HS 2026
+Projekt im Modul *Deep Learning*, FHNW BSc Business Artificial Intelligence, HS 2026
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.6%2B-EE4C2C?logo=pytorch&logoColor=white)
@@ -13,7 +13,7 @@ Projekt im Modul *Deep Learning* · FHNW BSc Business Artificial Intelligence ·
 ![Training](https://img.shields.io/badge/Training-CSCS%20Clariden%20%C2%B7%20Colab-555555)
 ![Tests](https://img.shields.io/badge/Tests-pytest-0A9EDC?logo=pytest&logoColor=white)
 
-[**Notebook**](notebooks/cfu_counting.ipynb) · [**Journal**](experiments/JOURNAL.md) · [**Resultate**](experiments/RESULTS.md) · [**Doku**](docs/) · [**Team**](#-team)
+[**Notebook**](notebooks/cfu_counting.ipynb) | [**Journal**](experiments/JOURNAL.md) | [**Resultate**](experiments/RESULTS.md) | [**Doku**](docs/) | [**Team**](#-team)
 
 </div>
 
@@ -23,7 +23,7 @@ Projekt im Modul *Deep Learning* · FHNW BSc Business Artificial Intelligence ·
 
 <table>
 <tr>
-<td align="center" width="25%"><h2>0.99</h2><b>Test-MAE</b><br><sub>Kolonien pro Platte · finales Modell</sub></td>
+<td align="center" width="25%"><h2>0.99</h2><b>Test-MAE</b><br><sub>Kolonien pro Platte, finales Modell</sub></td>
 <td align="center" width="25%"><h2>1.41</h2><b>Baseline-MAE</b><br><sub>ResNet18-Regression</sub></td>
 <td align="center" width="25%"><h2>−0.42</h2><b>Verbesserung</b><br><sub>95 %-KI −0.52 bis −0.32</sub></td>
 <td align="center" width="25%"><h2>96.7 %</h2><b>«praktisch korrekt»</b><br><sub>Fehler ≤ 3 Kolonien bzw. ≤ 10 %</sub></td>
@@ -195,7 +195,7 @@ tests/              Smoke-Tests mit synthetischem Mini-AGAR
 - Augmentation nur im Training und nur label-erhaltend (**keine Crops** – sie schneiden Kolonien ab).
 - Normalisierung nur aus Trainingsdaten; bestes Checkpoint nach Val-Metrik; Early Stopping.
 - Kein Lauf ohne Journal-Eintrag, kein Experiment ohne Hypothese, ein Faktor pro Experiment.
-- Branches: `main` = Abgabe · `dev` = Integration · `exp/…` = Experimente · `feat/…` = Code ([`CONTRIBUTING.md`](CONTRIBUTING.md)).
+- Branches: `main` = Abgabe, `dev` = Integration, `exp/…` = Experimente, `feat/…` = Code ([`CONTRIBUTING.md`](CONTRIBUTING.md)).
 
 ---
 

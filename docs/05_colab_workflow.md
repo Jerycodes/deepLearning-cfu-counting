@@ -10,9 +10,9 @@ oder nichts (Variante C). Drei Möglichkeiten:
 
 | Variante | Vorgehen | Im Notebook |
 |---|---|---|
-| **A · Google-Drive-Datei (empfohlen)** | ZIP in das eigene Google Drive hochladen → Rechtsklick → Freigeben → «Jeder mit dem Link» → Link kopieren | Link eintragen; das Notebook lädt per `gdown` direkt nach `/content` (ca. 1 Minute), kein Drive-Mount nötig |
-| **B · GitHub-Release** | Im Repo «Releases → Draft a new release», ZIP als Asset anhängen (max. 2 GB pro Datei) | Asset-URL eintragen; bei privatem Repo wird das Colab-Secret `GH_TOKEN` mitgeschickt |
-| **C · eigener Drive-Ordner** | ZIP nach `MyDrive/dl_projekt/data/` legen (jede/r in sein eigenes Drive) | Link leer lassen; das Notebook bindet Drive ein und entpackt von dort |
+| **A: Google-Drive-Datei (empfohlen)** | ZIP in das eigene Google Drive hochladen → Rechtsklick → Freigeben → «Jeder mit dem Link» → Link kopieren | Link eintragen; das Notebook lädt per `gdown` direkt nach `/content` (ca. 1 Minute), kein Drive-Mount nötig |
+| **B: GitHub-Release** | Im Repo «Releases → Draft a new release», ZIP als Asset anhängen (max. 2 GB pro Datei) | Asset-URL eintragen; bei privatem Repo wird das Colab-Secret `GH_TOKEN` mitgeschickt |
+| **C: eigener Drive-Ordner** | ZIP nach `MyDrive/dl_projekt/data/` legen (jede/r in sein eigenes Drive) | Link leer lassen; das Notebook bindet Drive ein und entpackt von dort |
 
 Checkpoints (`best.pt`, 45 MB pro Lauf) werden nach `MyDrive/dl_projekt/checkpoints/<RUN>/` gesichert, damit ein
 Laufzeit-Abbruch nichts kostet (`USE_DRIVE_FOR_CHECKPOINTS = True`, bindet Drive ein).

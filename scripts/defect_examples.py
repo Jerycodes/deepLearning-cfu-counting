@@ -73,7 +73,7 @@ def draw(tab: pd.DataFrame, images: Path, out: Path) -> None:
             ax.add_patch(patches.Rectangle((b["x"] * s, b["y"] * s), b["w"] * s, b["h"] * s, fill=False, lw=1.6, ec=col))
         r = tab.set_index("image_id").loc[iid]
         kind = ", ".join(f"{int(r[k])}× {k}" for k in ("Defect", "Contamination") if r[k] > 0)
-        ax.set_title(f"{iid} · {r['species']} · wahr {int(r['y_true'])}\nBaseline {r['pred_E00_baseline_cscs']:.1f} · "
+        ax.set_title(f"{iid}, {r['species']}, wahr {int(r['y_true'])}\nBaseline {r['pred_E00_baseline_cscs']:.1f}, "
                      f"finales Modell {r['pred_E16_density_r50']:.1f}\nrot: {kind}", fontsize=9)
         ax.axis("off")
     fig.suptitle("Wenige Kolonien und eine Stelle, die keine Kolonie ist (rot: Defekt im Agar oder Kontamination laut AGAR) – "

@@ -84,7 +84,7 @@ def show_cases(df: pd.DataFrame, image_dir: str | Path, n: int = 8, cols: int = 
             im = Image.open(p)
             im.thumbnail((400, 400))
             ax.imshow(im)
-        ax.set_title(f"{r['image_id']} {r.get('subset', '')}\nwahr {r['y_true']:.0f} · vorhergesagt {r['y_pred']:.1f}", fontsize=8)
+        ax.set_title(f"{r['image_id']} {r.get('subset', '')}\nwahr {r['y_true']:.0f}, vorhergesagt {r['y_pred']:.1f}", fontsize=8)
         ax.axis("off")
     for ax in np.atleast_1d(axes).ravel()[len(df.head(n)):]:
         ax.axis("off")
