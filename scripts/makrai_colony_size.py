@@ -47,7 +47,7 @@ def main() -> None:
     tab = colony_size_table(root)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     tab.to_csv(args.out, index=False)
-    print(f"{len(tab)} Bilder -> {args.out} · Koloniegrösse (Median über Bilder): {100 * tab['box_median_rel'].median():.2f} % der Bildbreite")
+    print(f"{len(tab)} Bilder -> {args.out}, Koloniegrösse (Median über Bilder): {100 * tab['box_median_rel'].median():.2f} % der Bildbreite")
 
 
 if __name__ == "__main__":

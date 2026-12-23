@@ -40,7 +40,7 @@ bash scripts/cscs/sync_from_cscs.sh
 Holt abgeschlossene Run-Ordner (ohne Checkpoints) und hängt neue Zeilen/Einträge an `experiments/results.csv`
 und `experiments/JOURNAL.md` an – lokal Vorhandenes wird nie überschrieben. Danach Interpretation ergänzen und committen.
 
-## Bilder nachprüfen (echte Kästchen · Modell-Zahl · Grad-CAM)
+## Bilder nachprüfen (echte Kästchen, Modell-Zahl, Grad-CAM)
 
 Grad-CAM braucht den Checkpoint, der auf `$SCRATCH` liegt – deshalb auf dem Cluster erzeugen (debug, ~2 min):
 

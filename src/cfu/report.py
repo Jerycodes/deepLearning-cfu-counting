@@ -137,11 +137,11 @@ def build_report(run: str, image_dir: Path | None = None, n_worst: int = 8, n_be
 
     h = [f"<!doctype html><html lang='de'><head><meta charset='utf-8'><title>{run} – Report</title><style>{CSS}</style></head><body>"]
     h.append(f"<h1>{html.escape(run)}</h1><div class='meta'>{html.escape(cfg.get('description') or '')}</div>")
-    h.append(f"<p class='meta'>Autor {html.escape(str(cfg.get('author') or '?'))} · {html.escape(str(summary.get('finished', '')))} · "
-             f"Split {html.escape(Path(cfg['data']['split_file']).name)} · Subsets {html.escape(str(cfg['data'].get('subsets')))} · "
-             f"{html.escape(cfg['model']['arch'])} (pretrained={cfg['model'].get('pretrained', True)}, freeze={cfg['model'].get('freeze_backbone', False)}) · "
-             f"{cfg['data']['input_size']} px · Ziel {cfg['data'].get('target', 'log1p')} · Loss {cfg['train'].get('loss', 'l1')} · Augment {cfg['data'].get('augment', True)} · "
-             f"lr {cfg['train']['lr']} · Batch {cfg['train']['batch_size']} · beste Epoche {summary.get('best_epoch', '?')}/{summary.get('epochs_run', '?')} · "
+    h.append(f"<p class='meta'>Autor {html.escape(str(cfg.get('author') or '?'))}, {html.escape(str(summary.get('finished', '')))}, "
+             f"Split {html.escape(Path(cfg['data']['split_file']).name)}, Subsets {html.escape(str(cfg['data'].get('subsets')))}, "
+             f"{html.escape(cfg['model']['arch'])} (pretrained={cfg['model'].get('pretrained', True)}, freeze={cfg['model'].get('freeze_backbone', False)}), "
+             f"{cfg['data']['input_size']} px, Ziel {cfg['data'].get('target', 'log1p')}, Loss {cfg['train'].get('loss', 'l1')}, Augment {cfg['data'].get('augment', True)}, "
+             f"lr {cfg['train']['lr']}, Batch {cfg['train']['batch_size']}, beste Epoche {summary.get('best_epoch', '?')}/{summary.get('epochs_run', '?')}, "
              f"{summary.get('minutes', '?')} min auf {html.escape(str(summary.get('device', '?')))}</p>")
     if cfg.get("hypothesis"):
         h.append(f"<p><b>Hypothese:</b> {html.escape(' '.join(str(cfg['hypothesis']).split()))}</p>")
@@ -184,8 +184,8 @@ def build_report(run: str, image_dir: Path | None = None, n_worst: int = 8, n_be
         for _, r in sub.iterrows():
             src = b64_image(Path(image_dir) / f"{r['image_id']}.jpg")
             img = f"<img src='{src}'>" if src else "<div class='meta'>(Bild nicht verfügbar)</div>"
-            items.append(f"<div class='card'>{img}<div><b>{r['image_id']}</b> · {html.escape(str(r.get('species', '')))}<br>"
-                         f"wahr <b>{r['y_true']:.0f}</b> · vorhergesagt <b class='{cls}'>{r['y_pred']:.1f}</b> · Fehler {r['abs_error']:.1f}</div></div>")
+            items.append(f"<div class='card'>{img}<div><b>{r['image_id']}</b>, {html.escape(str(r.get('species', '')))}<br>"
+                         f"wahr <b>{r['y_true']:.0f}</b>, vorhergesagt <b class='{cls}'>{r['y_pred']:.1f}</b>, Fehler {r['abs_error']:.1f}</div></div>")
         cards.append(f"<h3>{title}</h3><div class='grid'>{''.join(items)}</div>")
     h.append("<h2>Beispiele</h2>" + "".join(cards))
 

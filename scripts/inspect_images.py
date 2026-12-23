@@ -1,4 +1,4 @@
-"""Pro-Bild-Ansicht zum Nachprüfen: echte AGAR-Kästchen · Modell-Zahl · Grad-CAM.
+"""Pro-Bild-Ansicht zum Nachprüfen: echte AGAR-Kästchen, Modell-Zahl, Grad-CAM.
 
 Für jedes ausgewählte Val-Bild entsteht ein PNG mit drei Feldern:
   1. Foto mit den annotierten Kästchen aus AGAR (grün = Kolonie, rot = Defekt/Verunreinigung, zählt nicht)
@@ -134,12 +134,12 @@ def main() -> int:
             ax[0].add_patch(Rectangle((bb["x"] * sx, bb["y"] * sy), bb["w"] * sx, bb["h"] * sy,
                                       fill=False, lw=1.0, ec=color))
         ax[0].set_title(f"AGAR-Annotation: {n_col} Kolonien (grün)\n"
-                        f"y_true = {r['y_true']:.0f} · {r.get('species', '')}", fontsize=10)
+                        f"y_true = {r['y_true']:.0f}, {r.get('species', '')}", fontsize=10)
 
         err = r["y_pred"] - r["y_true"]
         ax[1].imshow(img.resize((cfg["data"]["input_size"],) * 2))
         ax[1].set_title(f"Modell sieht {cfg['data']['input_size']} px\n"
-                        f"Vorhersage {r['y_pred']:.1f} · Fehler {err:+.1f}", fontsize=10,
+                        f"Vorhersage {r['y_pred']:.1f}, Fehler {err:+.1f}", fontsize=10,
                         color="#b00020" if abs(err) > max(3, 0.1 * r["y_true"]) else "#1b7f3b")
         if tools and density:
             # Dichtekarten-Modell: die Karte selbst zeigt, WO das Netz wie viele Kolonien sieht
@@ -150,16 +150,16 @@ def main() -> int:
             heat = torch.nn.functional.interpolate(dmap, size=x.shape[-2:], mode="bilinear")[0, 0].clamp(min=0)
             heat = (heat / (heat.max() + 1e-8)).cpu().numpy()
             ax[2].imshow(overlay(x[0], heat, mean, std))
-            ax[2].set_title(f"Vorhergesagte Dichtekarte\nrot = hier sieht das Netz Kolonien · Summe {y_map:.1f}", fontsize=10)
+            ax[2].set_title(f"Vorhergesagte Dichtekarte\nrot = hier sieht das Netz Kolonien, Summe {y_map:.1f}", fontsize=10)
         elif tools:
             x = tf(img).unsqueeze(0).to(device)
             heat, out = cam(x)
             y_cam = float(to_counts(np.array([out]), cfg["data"].get("target", "log1p"))[0])
             ax[2].imshow(overlay(x[0], heat, mean, std))
-            ax[2].set_title(f"Grad-CAM ({args.cam_layer})\nrot = treibt die Zahl hoch · Kontrolle {y_cam:.1f}", fontsize=10)
+            ax[2].set_title(f"Grad-CAM ({args.cam_layer})\nrot = treibt die Zahl hoch, Kontrolle {y_cam:.1f}", fontsize=10)
         for a in ax:
             a.axis("off")
-        fig.suptitle(f"{args.run} · Bild {iid} · Dichte {r.get('density_bin', '')}", fontsize=11)
+        fig.suptitle(f"{args.run}, Bild {iid}, Dichte {r.get('density_bin', '')}", fontsize=11)
         fig.tight_layout(rect=(0, 0, 1, 0.92))
         fig.savefig(out_dir / f"{iid}.png", dpi=110)
         plt.close(fig)
@@ -167,7 +167,7 @@ def main() -> int:
         print(f"[ok] {iid}: wahr {r['y_true']:.0f}, Modell {r['y_pred']:.1f}, Kästchen {n_col}")
 
     body = "".join(
-        f"<div><h3>{html.escape(str(k))} · {iid}: wahr {t:.0f} · Modell {p:.1f} ({e:+.1f})</h3>"
+        f"<div><h3>{html.escape(str(k))}, {iid}: wahr {t:.0f}, Modell {p:.1f} ({e:+.1f})</h3>"
         f"<img src='{iid}.png' style='max-width:100%'></div>" for k, iid, t, p, e in cards)
     (out_dir / "index.html").write_text(
         f"<!doctype html><meta charset='utf-8'><title>{args.run} – Bildansicht</title>"

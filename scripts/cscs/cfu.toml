@@ -1,5 +1,5 @@
 # Container-Umgebung (EDF) für CSCS Clariden – NGC-PyTorch-Image, läuft nativ auf GH200 (aarch64).
-# Doku: https://docs.cscs.ch/software/ml/pytorch/  ·  https://docs.cscs.ch/software/container-engine/run/
+# Doku: https://docs.cscs.ch/software/ml/pytorch/; https://docs.cscs.ch/software/container-engine/run/
 # Verwendung: srun --environment=$HOME/deepLearning-cfu-counting/scripts/cscs/cfu.toml ...
 image = "nvcr.io#nvidia/pytorch:25.06-py3"
 

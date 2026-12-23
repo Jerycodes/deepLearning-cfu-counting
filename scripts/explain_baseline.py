@@ -165,11 +165,11 @@ def main(argv=None):
         row = d["row"]
         gray = d["img"].mean(2) / 255.0
         ax = axes[r, 0]; ax.imshow(d["img"]); ax.contour(d["mask"], levels=[0.5], colors="cyan", linewidths=0.6)
-        ax.set_title(f"{image_id} · {row['species']} · wahr {row['y_true']:.0f}, vorhergesagt {row['y_pred']:.1f}\n(cyan: AGAR-Boxen)", fontsize=9)
+        ax.set_title(f"{image_id}, {row['species']}, wahr {row['y_true']:.0f}, vorhergesagt {row['y_pred']:.1f}\n(cyan: AGAR-Boxen)", fontsize=9)
         ax = axes[r, 1]; ax.imshow(gray, cmap="gray"); ax.imshow(d["cam"], cmap="jet", alpha=0.45, vmin=0, vmax=1)
-        ax.set_title(f"Grad-CAM (Regionen) · in Boxen {row['gradcam_in_boxes']:.0%}", fontsize=9)
-        for ax, key, label in [(axes[r, 2], "ig", f"Integrated Gradients (Punkte) · in Boxen {row['ig_pos_in_boxes']:.0%}"),
-                               (axes[r, 3], "ig_r", f"Sanity Check: IG, Netz mit Zufallsgewichten · {row['ig_pos_random_in_boxes']:.0%}")]:
+        ax.set_title(f"Grad-CAM (Regionen), in Boxen {row['gradcam_in_boxes']:.0%}", fontsize=9)
+        for ax, key, label in [(axes[r, 2], "ig", f"Integrated Gradients (Punkte), in Boxen {row['ig_pos_in_boxes']:.0%}"),
+                               (axes[r, 3], "ig_r", f"Sanity Check: IG, Netz mit Zufallsgewichten, {row['ig_pos_random_in_boxes']:.0%}")]:
             a = maximum_filter(np.clip(d[key], 0, None), size=3)   # nur für die Darstellung: Punkte sichtbar machen
             lim = float(np.quantile(a[a > 0], 0.995)) if (a > 0).any() else 1.0
             rgba = plt.cm.Reds(np.clip(a / lim, 0, 1)); rgba[..., 3] = np.clip(a / lim, 0, 1) ** 0.6

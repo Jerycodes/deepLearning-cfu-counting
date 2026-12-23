@@ -36,7 +36,7 @@ except ImportError:
 mps = torch.backends.mps.is_available()
 img = get_path("prepared_root") / "agar_lowres_1024" / "images"
 n = len(list(img.glob("*.jpg"))) if img.exists() else 0
-print(f"Python {sys.version.split()[0]} · PyTorch {torch.__version__} · MPS {'ja' if mps else 'NEIN'} · Bilder in {img}: {n}")
+print(f"Python {sys.version.split()[0]}, PyTorch {torch.__version__}, MPS {'ja' if mps else 'NEIN'}, Bilder in {img}: {n}")
 if not mps:
     sys.exit("Keine Apple-GPU (MPS) gefunden – auf CPU würde ein Lauf viele Stunden dauern. Abbruch.")
 if n < 4686:
